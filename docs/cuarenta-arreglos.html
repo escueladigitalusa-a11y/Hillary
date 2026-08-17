@@ -1,0 +1,446 @@
+<title>Cuarenta arreglos</title>
+<style>
+  :root {
+    --paper:   #FAFAFC;
+    --card:    #FFFFFF;
+    --card-2:  #F3F3F8;
+    --ink:     #15161F;
+    --ink-2:   #454758;
+    --ink-3:   #74768A;
+    --line:    #E3E3EC;
+    --accent:  #4A45D6;
+    --accent-wash: #ECEBFB;
+    --p1:      #B3242D;
+    --p1-wash: #FBEAEB;
+    --p2:      #94590A;
+    --p2-wash: #FCF2E0;
+    --p3:      #16704F;
+    --p3-wash: #E4F3ED;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:   #0D0E16;
+      --card:    #15161F;
+      --card-2:  #1C1D28;
+      --ink:     #E9E9F3;
+      --ink-2:   #B4B5C6;
+      --ink-3:   #83849A;
+      --line:    #262735;
+      --accent:  #A9A4FF;
+      --accent-wash: #201E42;
+      --p1:      #FF9098;
+      --p1-wash: #351A1E;
+      --p2:      #EFC172;
+      --p2-wash: #322510;
+      --p3:      #63D2A8;
+      --p3-wash: #102E26;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:   #0D0E16;
+    --card:    #15161F;
+    --card-2:  #1C1D28;
+    --ink:     #E9E9F3;
+    --ink-2:   #B4B5C6;
+    --ink-3:   #83849A;
+    --line:    #262735;
+    --accent:  #A9A4FF;
+    --accent-wash: #201E42;
+    --p1:      #FF9098;
+    --p1-wash: #351A1E;
+    --p2:      #EFC172;
+    --p2-wash: #322510;
+    --p3:      #63D2A8;
+    --p3-wash: #102E26;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0 20px 80px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+
+  header { padding: 56px 0 32px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+  .eyebrow {
+    font-size: 11px; font-weight: 700; letter-spacing: .15em;
+    text-transform: uppercase; color: var(--accent); margin: 0 0 16px;
+  }
+  h1 {
+    font-size: clamp(30px, 5.5vw, 44px); line-height: 1.05; letter-spacing: -.028em;
+    font-weight: 800; margin: 0 0 16px; text-wrap: balance;
+  }
+  .lede { font-size: 18px; color: var(--ink-2); margin: 0; max-width: 64ch; text-wrap: pretty; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .chip {
+    font-size: 11.5px; font-weight: 700; letter-spacing: .04em;
+    padding: 5px 11px; border-radius: 999px; text-transform: uppercase;
+  }
+  .c1 { background: var(--p1-wash); color: var(--p1); }
+  .c2 { background: var(--p2-wash); color: var(--p2); }
+  .c3 { background: var(--p3-wash); color: var(--p3); }
+
+  h2 {
+    font-size: 20px; font-weight: 700; letter-spacing: -.015em;
+    margin: 46px 0 6px; text-wrap: balance;
+  }
+  .sub { color: var(--ink-3); font-size: 14.5px; margin: 0 0 20px; }
+
+  ol.items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  li.item {
+    display: grid; grid-template-columns: 40px 1fr; gap: 16px;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 11px; padding: 15px 17px;
+  }
+  .n {
+    font-size: 14px; font-weight: 800; color: var(--ink-3);
+    font-variant-numeric: tabular-nums; padding-top: 1px;
+  }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 9px; margin-bottom: 5px; }
+  .t { font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+  .body { color: var(--ink-2); font-size: 14.5px; }
+  .body b { color: var(--ink); font-weight: 650; }
+  .fix {
+    margin-top: 7px; padding-top: 7px; border-top: 1px dashed var(--line);
+    font-size: 14px; color: var(--ink-2);
+  }
+  .fix::before {
+    content: "Qué haría"; display: block; font-size: 10.5px; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 2px;
+  }
+  @media (max-width: 560px) {
+    li.item { grid-template-columns: 1fr; gap: 4px; }
+  }
+
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: .87em; background: var(--card-2); padding: 1px 5px;
+    border-radius: 4px; border: 1px solid var(--line);
+  }
+
+  .note {
+    background: var(--accent-wash);
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+    border-radius: 11px; padding: 17px 19px; margin: 24px 0; font-size: 15px;
+  }
+  .note strong { display: block; margin-bottom: 5px; }
+  .note p { margin: 0; color: var(--ink-2); }
+  .note p + p { margin-top: 8px; }
+
+  footer {
+    margin-top: 52px; padding-top: 20px; border-top: 1px solid var(--line);
+    font-size: 14px; color: var(--ink-3);
+  }
+</style>
+
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Auditoría honesta · 17 de agosto de 2026</p>
+  <h1>Cuarenta arreglos</h1>
+  <p class="lede">Lo que está roto, lo que no tiene lógica y lo que falta para que Hillary OS sea una herramienta y no una maqueta. Ordenado por lo que más duele.</p>
+  <div class="legend">
+    <span class="chip c1">1 · Roto ahora</span>
+    <span class="chip c2">2 · Sin lógica</span>
+    <span class="chip c3">3 · Falta</span>
+  </div>
+</header>
+
+<div class="note">
+  <strong>Tenías razón en las dos cosas que señalaste.</strong>
+  <p>La tarea que acabas de crear dice <b>ELIMINAR</b>. Y los acentos de tu base están corruptos: <code>MARKET√≥LOGA</code>. Son los números 1 y 2 de esta lista, y ninguno de mis chequeos los detectó porque yo verificaba que el código compilara, no que el resultado tuviera sentido.</p>
+</div>
+
+<h2>Roto ahora mismo</h2>
+<p class="sub">Cosas visibles y equivocadas. Se arreglan primero.</p>
+
+<ol class="items">
+  <li class="item"><div class="n">01</div><div>
+    <div class="head"><span class="t">La tarea nueva dice «eliminar»</span><span class="chip c1">1</span></div>
+    <div class="body">La matriz de Eisenhower clasifica por importancia y urgencia. Una tarea recién capturada sale con importancia media y sin fecha, así que cae en el cuadrante «eliminar». <b>El sistema te sugiere borrar lo que acabas de escribir.</b></div>
+    <div class="fix">Quitar la etiqueta de cuadrante de tareas sin clasificar. El cuadrante solo aparece cuando tú has fijado importancia y fecha; hasta entonces se muestra «sin clasificar» o nada.</div>
+  </div></li>
+
+  <li class="item"><div class="n">02</div><div>
+    <div class="head"><span class="t">Acentos corruptos en la base</span><span class="chip c1">1</span></div>
+    <div class="body">«Marketóloga» quedó como <code>MARKET√≥LOGA</code> e «inversión» como <code>inversi√≥n</code>. Pasó al pegar el archivo en el editor de Supabase. Afecta a nombres de empresas, hábitos y categorías.</div>
+    <div class="fix">Un <code>UPDATE</code> que repare las cadenas dañadas, y a partir de ahí ejecutar los cambios desde la herramienta de línea de comandos, que no pasa por el portapapeles.</div>
+  </div></li>
+
+  <li class="item"><div class="n">03</div><div>
+    <div class="head"><span class="t">Los hábitos no se pueden marcar</span><span class="chip c1">1</span></div>
+    <div class="body">Se ven seis círculos que parecen casillas pero no responden al clic. Un rastreador de hábitos donde no puedes marcar el hábito no sirve para nada.</div>
+    <div class="fix">Hacerlos interactivos: un clic escribe en <code>habit_logs</code> y actualiza la racha al instante, sin recargar.</div>
+  </div></li>
+
+  <li class="item"><div class="n">04</div><div>
+    <div class="head"><span class="t">La tarea no se puede completar</span><span class="chip c1">1</span></div>
+    <div class="body">Puedes crear tareas pero no marcarlas hechas, editarlas ni borrarlas. Solo entran. El contador de «tareas abiertas» solo sube.</div>
+    <div class="fix">Casilla para completar, clic en el título para editar, y deshacer durante unos segundos tras completar.</div>
+  </div></li>
+
+  <li class="item"><div class="n">05</div><div>
+    <div class="head"><span class="t">El número 3.0 no significa nada</span><span class="chip c1">1</span></div>
+    <div class="body">Aparece una puntuación junto a cada tarea sin ninguna explicación. No sabes si 3.0 es mucho o poco, ni qué la sube.</div>
+    <div class="fix">Sustituirlo por lenguaje: «alta», «media», «baja», con el número visible solo al pasar el ratón y una explicación de qué lo compone.</div>
+  </div></li>
+
+  <li class="item"><div class="n">06</div><div>
+    <div class="head"><span class="t">«Empresas con tareas: 1»</span><span class="chip c1">1</span></div>
+    <div class="body">Una métrica que no responde a ninguna pregunta que te hagas por la mañana. Ocupa el mismo espacio que algo útil.</div>
+    <div class="fix">Cambiarla por «Qué empresa necesita atención»: la que tiene más vencidas o lleva más días sin actividad.</div>
+  </div></li>
+
+  <li class="item"><div class="n">07</div><div>
+    <div class="head"><span class="t">Hábitos duplicados sin contexto</span><span class="chip c1">1</span></div>
+    <div class="body">«Publicar historias» aparece dos veces seguidas. Son de empresas distintas y la etiqueta lo dice, pero de un vistazo parece un error.</div>
+    <div class="fix">Agrupar los hábitos por empresa con un encabezado, en vez de una lista plana con etiquetas repetidas.</div>
+  </div></li>
+
+  <li class="item"><div class="n">08</div><div>
+    <div class="head"><span class="t">El menú es casi todo «pronto»</span><span class="chip c1">1</span></div>
+    <div class="body">Diez de once entradas están apagadas. Abrir la aplicación y ver casi todo desactivado desanima y no informa de nada.</div>
+    <div class="fix">Mostrar solo lo que funciona. Lo pendiente va en una sección aparte «en construcción», fuera de la navegación principal.</div>
+  </div></li>
+</ol>
+
+<h2>Lógica que no tiene sentido</h2>
+<p class="sub">Funciona técnicamente, pero razona mal.</p>
+
+<ol class="items" start="9">
+  <li class="item"><div class="n">09</div><div>
+    <div class="head"><span class="t">Todo entra con importancia 5</span><span class="chip c2">2</span></div>
+    <div class="body">Cada tarea nace idéntica: importancia, impacto y esfuerzo en el punto medio. Con todo igual, la priorización solo depende de la fecha — y deja de ser priorización.</div>
+    <div class="fix">Al capturar, una sola pregunta opcional de un clic: ¿esto mueve la aguja? Tres niveles. Nada más.</div>
+  </div></li>
+
+  <li class="item"><div class="n">10</div><div>
+    <div class="head"><span class="t">Sin fecha significa «sin urgencia»</span><span class="chip c2">2</span></div>
+    <div class="body">Una tarea sin fecha recibe urgencia 1, la mínima. Pero muchas cosas importantes no tienen fecha — precisamente por eso se olvidan.</div>
+    <div class="fix">Separar «sin fecha» de «no urgente». Las tareas sin fecha ganan peso con los días, para que salgan a flote en vez de hundirse.</div>
+  </div></li>
+
+  <li class="item"><div class="n">11</div><div>
+    <div class="head"><span class="t">El Top 3 mezcla siete empresas</span><span class="chip c2">2</span></div>
+    <div class="body">En la vista global, las tres tareas podrían ser las tres de la misma empresa, dejando las otras seis invisibles.</div>
+    <div class="fix">En vista global, garantizar representación: como mucho dos de la misma empresa, y avisar de las que llevan días sin nada.</div>
+  </div></li>
+
+  <li class="item"><div class="n">12</div><div>
+    <div class="head"><span class="t">«Urgente» sube prioridad pero no fecha</span><span class="chip c2">2</span></div>
+    <div class="body">Escribir «urgente» sube la prioridad, pero sin fecha la urgencia sigue siendo 1. Las dos señales se contradicen.</div>
+    <div class="fix">Si dices «urgente» y no das fecha, asignar hoy. Es lo que significa la palabra.</div>
+  </div></li>
+
+  <li class="item"><div class="n">13</div><div>
+    <div class="head"><span class="t">Los hábitos no distinguen si tocan hoy</span><span class="chip c2">2</span></div>
+    <div class="body">«Hábitos de hoy» muestra todos los activos, incluidos los que son día sí día no y hoy no tocan.</div>
+    <div class="fix">Interpretar la regla de repetición que ya está guardada y mostrar solo los de hoy. El dato existe, no se usa.</div>
+  </div></li>
+
+  <li class="item"><div class="n">14</div><div>
+    <div class="head"><span class="t">Sin concepto de «hoy» real</span><span class="chip c2">2</span></div>
+    <div class="body">Las fechas se calculan con la hora del navegador, no con la zona horaria de la empresa. A las 11 de la noche, algo que vence mañana puede contarse mal.</div>
+    <div class="fix">Calcular siempre contra <code>America/New_York</code>, que es lo que decidiste, no contra el reloj del dispositivo.</div>
+  </div></li>
+
+  <li class="item"><div class="n">15</div><div>
+    <div class="head"><span class="t">Nada distingue trabajo de ruido</span><span class="chip c2">2</span></div>
+    <div class="body">Una tarea de cinco minutos y un proyecto de tres semanas pesan igual en los contadores. «Tareas abiertas: 12» no dice si es una tarde o un mes.</div>
+    <div class="fix">Usar el tiempo estimado, que ya existe en el esquema, para mostrar carga en horas y no solo cantidad.</div>
+  </div></li>
+
+  <li class="item"><div class="n">16</div><div>
+    <div class="head"><span class="t">El Inbox universal no está conectado</span><span class="chip c2">2</span></div>
+    <div class="body">Quick Add crea tareas directamente. Pero tú pediste capturar ideas sueltas y decidir <b>después</b> si son tarea, proyecto, contenido o cliente. Ahora mismo todo nace tarea.</div>
+    <div class="fix">Que la captura vaya a <code>inbox_items</code> por defecto, con botones para convertirla en lo que sea. La tabla ya existe y está vacía.</div>
+  </div></li>
+</ol>
+
+<h2>Lo que falta para usarlo a diario</h2>
+<p class="sub">Sin esto no sustituye a tus notas del móvil.</p>
+
+<ol class="items" start="17">
+  <li class="item"><div class="n">17</div><div>
+    <div class="head"><span class="t">Ver todas las tareas</span><span class="chip c3">3</span></div>
+    <div class="body">Solo se ven tres. Si capturas veinte, diecisiete son invisibles y no hay forma de llegar a ellas.</div>
+    <div class="fix">Pantalla de Tareas con lista filtrable por empresa, estado y fecha.</div>
+  </div></li>
+
+  <li class="item"><div class="n">18</div><div>
+    <div class="head"><span class="t">Vista kanban</span><span class="chip c3">3</span></div>
+    <div class="body">Arrastrar entre columnas es la forma más rápida de cambiar el estado de muchas cosas seguidas.</div>
+    <div class="fix">Tablero por estado, arrastrable, con las mismas tareas de la lista.</div>
+  </div></li>
+
+  <li class="item"><div class="n">19</div><div>
+    <div class="head"><span class="t">Calendario</span><span class="chip c3">3</span></div>
+    <div class="body">Las fechas de vencimiento existen pero no hay dónde verlas juntas. No sabes cómo viene la semana.</div>
+    <div class="fix">Calendario mensual y semanal con tareas, y después publicaciones, cobros y pagos.</div>
+  </div></li>
+
+  <li class="item"><div class="n">20</div><div>
+    <div class="head"><span class="t">Tareas recurrentes</span><span class="chip c3">3</span></div>
+    <div class="body">«Publicar historias todos los días» no se puede crear como tarea. Es la mitad de tu operación diaria.</div>
+    <div class="fix">Repetición con la norma estándar de calendarios, que ya está prevista en el esquema.</div>
+  </div></li>
+
+  <li class="item"><div class="n">21</div><div>
+    <div class="head"><span class="t">Proyectos</span><span class="chip c3">3</span></div>
+    <div class="body">Las tareas flotan sueltas. No hay forma de agrupar «Campaña Día de las Madres» y ver su avance.</div>
+    <div class="fix">Proyectos con tareas dentro, porcentaje de avance y fecha objetivo.</div>
+  </div></li>
+
+  <li class="item"><div class="n">22</div><div>
+    <div class="head"><span class="t">Subtareas y checklists</span><span class="chip c3">3</span></div>
+    <div class="body">Una tarea grande no se puede desmenuzar. Las tablas existen, la interfaz no.</div>
+    <div class="fix">Checklist dentro de cada tarea, con avance visible desde la lista.</div>
+  </div></li>
+
+  <li class="item"><div class="n">23</div><div>
+    <div class="head"><span class="t">Buscador</span><span class="chip c3">3</span></div>
+    <div class="body">No hay forma de encontrar nada. Con cien tareas esto se vuelve inutilizable.</div>
+    <div class="fix">Buscador global con atajo de teclado, sobre tareas, proyectos, clientes y contenido.</div>
+  </div></li>
+
+  <li class="item"><div class="n">24</div><div>
+    <div class="head"><span class="t">Racha de hábitos</span><span class="chip c3">3</span></div>
+    <div class="body">No se ve cuántos días llevas cumpliendo. La racha es lo que sostiene el hábito.</div>
+    <div class="fix">Racha actual, máxima y cuadrícula anual tipo mapa de calor.</div>
+  </div></li>
+
+  <li class="item"><div class="n">25</div><div>
+    <div class="head"><span class="t">Notificaciones</span><span class="chip c3">3</span></div>
+    <div class="body">Si no abres la aplicación, no te enteras de nada. Un sistema que exige acordarse de consultarlo no cambia hábitos.</div>
+    <div class="fix">Avisos por vencimiento y hábito pendiente, en el navegador y en el móvil.</div>
+  </div></li>
+
+  <li class="item"><div class="n">26</div><div>
+    <div class="head"><span class="t">Instalable en el iPhone</span><span class="chip c3">3</span></div>
+    <div class="body">Hoy solo funciona en tu Mac con el servidor encendido. Capturas la mitad de tus ideas fuera del escritorio.</div>
+    <div class="fix">Publicarla en internet e instalarla en la pantalla de inicio como una aplicación más.</div>
+  </div></li>
+</ol>
+
+<h2>Datos y confianza</h2>
+<p class="sub">Lo que hace que te fíes de lo que ves.</p>
+
+<ol class="items" start="27">
+  <li class="item"><div class="n">27</div><div>
+    <div class="head"><span class="t">Ningún dato tuyo real dentro</span><span class="chip c2">2</span></div>
+    <div class="body">El sistema está vacío. Un panel sin datos no se consulta, y lo que no se consulta se abandona en dos semanas.</div>
+    <div class="fix">Importar lo que ya tienes: el Trello que tienes abierto, tus clientes, los ingresos de los últimos meses.</div>
+  </div></li>
+
+  <li class="item"><div class="n">28</div><div>
+    <div class="head"><span class="t">Importar desde archivo</span><span class="chip c3">3</span></div>
+    <div class="body">Meter cien clientes a mano no va a pasar nunca. Sin importación, el sistema no arranca.</div>
+    <div class="fix">Subir un Excel o CSV y emparejar columnas, para clientes, tareas y movimientos.</div>
+  </div></li>
+
+  <li class="item"><div class="n">29</div><div>
+    <div class="head"><span class="t">Nadie ha probado que RLS aísle de verdad</span><span class="chip c1">1</span></div>
+    <div class="body">Las políticas ya existen, pero nunca se ha comprobado con dos usuarios que uno no vea lo del otro. Se dio por bueno y resultó estar todo bloqueado.</div>
+    <div class="fix">Prueba automática con dos usuarios que falle si alguna vez se filtra un dato.</div>
+  </div></li>
+
+  <li class="item"><div class="n">30</div><div>
+    <div class="head"><span class="t">Sin copias de seguridad propias</span><span class="chip c2">2</span></div>
+    <div class="body">El plan gratuito de Supabase guarda copias limitadas. Cuando esto tenga tus finanzas dentro, eso no basta.</div>
+    <div class="fix">Exportación automática semanal a un archivo que tú controles.</div>
+  </div></li>
+
+  <li class="item"><div class="n">31</div><div>
+    <div class="head"><span class="t">Nada es reversible</span><span class="chip c2">2</span></div>
+    <div class="body">El esquema tiene borrado suave preparado, pero la interfaz no lo usa. No hay papelera ni deshacer.</div>
+    <div class="fix">Papelera con treinta días y deshacer inmediato tras cada acción destructiva.</div>
+  </div></li>
+
+  <li class="item"><div class="n">32</div><div>
+    <div class="head"><span class="t">Sin registro de actividad</span><span class="chip c3">3</span></div>
+    <div class="body">Si algo cambia, no hay forma de saber qué pasó ni cuándo. La tabla existe y está vacía.</div>
+    <div class="fix">Registrar los cambios importantes y mostrarlos en el historial de cada elemento.</div>
+  </div></li>
+</ol>
+
+<h2>Uso diario y móvil</h2>
+<p class="sub">La diferencia entre abrirlo cada mañana o no abrirlo.</p>
+
+<ol class="items" start="33">
+  <li class="item"><div class="n">33</div><div>
+    <div class="head"><span class="t">Sin atajos de teclado</span><span class="chip c3">3</span></div>
+    <div class="body">Todo exige ratón. Capturar rápido significa no levantar las manos del teclado.</div>
+    <div class="fix">Atajo global para capturar, otro para buscar, y navegación con flechas en las listas.</div>
+  </div></li>
+
+  <li class="item"><div class="n">34</div><div>
+    <div class="head"><span class="t">Sin probar en móvil</span><span class="chip c1">1</span></div>
+    <div class="body">Está escrito para adaptarse, pero nunca se ha abierto en un teléfono real. Pediste que funcione de verdad en iPhone, no un escritorio encogido.</div>
+    <div class="fix">Probarlo en pantalla de móvil y rehacer lo que no funcione con el pulgar.</div>
+  </div></li>
+
+  <li class="item"><div class="n">35</div><div>
+    <div class="head"><span class="t">El vidrio esmerilado va lento en iPhone</span><span class="chip c2">2</span></div>
+    <div class="body">El desenfoque de los paneles es caro de dibujar. En un móvil de unos años se nota al desplazar.</div>
+    <div class="fix">Reducir el desenfoque en pantallas pequeñas y respetar la preferencia de menos transparencia del sistema.</div>
+  </div></li>
+
+  <li class="item"><div class="n">36</div><div>
+    <div class="head"><span class="t">Sin funcionar sin conexión</span><span class="chip c3">3</span></div>
+    <div class="body">En el metro o con mala cobertura, no captura. Y ahí es justo donde aparecen las ideas.</div>
+    <div class="fix">Guardar la captura en el dispositivo y enviarla cuando vuelva la conexión.</div>
+  </div></li>
+
+  <li class="item"><div class="n">37</div><div>
+    <div class="head"><span class="t">Sin estados de carga</span><span class="chip c2">2</span></div>
+    <div class="body">Al cambiar de empresa o guardar, la pantalla se queda quieta un instante sin decir nada. Parece rota.</div>
+    <div class="fix">Esqueletos de carga y respuesta inmediata optimista al capturar.</div>
+  </div></li>
+</ol>
+
+<h2>Que el sistema piense</h2>
+<p class="sub">Lo que lo separa de una lista de tareas cualquiera.</p>
+
+<ol class="items" start="38">
+  <li class="item"><div class="n">38</div><div>
+    <div class="head"><span class="t">Automatizaciones</span><span class="chip c3">3</span></div>
+    <div class="body">Pediste reglas del tipo «cuando publique contenido, recuérdame medirlo en siete días». La tabla existe y no la usa nadie.</div>
+    <div class="fix">Media docena de reglas útiles de fábrica, editables, antes que un constructor genérico.</div>
+  </div></li>
+
+  <li class="item"><div class="n">39</div><div>
+    <div class="head"><span class="t">Plantillas</span><span class="chip c3">3</span></div>
+    <div class="body">«Cliente nuevo de redes» debería generar sus veinticinco tareas de golpe. Hoy se escriben una a una.</div>
+    <div class="fix">Guardar cualquier proyecto como plantilla y crear desde ella con un clic.</div>
+  </div></li>
+
+  <li class="item"><div class="n">40</div><div>
+    <div class="head"><span class="t">Revisión semanal</span><span class="chip c3">3</span></div>
+    <div class="body">Es la pieza que convierte los datos en decisiones, y la que responde a tu pregunta final: ¿fui productiva de verdad?</div>
+    <div class="fix">Pantalla de viernes: qué completaste, qué se quedó, qué delegar y las tres prioridades de la semana que viene.</div>
+  </div></li>
+</ol>
+
+<div class="note">
+  <strong>Por dónde empezaría</strong>
+  <p>Los ocho primeros en un rato de trabajo: son visibles, molestan cada vez que abres la aplicación y varios se arreglan en minutos.</p>
+  <p>Después, el bloque 17 a 26 — ver tus tareas, completarlas, que estén en el móvil. Ahí deja de ser una demostración y pasa a ser tu herramienta.</p>
+  <p>Y en paralelo, el número 27: meter datos tuyos de verdad. Es el único de la lista que no depende de mí.</p>
+</div>
+
+<footer>
+  Hillary OS · Auditoría tras el primer incremento funcional · 17 de agosto de 2026
+</footer>
+
+</div>

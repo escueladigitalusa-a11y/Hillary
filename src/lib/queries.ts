@@ -96,26 +96,43 @@ export interface HabitoHoy {
   name: string;
   workspaceSlug: string;
   workspaceName: string;
+  /** Si ya está marcado hoy. Se calcula en la zona de la empresa, no del navegador. */
+  hechoHoy: boolean;
+}
+
+/** Fecha de hoy en America/New_York, formato YYYY-MM-DD. */
+export function hoyEnZona(): string {
+  return new Date().toLocaleDateString("en-CA", {
+    timeZone: "America/New_York",
+  });
 }
 
 export async function getHabitosActivos(): Promise<HabitoHoy[]> {
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("habits")
-    .select("id, name, workspaces!inner(slug, name)")
-    .eq("is_active", true)
-    .is("archived_at", null)
-    .order("sort_order");
+  const hoy = hoyEnZona();
 
-  if (error || !data) return [];
+  const [habitos, marcas] = await Promise.all([
+    supabase
+      .from("habits")
+      .select("id, name, workspaces!inner(slug, name)")
+      .eq("is_active", true)
+      .is("archived_at", null)
+      .order("sort_order"),
+    supabase.from("habit_logs").select("habit_id").eq("log_date", hoy),
+  ]);
 
-  return data.map((h) => {
+  if (habitos.error || !habitos.data) return [];
+
+  const hechos = new Set((marcas.data ?? []).map((m) => m.habit_id));
+
+  return habitos.data.map((h) => {
     const ws = h.workspaces as unknown as { slug: string; name: string };
     return {
       id: h.id,
       name: h.name,
       workspaceSlug: ws?.slug ?? "hillary",
       workspaceName: ws?.name ?? "",
+      hechoHoy: hechos.has(h.id),
     };
   });
 }

@@ -18,20 +18,15 @@ export function useResolver() {
     lista.find((w) => w.slug === slug) ?? CORE_WORKSPACE;
 }
 
-/** Navegación global de la sección 47 del brief. Las marcadas v1 ya existen. */
-const NAV = [
-  { href: "/", label: "Hoy", v1: true },
-  { href: "/inbox", label: "Inbox", v1: false },
-  { href: "/tasks", label: "Tareas", v1: false },
-  { href: "/calendar", label: "Calendario", v1: false },
-  { href: "/projects", label: "Proyectos", v1: false },
-  { href: "/habits", label: "Hábitos", v1: false },
-  { href: "/goals", label: "Metas", v1: false },
-  { href: "/crm", label: "CRM", v1: false },
-  { href: "/finances", label: "Finanzas", v1: false },
-  { href: "/content", label: "Contenido", v1: false },
-  { href: "/analytics", label: "Analytics", v1: false },
-];
+/**
+ * Solo lo que funciona. Diez entradas apagadas con la etiqueta "pronto"
+ * no informaban de nada y hacían que la aplicación pareciera un esqueleto
+ * cada vez que se abría. Arreglo 08: lo pendiente se cuenta al pie, no
+ * ocupa la navegación.
+ */
+const NAV = [{ href: "/", label: "Hoy" }];
+
+const PENDIENTES = 10;
 
 export function AppShell({
   children,
@@ -68,26 +63,20 @@ export function AppShell({
               />
             </div>
 
-            <nav className="grid grid-cols-2 gap-0.5 lg:block">
+            <nav>
               {NAV.map((item) => (
                 <span
                   key={item.href}
-                  aria-disabled={!item.v1}
-                  aria-current={item.href === "/" ? "page" : undefined}
-                  className={`flex items-center justify-between rounded-[var(--radius-ws)] px-3 py-2 text-[13.5px] ${
-                    item.href === "/"
-                      ? "bg-ws-accent-soft font-semibold text-ws-accent"
-                      : "text-ws-ink-muted opacity-50"
-                  }`}
+                  aria-current="page"
+                  className="flex items-center rounded-[var(--radius-ws)] bg-ws-accent-soft px-3 py-2 text-[13.5px] font-semibold text-ws-accent"
                 >
                   {item.label}
-                  {!item.v1 && (
-                    <span className="text-[9px] uppercase tracking-[0.1em]">
-                      pronto
-                    </span>
-                  )}
                 </span>
               ))}
+              <p className="mt-3 px-3 text-[11.5px] leading-relaxed text-ws-ink-muted">
+                Tareas, calendario, proyectos, CRM y finanzas llegan en los
+                próximos bloques — {PENDIENTES} pantallas en construcción.
+              </p>
             </nav>
 
             {email && (
