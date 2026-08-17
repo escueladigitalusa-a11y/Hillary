@@ -20,7 +20,7 @@ export default async function Home() {
   ]);
 
   return (
-    <AppShell workspaces={empresas} email={usuaria?.email}>
+    <AppShell workspaces={empresas} email={usuaria?.email} actual="/">
       <TodayView tareas={tareas} habitos={habitos} />
     </AppShell>
   );

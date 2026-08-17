@@ -149,6 +149,74 @@ export async function getHabitosActivos(): Promise<HabitoHoy[]> {
   });
 }
 
+/**
+ * Todas las tareas, incluidas las completadas de los últimos días.
+ * La pantalla Hoy solo muestra tres; esto es para verlas todas.
+ */
+export async function getTodasLasTareas(): Promise<TareaHoy[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("tasks")
+    .select(
+      "id, title, priority, importance, impact, effort, due_at, created_at, estimate_min, status, done_at, workspaces!inner(slug, name)",
+    )
+    .is("deleted_at", null)
+    .order("created_at", { ascending: false })
+    .limit(500);
+
+  if (error || !data) return [];
+
+  return data.map((t) => {
+    const ws = t.workspaces as unknown as { slug: string; name: string };
+    return {
+      id: t.id,
+      title: t.title,
+      priority: t.priority ?? 5,
+      importance: t.importance ?? 5,
+      impact: t.impact ?? 5,
+      effort: t.effort ?? 5,
+      due_at: t.due_at,
+      created_at: t.created_at,
+      estimate_min: t.estimate_min,
+      status: t.status,
+      workspaceSlug: ws?.slug ?? "hillary",
+      workspaceName: ws?.name ?? "",
+    };
+  });
+}
+
+export interface ItemInbox {
+  id: string;
+  raw_text: string;
+  created_at: string;
+  workspaceSlug: string | null;
+  workspaceName: string | null;
+}
+
+/** Capturas sin procesar. El corazón del Inbox universal del brief. */
+export async function getInbox(): Promise<ItemInbox[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("inbox_items")
+    .select("id, raw_text, created_at, workspaces(slug, name)")
+    .is("processed_at", null)
+    .order("created_at", { ascending: false })
+    .limit(200);
+
+  if (error || !data) return [];
+
+  return data.map((i) => {
+    const ws = i.workspaces as unknown as { slug: string; name: string } | null;
+    return {
+      id: i.id,
+      raw_text: i.raw_text,
+      created_at: i.created_at,
+      workspaceSlug: ws?.slug ?? null,
+      workspaceName: ws?.name ?? null,
+    };
+  });
+}
+
 export async function getUsuaria() {
   const supabase = await createClient();
   const {

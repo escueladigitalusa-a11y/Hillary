@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { WorkspaceSwitcher } from "./workspace-switcher";
 import { cerrarSesion } from "@/app/login/actions";
@@ -19,24 +20,29 @@ export function useResolver() {
 }
 
 /**
- * Solo lo que funciona. Diez entradas apagadas con la etiqueta "pronto"
- * no informaban de nada y hacían que la aplicación pareciera un esqueleto
- * cada vez que se abría. Arreglo 08: lo pendiente se cuenta al pie, no
- * ocupa la navegación.
+ * Solo lo que funciona. Arreglo 08: lo pendiente se cuenta al pie, no
+ * ocupa la navegación con diez entradas apagadas.
  */
-const NAV = [{ href: "/", label: "Hoy" }];
+const NAV = [
+  { href: "/", label: "Hoy" },
+  { href: "/inbox", label: "Inbox" },
+  { href: "/tareas", label: "Tareas" },
+];
 
-const PENDIENTES = 10;
+const PENDIENTES = 8;
 
 export function AppShell({
   children,
   workspaces,
   email,
+  actual = "/",
 }: {
   children: ReactNode;
   /** Las empresas reales de la base. RLS ya garantiza que son las suyas. */
   workspaces: Workspace[];
   email?: string;
+  /** Ruta activa, para marcarla en la navegación. */
+  actual?: string;
 }) {
   // Defensivo: si la consulta falla o llega vacía, el shell sigue en pie
   // mostrando solo la vista global. Antes reventaba con "not iterable".
@@ -63,19 +69,27 @@ export function AppShell({
               />
             </div>
 
-            <nav>
-              {NAV.map((item) => (
-                <span
-                  key={item.href}
-                  aria-current="page"
-                  className="flex items-center rounded-[var(--radius-ws)] bg-ws-accent-soft px-3 py-2 text-[13.5px] font-semibold text-ws-accent"
-                >
-                  {item.label}
-                </span>
-              ))}
+            <nav className="flex flex-col gap-0.5">
+              {NAV.map((item) => {
+                const activa = item.href === actual;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={activa ? "page" : undefined}
+                    className={`flex items-center rounded-[var(--radius-ws)] px-3 py-2 text-[13.5px] transition-colors ${
+                      activa
+                        ? "bg-ws-accent-soft font-semibold text-ws-accent"
+                        : "text-ws-ink-2 hover:bg-ws-surface-3"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
               <p className="mt-3 px-3 text-[11.5px] leading-relaxed text-ws-ink-muted">
-                Tareas, calendario, proyectos, CRM y finanzas llegan en los
-                próximos bloques — {PENDIENTES} pantallas en construcción.
+                Calendario, proyectos, CRM y finanzas llegan en los próximos
+                bloques — {PENDIENTES} pantallas en construcción.
               </p>
             </nav>
 
