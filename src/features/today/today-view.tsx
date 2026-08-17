@@ -2,6 +2,7 @@
 
 import { MetricCard } from "@/components/engines/metric-card";
 import { useResolver, useWorkspace } from "@/components/layout/app-shell";
+import { QuickAdd } from "@/features/quick-add/quick-add";
 import type { HabitoHoy, TareaHoy } from "@/lib/queries";
 import { eisenhower, priorityScore, topThree, urgency } from "@/lib/priority";
 
@@ -57,6 +58,8 @@ export function TodayView({
           {isCore ? "Todas las empresas" : ws.name}
         </h1>
       </header>
+
+      <QuickAdd />
 
       {sistemaVacio ? (
         <section className="pane p-7">
