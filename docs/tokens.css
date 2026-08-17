@@ -1,0 +1,403 @@
+/* =====================================================================
+   HILLARY OS · Contrato de tokens de marca v1.0
+   Entregable 08 de la propuesta de arquitectura.
+
+   REGLA ÚNICA
+   Ningún componente escribe un color literal. Solo lee var(--ws-*).
+   La estructura (retícula, espaciado, escala tipográfica, radios base,
+   comportamiento) es global e inmutable. Solo cambian estas 24 variables.
+
+   Cada workspace declara [data-ws="slug"] en <html>.
+   El cambio de empresa reasigna el atributo — sin recargar la página.
+   ===================================================================== */
+
+
+/* =====================================================================
+   NÚCLEO ESTRUCTURAL · idéntico en las siete marcas
+   ===================================================================== */
+:root {
+  /* Espaciado — base 8px */
+  --sp-1: 4px;   --sp-2: 8px;   --sp-3: 12px;  --sp-4: 16px;
+  --sp-5: 24px;  --sp-6: 32px;  --sp-7: 40px;  --sp-8: 64px;
+
+  /* Retícula */
+  --grid-cols: 12;
+  --gutter: 24px;
+  --container-max: 1440px;
+  --container-pad: 32px;
+  --sidebar-w: 264px;
+  --sidebar-w-collapsed: 64px;
+  --widget-gap: 24px;
+  --widget-pad: 20px;
+
+  /* Escala tipográfica — tamaño / interlineado / peso / tracking */
+  --t-display:      36px; --t-display-lh:      44px; --t-display-w:      700; --t-display-ls:  -0.03em;
+  --t-headline-md:  24px; --t-headline-md-lh:  32px; --t-headline-md-w:  600; --t-headline-md-ls: -0.01em;
+  --t-headline-sm:  20px; --t-headline-sm-lh:  28px; --t-headline-sm-w:  600; --t-headline-sm-ls: -0.01em;
+  --t-body-lg:      16px; --t-body-lg-lh:      24px; --t-body-lg-w:      400;
+  --t-body-md:      14px; --t-body-md-lh:      20px; --t-body-md-w:      400;
+  --t-label-caps:   11px; --t-label-caps-lh:   16px; --t-label-caps-w:   700; --t-label-caps-ls: 0.08em;
+  --t-mono-data:    13px; --t-mono-data-lh:    18px; --t-mono-data-w:    500; --t-mono-data-ls: -0.01em;
+
+  /* Movimiento */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+
+  /* Elevación estructural — la marca solo cambia el tinte, no la geometría */
+  --shadow-1: 0 1px 2px rgba(0,0,0,.08);
+  --shadow-2: 0 8px 24px rgba(0,0,0,.12);
+  --shadow-3: 0 20px 50px rgba(0,0,0,.28);
+
+  /* Objetivo táctil mínimo */
+  --touch-min: 44px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --t-display: 28px; --t-display-lh: 34px; --t-display-ls: -0.02em;
+    --t-headline-md: 21px; --t-headline-md-lh: 28px;
+    --container-pad: 16px;
+    --widget-gap: 16px;
+    --gutter: 16px;
+  }
+}
+
+
+/* =====================================================================
+   CONTRATO · las 24 variables que cada marca DEBE definir
+   Los valores aquí son los del tema núcleo (fallback).
+   ===================================================================== */
+:root,
+[data-ws="hillary"] {
+  /* Superficies */
+  --ws-bg:              #0B1326;
+  --ws-surface:         #131B2E;
+  --ws-surface-2:       #171F33;
+  --ws-surface-3:       #222A3D;
+
+  /* Texto */
+  --ws-ink:             #DAE2FD;
+  --ws-ink-2:           #C7C4D7;
+  --ws-ink-muted:       #908FA0;
+  --ws-line:            #2D3449;
+
+  /* Acento */
+  --ws-accent:          #C0C1FF;
+  --ws-accent-hover:    #8083FF;
+  --ws-accent-contrast: #1000A9;
+  --ws-accent-soft:     rgba(192,193,255,.14);
+
+  /* Semántica — separada del acento, nunca la sustituye */
+  --ws-success:         #4EDEA3;
+  --ws-warning:         #FFCC00;
+  --ws-critical:        #FF516A;
+  --ws-info:            #8083FF;
+
+  /* Tipografía */
+  --ws-font-display: Inter, system-ui, sans-serif;
+  --ws-font-body:    Inter, system-ui, sans-serif;
+  --ws-font-mono:    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Forma */
+  --ws-radius-base:  8px;
+  --ws-radius-lg:    16px;
+
+  /* Textura de superficie */
+  --ws-glass-fill:   rgba(23, 31, 51, .60);
+  --ws-glass-blur:   24px;
+  --ws-glass-border: rgba(218, 226, 253, .15);
+
+  color-scheme: dark;
+}
+
+
+/* =====================================================================
+   HAPPY ART · Crimson Gilded Glass
+   Fuente: crimson_gilded_glass/DESIGN.md
+   Rojo pasión + oro exclusividad sobre obsidiana. Galería de noche.
+   ===================================================================== */
+[data-ws="happy-art"] {
+  --ws-bg:              #131313;
+  --ws-surface:         #1C1B1B;
+  --ws-surface-2:       #201F1F;
+  --ws-surface-3:       #2A2A2A;
+
+  --ws-ink:             #FFFFFF;
+  --ws-ink-2:           #E5E2E1;
+  --ws-ink-muted:       #AE8783;
+  --ws-line:            #353534;
+
+  --ws-accent:          #FF544B;
+  --ws-accent-hover:    #FFB4AB;
+  --ws-accent-contrast: #FFFFFF;
+  --ws-accent-soft:     rgba(255, 84, 75, .16);
+
+  --ws-success:         #4EDEA3;
+  --ws-warning:         #E9C349;
+  --ws-critical:        #FF544B;
+  --ws-info:            #D1C6A6;
+
+  --ws-font-display: Poppins, system-ui, sans-serif;
+  --ws-font-body:    Poppins, system-ui, sans-serif;
+  --ws-font-mono:    "JetBrains Mono", ui-monospace, monospace;
+
+  --ws-radius-base:  8px;
+  --ws-radius-lg:    16px;
+
+  --ws-glass-fill:   rgba(13, 13, 13, .75);
+  --ws-glass-blur:   24px;
+  --ws-glass-border: rgba(212, 175, 55, .25);   /* borde dorado */
+
+  color-scheme: dark;
+}
+
+
+/* =====================================================================
+   MARKETÓLOGA · Chromatic Slate Glass
+   Fuente: chromatic_slate_glass/DESIGN.md
+   Púrpura + espectro multicolor sobre pizarra. Maestría técnica.
+   ===================================================================== */
+[data-ws="marketologa"] {
+  --ws-bg:              #081425;
+  --ws-surface:         #111C2D;
+  --ws-surface-2:       #152031;
+  --ws-surface-3:       #1F2A3C;
+
+  --ws-ink:             #E2E8F0;
+  --ws-ink-2:           #D8E3FB;
+  --ws-ink-muted:       #958DA2;
+  --ws-line:            #2A3548;
+
+  --ws-accent:          #7A3CFF;
+  --ws-accent-hover:    #CFBDFF;
+  --ws-accent-contrast: #FFFFFF;
+  --ws-accent-soft:     rgba(122, 60, 255, .18);
+
+  --ws-success:         #00E6A3;
+  --ws-warning:         #E7FF00;
+  --ws-critical:        #FF3CAC;
+  --ws-info:            #00CFFF;
+
+  --ws-font-display: Montserrat, system-ui, sans-serif;
+  --ws-font-body:    Inter, system-ui, sans-serif;
+  --ws-font-mono:    "JetBrains Mono", ui-monospace, monospace;
+
+  --ws-radius-base:  8px;
+  --ws-radius-lg:    16px;
+
+  --ws-glass-fill:   rgba(30, 41, 59, .70);
+  --ws-glass-blur:   32px;
+  --ws-glass-border: rgba(255, 255, 255, .15);
+
+  color-scheme: dark;
+}
+
+
+/* =====================================================================
+   CEM · Luminous Spectrum
+   Fuente: luminous_spectrum/DESIGN.md + brandboard CEM
+   ÚNICO TEMA CLARO. Vidrio blanco sobre gris. Es la prueba del contrato:
+   si los componentes se ven correctos aquí y en Happy Art sin ningún
+   condicional en el código, el sistema de tokens está bien diseñado.
+   ===================================================================== */
+[data-ws="cem"] {
+  --ws-bg:              #E9ECEF;
+  --ws-surface:         rgba(255, 255, 255, .70);
+  --ws-surface-2:       #F3F4F5;
+  --ws-surface-3:       #FFFFFF;
+
+  --ws-ink:             #1F1F1F;              /* Carbón */
+  --ws-ink-2:           #444748;
+  --ws-ink-muted:       #747878;
+  --ws-line:            #C4C7C7;
+
+  --ws-accent:          #3E7BFF;              /* Azul CEM */
+  --ws-accent-hover:    #9B5CFF;              /* Púrpura CEM */
+  --ws-accent-contrast: #FFFFFF;
+  --ws-accent-soft:     rgba(62, 123, 255, .12);
+
+  --ws-success:         #7EFF72;              /* Verde CEM */
+  --ws-warning:         #FF8A00;              /* Naranja CEM */
+  --ws-critical:        #FF45A6;              /* Rosa CEM */
+  --ws-info:            #00E0D1;              /* Turquesa CEM */
+
+  --ws-font-display: Poppins, system-ui, sans-serif;
+  --ws-font-body:    Poppins, system-ui, sans-serif;
+  --ws-font-mono:    "JetBrains Mono", ui-monospace, monospace;
+
+  --ws-radius-base:  16px;                    /* CEM es más redondeado */
+  --ws-radius-lg:    16px;
+
+  --ws-glass-fill:   rgba(255, 255, 255, .70);
+  --ws-glass-blur:   30px;
+  --ws-glass-border: rgba(255, 255, 255, .90);
+
+  /* Extra de marca: espectro completo para gráficos categóricos */
+  --cem-spectrum-1: #7EFF72;
+  --cem-spectrum-2: #FFE45E;
+  --cem-spectrum-3: #FF8A00;
+  --cem-spectrum-4: #FF45A6;
+  --cem-spectrum-5: #9B5CFF;
+  --cem-spectrum-6: #3E7BFF;
+  --cem-spectrum-7: #00E0D1;
+
+  --shadow-1: 0 4px 12px rgba(0,0,0,.03);
+  --shadow-2: 0 20px 40px rgba(0,0,0,.04);
+  --shadow-3: 0 28px 60px rgba(0,0,0,.08);
+
+  color-scheme: light;
+}
+
+
+/* =====================================================================
+   IMPULSO DIGITAL · Digital Impulse Glassmorphism
+   Fuente: digital_impulse_glassmorphism/DESIGN.md
+   Azul digital + neón sobre espacio profundo. Energía de agencia.
+   ===================================================================== */
+[data-ws="impulso"] {
+  --ws-bg:              #10131A;
+  --ws-surface:         #191B23;
+  --ws-surface-2:       #1D2027;
+  --ws-surface-3:       #272A31;
+
+  --ws-ink:             #E1E2EC;
+  --ws-ink-2:           #C2C6D6;
+  --ws-ink-muted:       #8C909F;
+  --ws-line:            #32353C;
+
+  --ws-accent:          #4D8EFF;
+  --ws-accent-hover:    #ADC6FF;
+  --ws-accent-contrast: #002E6A;
+  --ws-accent-soft:     rgba(77, 142, 255, .16);
+
+  --ws-success:         #00E6A3;
+  --ws-warning:         #FF8A00;
+  --ws-critical:        #FF3CAC;
+  --ws-info:            #00CFFF;
+
+  --ws-font-display: Poppins, system-ui, sans-serif;
+  --ws-font-body:    Inter, system-ui, sans-serif;
+  --ws-font-mono:    "JetBrains Mono", ui-monospace, monospace;
+
+  --ws-radius-base:  8px;
+  --ws-radius-lg:    16px;
+
+  --ws-glass-fill:   rgba(255, 255, 255, .05);
+  --ws-glass-blur:   12px;
+  --ws-glass-border: rgba(255, 255, 255, .15);
+
+  color-scheme: dark;
+}
+
+
+/* =====================================================================
+   ESCUELA DIGITAL · SOY OSCAR · MANUEL
+   Decisión del 17 ago 2026: heredan el tema núcleo, sin marca propia.
+
+   No necesitan bloque: al no declarar [data-ws="…"], la cascada resuelve
+   a :root, que ES el tema Hillary OS. Cero CSS, cero mantenimiento.
+   Se listan aquí solo para dejar constancia de que es deliberado.
+
+   Para darle identidad propia a cualquiera de las tres más adelante:
+   copiar un bloque de marca de arriba, cambiar los valores y declarar
+   su [data-ws="slug"]. No se toca ningún componente.
+
+     [data-ws="escuela-digital"] { … }
+     [data-ws="soy-oscar"]       { … }
+     [data-ws="manuel"]          { … }
+
+   Único ajuste: el switcher las distingue por color de pastilla, no por
+   tema completo, para que no se confundan entre sí en la navegación.
+   ===================================================================== */
+[data-ws="escuela-digital"] { --ws-chip: #00B8D4; }
+[data-ws="soy-oscar"]       { --ws-chip: #E8E8ED; }
+[data-ws="manuel"]          { --ws-chip: #4EDEA3; }
+
+/* Las cinco con marca propia también definen su pastilla */
+[data-ws="hillary"]     { --ws-chip: #8083FF; }
+[data-ws="happy-art"]   { --ws-chip: #FF544B; }
+[data-ws="marketologa"] { --ws-chip: #7A3CFF; }
+[data-ws="cem"]         { --ws-chip: #3E7BFF; }
+[data-ws="impulso"]     { --ws-chip: #4D8EFF; }
+
+
+/* =====================================================================
+   RENDIMIENTO Y ACCESIBILIDAD
+   El vidrio a 32px es la causa principal de tirones en Safari iOS.
+   ===================================================================== */
+@media (max-width: 767px) {
+  :root, [data-ws] { --ws-glass-blur: 8px; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root, [data-ws] {
+    --ws-glass-fill: var(--ws-surface-2);
+    --ws-glass-blur: 0px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; }
+}
+
+@media (prefers-contrast: more) {
+  :root, [data-ws] {
+    --ws-line: var(--ws-ink-muted);
+    --ws-glass-fill: var(--ws-surface-2);
+    --ws-glass-blur: 0px;
+  }
+}
+
+
+/* =====================================================================
+   USO · así se ve un componente. Cero colores literales.
+   ===================================================================== */
+.panel {
+  background: var(--ws-glass-fill);
+  backdrop-filter: blur(var(--ws-glass-blur));
+  -webkit-backdrop-filter: blur(var(--ws-glass-blur));
+  border: 1px solid var(--ws-glass-border);
+  border-radius: var(--ws-radius-lg);
+  padding: var(--widget-pad);
+  color: var(--ws-ink);
+  box-shadow: var(--shadow-2);
+}
+
+.metric-value {
+  font-family: var(--ws-font-display);
+  font-size: var(--t-display);
+  line-height: var(--t-display-lh);
+  font-weight: var(--t-display-w);
+  letter-spacing: var(--t-display-ls);
+  font-variant-numeric: tabular-nums;
+  color: var(--ws-ink);
+}
+
+.label-caps {
+  font-family: var(--ws-font-body);
+  font-size: var(--t-label-caps);
+  line-height: var(--t-label-caps-lh);
+  font-weight: var(--t-label-caps-w);
+  letter-spacing: var(--t-label-caps-ls);
+  text-transform: uppercase;
+  color: var(--ws-ink-muted);
+}
+
+.btn-primary {
+  background: var(--ws-accent);
+  color: var(--ws-accent-contrast);
+  border-radius: var(--ws-radius-base);
+  min-height: var(--touch-min);
+  font-family: var(--ws-font-body);
+  transition: background var(--dur-fast) var(--ease);
+}
+.btn-primary:hover { background: var(--ws-accent-hover); }
+.btn-primary:focus-visible {
+  outline: 2px solid var(--ws-accent);
+  outline-offset: 2px;
+}
+
+.status--ok       { color: var(--ws-success);  background: color-mix(in srgb, var(--ws-success) 14%, transparent); }
+.status--warn     { color: var(--ws-warning);  background: color-mix(in srgb, var(--ws-warning) 14%, transparent); }
+.status--critical { color: var(--ws-critical); background: color-mix(in srgb, var(--ws-critical) 14%, transparent); }

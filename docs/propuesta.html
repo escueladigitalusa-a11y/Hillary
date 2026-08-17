@@ -1,0 +1,2249 @@
+<title>Hillary OS Blueprint</title>
+
+<style>
+  :root {
+    --ground:      #EEF0F6;
+    --surface:     #FFFFFF;
+    --surface-2:   #F6F7FB;
+    --sunken:      #E4E7F0;
+    --ink:         #141826;
+    --ink-2:       #3D4358;
+    --muted:       #5F6579;
+    --faint:       #8B90A3;
+    --line:        #D8DCE8;
+    --line-soft:   #E7EAF2;
+    --accent:      #4A3FD4;
+    --accent-soft: #ECEBFC;
+    --ok:          #00734D;
+    --ok-soft:     #E0F3EC;
+    --warn:        #8A5D00;
+    --warn-soft:   #FBF0DA;
+    --crit:        #C42246;
+    --crit-soft:   #FCE7EC;
+    --plate:       #F7F8FC;
+    --plate-line:  #DCE0EC;
+
+    --f-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --f-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, "Cascadia Mono", monospace;
+
+    --measure: 74ch;
+    --rail: 268px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground:      #080F1E;
+      --surface:     #101828;
+      --surface-2:   #151E31;
+      --sunken:      #0B1424;
+      --ink:         #DDE4F7;
+      --ink-2:       #B6BFD8;
+      --muted:       #8891AC;
+      --faint:       #667090;
+      --line:        #232E45;
+      --line-soft:   #1A2337;
+      --accent:      #A9AAFF;
+      --accent-soft: #1B1F45;
+      --ok:          #4EDEA3;
+      --ok-soft:     #0C2A22;
+      --warn:        #E9C349;
+      --warn-soft:   #2A2312;
+      --crit:        #FF7A8A;
+      --crit-soft:   #2D131C;
+      --plate:       #F7F8FC;
+      --plate-line:  #DCE0EC;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground:      #080F1E;
+    --surface:     #101828;
+    --surface-2:   #151E31;
+    --sunken:      #0B1424;
+    --ink:         #DDE4F7;
+    --ink-2:       #B6BFD8;
+    --muted:       #8891AC;
+    --faint:       #667090;
+    --line:        #232E45;
+    --line-soft:   #1A2337;
+    --accent:      #A9AAFF;
+    --accent-soft: #1B1F45;
+    --ok:          #4EDEA3;
+    --ok-soft:     #0C2A22;
+    --warn:        #E9C349;
+    --warn-soft:   #2A2312;
+    --crit:        #FF7A8A;
+    --crit-soft:   #2D131C;
+    --plate:       #F7F8FC;
+    --plate-line:  #DCE0EC;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--f-sans);
+    font-size: 15px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+  }
+
+  /* ---------- shell ---------- */
+  .shell {
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    gap: 0;
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+
+  .rail {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 40px 24px 40px 32px;
+    border-right: 1px solid var(--line);
+  }
+
+  .rail-brand {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 20px;
+  }
+
+  .rail nav { display: flex; flex-direction: column; gap: 1px; }
+
+  .rail a {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 8px;
+    align-items: baseline;
+    padding: 5px 8px 5px 4px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.35;
+    border-left: 2px solid transparent;
+  }
+  .rail a:hover { color: var(--ink); background: var(--surface); }
+  .rail a .n {
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    color: var(--faint);
+    font-variant-numeric: tabular-nums;
+  }
+  .rail a:hover .n { color: var(--accent); }
+  .rail .grp {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin: 20px 0 6px 4px;
+  }
+
+  main { padding: 40px 48px 140px; min-width: 0; }
+  .col { max-width: var(--measure); }
+
+  /* ---------- masthead ---------- */
+  .masthead { margin-bottom: 56px; }
+  .eyebrow {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 14px;
+  }
+  h1 {
+    font-size: 46px;
+    line-height: 1.04;
+    letter-spacing: -0.032em;
+    font-weight: 700;
+    margin: 0 0 18px;
+    text-wrap: balance;
+  }
+  .lede {
+    font-size: 18.5px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    max-width: 62ch;
+    margin: 0 0 28px;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .meta div {
+    padding: 12px 22px 12px 0;
+    margin-right: 22px;
+    border-right: 1px solid var(--line-soft);
+  }
+  .meta div:last-child { border-right: 0; }
+  .meta dt {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 3px;
+  }
+  .meta dd { margin: 0; font-size: 14px; font-weight: 600; }
+
+  /* ---------- sections ---------- */
+  section { margin-bottom: 72px; scroll-margin-top: 24px; }
+
+  .sec-head {
+    display: grid;
+    grid-template-columns: 46px 1fr;
+    gap: 12px;
+    align-items: start;
+    border-top: 2px solid var(--ink);
+    padding-top: 14px;
+    margin-bottom: 26px;
+  }
+  .sec-num {
+    font-family: var(--f-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    padding-top: 7px;
+    font-variant-numeric: tabular-nums;
+  }
+  h2 {
+    font-size: 27px;
+    line-height: 1.2;
+    letter-spacing: -0.022em;
+    font-weight: 680;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .sec-sub {
+    grid-column: 2;
+    color: var(--muted);
+    font-size: 14.5px;
+    margin: 5px 0 0;
+    max-width: 60ch;
+  }
+
+  h3 {
+    font-size: 17px;
+    letter-spacing: -0.012em;
+    font-weight: 660;
+    margin: 34px 0 10px;
+    text-wrap: balance;
+  }
+  h4 {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--faint);
+    font-weight: 600;
+    margin: 26px 0 10px;
+  }
+  p { margin: 0 0 14px; max-width: var(--measure); }
+  ul, ol { max-width: var(--measure); padding-left: 20px; margin: 0 0 14px; }
+  li { margin-bottom: 6px; }
+  strong { font-weight: 640; color: var(--ink); }
+  code {
+    font-family: var(--f-mono);
+    font-size: 0.855em;
+    background: var(--sunken);
+    padding: 1.5px 5px;
+    border-radius: 4px;
+    color: var(--ink-2);
+  }
+  a { color: var(--accent); }
+
+  /* ---------- wide breakout ---------- */
+  .wide { max-width: min(1000px, 100%); }
+
+  .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  /* ---------- tables ---------- */
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13.2px;
+    font-variant-numeric: tabular-nums;
+  }
+  th {
+    text-align: left;
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--faint);
+    font-weight: 600;
+    padding: 0 14px 8px 0;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  td {
+    padding: 9px 14px 9px 0;
+    border-bottom: 1px solid var(--line-soft);
+    vertical-align: top;
+    color: var(--ink-2);
+  }
+  td:first-child { color: var(--ink); font-weight: 560; }
+  tbody tr:hover td { background: var(--surface); }
+  td .mono, th .mono { font-family: var(--f-mono); font-size: 12px; }
+  .num { text-align: right; }
+
+  table.kpi td:nth-child(2) {
+    font-family: var(--f-mono);
+    font-size: 11.8px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  table.kpi td:first-child { white-space: nowrap; }
+
+  .tbl-cap {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin: 10px 0 0;
+  }
+
+  /* ---------- cards ---------- */
+  .cards {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(228px, 1fr));
+    margin: 0 0 16px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 15px 16px;
+  }
+  .card h5 {
+    margin: 0 0 6px;
+    font-size: 14.5px;
+    font-weight: 640;
+    letter-spacing: -0.008em;
+  }
+  .card p { margin: 0; font-size: 13.2px; color: var(--muted); line-height: 1.5; }
+  .card .tag {
+    font-family: var(--f-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--faint);
+    display: block;
+    margin-bottom: 7px;
+  }
+
+  /* ---------- decision list ---------- */
+  .decisions { display: flex; flex-direction: column; gap: 0; margin-bottom: 20px; }
+  .dec {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .dec:first-child { border-top: 1px solid var(--line); }
+  .dec-n {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--surface);
+    background: var(--accent);
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin-top: 2px;
+  }
+  .dec h5 { margin: 0 0 4px; font-size: 15.5px; font-weight: 640; letter-spacing: -0.01em; }
+  .dec p { margin: 0; font-size: 14px; color: var(--muted); }
+
+  /* ---------- callouts ---------- */
+  .note {
+    border-left: 2px solid var(--accent);
+    background: var(--surface);
+    padding: 14px 18px;
+    border-radius: 0 7px 7px 0;
+    margin: 20px 0;
+    font-size: 14px;
+    max-width: var(--measure);
+  }
+  .note.risk { border-left-color: var(--crit); }
+  .note.ok { border-left-color: var(--ok); }
+  .note strong:first-child { display: block; margin-bottom: 4px; }
+  .note p:last-child { margin-bottom: 0; }
+
+  /* ---------- pills ---------- */
+  .pill {
+    display: inline-block;
+    font-family: var(--f-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    padding: 2.5px 7px;
+    border-radius: 4px;
+    font-weight: 600;
+    white-space: nowrap;
+    background: var(--sunken);
+    color: var(--muted);
+  }
+  .pill.v1 { background: var(--accent-soft); color: var(--accent); }
+  .pill.hi { background: var(--crit-soft); color: var(--crit); }
+  .pill.md { background: var(--warn-soft); color: var(--warn); }
+  .pill.lo { background: var(--ok-soft); color: var(--ok); }
+
+  /* ---------- code blocks ---------- */
+  pre {
+    background: var(--sunken);
+    border: 1px solid var(--line-soft);
+    border-radius: 8px;
+    padding: 15px 17px;
+    overflow-x: auto;
+    font-family: var(--f-mono);
+    font-size: 12.2px;
+    line-height: 1.62;
+    margin: 0 0 16px;
+    color: var(--ink-2);
+  }
+  pre .c { color: var(--faint); }
+  pre .k { color: var(--accent); font-weight: 600; }
+
+  /* ---------- diagram plates (fixed light, both themes) ---------- */
+  .plate {
+    background: var(--plate);
+    border: 1px solid var(--plate-line);
+    border-radius: 10px;
+    padding: 20px 16px;
+    margin: 0 0 8px;
+    overflow-x: auto;
+    color: #141826;
+  }
+  .plate pre.mermaid {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* ---------- brand theme strip ---------- */
+  .themes { display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px; }
+  .theme {
+    display: grid;
+    grid-template-columns: 178px 1fr 152px;
+    gap: 16px;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 13px 15px;
+    background: var(--surface);
+  }
+  .theme-id { display: flex; flex-direction: column; gap: 2px; }
+  .theme-id b { font-size: 14.5px; font-weight: 650; letter-spacing: -0.01em; }
+  .theme-id span {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .sw { display: flex; gap: 0; border-radius: 5px; overflow: hidden; height: 30px; }
+  .sw i { flex: 1; display: block; }
+  .theme-font {
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    color: var(--muted);
+    line-height: 1.5;
+    text-align: right;
+  }
+
+  /* ---------- phase bars ---------- */
+  .phases { display: flex; flex-direction: column; gap: 3px; }
+  .phase {
+    display: grid;
+    grid-template-columns: 132px 1fr 96px;
+    gap: 14px;
+    align-items: center;
+    font-size: 13.2px;
+    padding: 6px 0;
+  }
+  .phase b { font-weight: 620; }
+  .phase small { display: block; color: var(--faint); font-size: 11.5px; font-family: var(--f-mono); }
+  .bar { height: 24px; background: var(--sunken); border-radius: 4px; position: relative; overflow: hidden; }
+  .bar i {
+    position: absolute;
+    top: 0; bottom: 0;
+    background: var(--accent);
+    border-radius: 4px;
+    opacity: 0.9;
+    display: block;
+  }
+  .phase-w {
+    font-family: var(--f-mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .scale-row {
+    display: grid;
+    grid-template-columns: 132px 1fr 96px;
+    gap: 14px;
+    font-family: var(--f-mono);
+    font-size: 10px;
+    color: var(--faint);
+    letter-spacing: 0.08em;
+    margin-top: 6px;
+  }
+  .scale { display: flex; justify-content: space-between; }
+
+  /* ---------- tree ---------- */
+  .tree {
+    font-family: var(--f-mono);
+    font-size: 12.2px;
+    line-height: 1.75;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px 20px;
+    overflow-x: auto;
+    color: var(--ink-2);
+    white-space: pre;
+    margin: 0 0 8px;
+  }
+  .tree b { color: var(--ink); font-weight: 600; }
+  .tree em { color: var(--faint); font-style: normal; }
+
+  /* ---------- gherkin ---------- */
+  .ac {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .ac-id {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 5px;
+  }
+  .ac b { font-size: 14.2px; display: block; margin-bottom: 7px; font-weight: 620; }
+  .ac dl { margin: 0; font-size: 13.2px; color: var(--ink-2); }
+  .ac dt {
+    font-family: var(--f-mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--faint);
+    float: left;
+    width: 62px;
+    clear: left;
+    padding-top: 2.5px;
+  }
+  .ac dd { margin: 0 0 3px 62px; }
+
+  /* ---------- footer ---------- */
+  .signoff {
+    border-top: 2px solid var(--ink);
+    padding-top: 22px;
+    margin-top: 20px;
+  }
+
+  @media (max-width: 940px) {
+    .shell { grid-template-columns: 1fr; }
+    .rail {
+      position: static;
+      height: auto;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 24px 22px;
+    }
+    .rail nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 0 8px;
+    }
+    .rail .grp { grid-column: 1 / -1; }
+    main { padding: 28px 22px 100px; }
+    h1 { font-size: 33px; }
+    .lede { font-size: 16.5px; }
+    h2 { font-size: 22px; }
+    .sec-head { grid-template-columns: 34px 1fr; gap: 8px; }
+    .theme { grid-template-columns: 1fr; gap: 10px; }
+    .theme-font { text-align: left; }
+    .phase, .scale-row { grid-template-columns: 92px 1fr 62px; gap: 8px; font-size: 12px; }
+    .meta div { border-right: 0; padding-right: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+  a:focus-visible, .rail a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+</style>
+
+<div class="shell">
+
+<aside class="rail">
+  <div class="rail-brand">Hillary OS · Blueprint</div>
+  <nav>
+    <a href="#resumen"><span class="n">00</span><span>Resumen y decisiones</span></a>
+    <div class="grp">Producto</div>
+    <a href="#prd"><span class="n">01</span><span>PRD</span></a>
+    <a href="#ia"><span class="n">02</span><span>Arquitectura de información</span></a>
+    <a href="#sitemap"><span class="n">03</span><span>Sitemap</span></a>
+    <a href="#flows"><span class="n">04</span><span>User flows</span></a>
+    <div class="grp">Datos</div>
+    <a href="#schema"><span class="n">05</span><span>Database schema</span></a>
+    <a href="#erd"><span class="n">06</span><span>Diagrama entidad-relación</span></a>
+    <a href="#kpi"><span class="n">07</span><span>Diccionario de KPIs</span></a>
+    <div class="grp">Interfaz</div>
+    <a href="#ds"><span class="n">08</span><span>Design system</span></a>
+    <a href="#components"><span class="n">09</span><span>Arquitectura de componentes</span></a>
+    <div class="grp">Ingeniería</div>
+    <a href="#tech"><span class="n">10</span><span>Arquitectura técnica</span></a>
+    <a href="#roadmap"><span class="n">11</span><span>Roadmap</span></a>
+    <a href="#v1"><span class="n">12</span><span>Alcance V1</span></a>
+    <a href="#backlog"><span class="n">13</span><span>Backlog priorizado</span></a>
+    <a href="#ac"><span class="n">14</span><span>Criterios de aceptación</span></a>
+    <a href="#riesgos"><span class="n">15</span><span>Riesgos técnicos</span></a>
+    <a href="#stack"><span class="n">16</span><span>Stack recomendado</span></a>
+    <div class="grp">Cierre</div>
+    <a href="#aprobacion"><span class="n">→</span><span>Qué necesito aprobado</span></a>
+  </nav>
+</aside>
+
+<main>
+
+  <header class="masthead">
+    <p class="eyebrow">Propuesta de arquitectura · v1.2 · Aprobada · Capa de datos entregada</p>
+    <h1>Hillary OS</h1>
+    <p class="lede">Un solo sistema operativo para siete marcas. Este documento define qué se construye, cómo se modelan los datos, cómo se ve y en qué orden se entrega — antes de escribir una sola línea de producto.</p>
+    <dl class="meta">
+      <div><dt>Fecha</dt><dd>17 agosto 2026</dd></div>
+      <div><dt>Entregables</dt><dd>16 de 16</dd></div>
+      <div><dt>Workspaces</dt><dd>7 + N</dd></div>
+      <div><dt>Entidades</dt><dd>58 tablas</dd></div>
+      <div><dt>Fases</dt><dd>V1 → V6</dd></div>
+    </dl>
+  </header>
+
+  <!-- ============ 00 RESUMEN ============ -->
+  <section id="resumen">
+    <div class="sec-head">
+      <div class="sec-num">00</div>
+      <div>
+        <h2>Resumen ejecutivo</h2>
+        <p class="sec-sub">Seis decisiones sostienen todo lo demás. Si estas seis se aprueban, el resto del documento se deriva de ellas.</p>
+      </div>
+    </div>
+
+    <p>Pediste no construir siete aplicaciones. La consecuencia real de esa decisión no es "compartir el login": es que <strong>las estructuras repetidas del negocio se modelan una sola vez y se instancian como datos</strong>. Un pipeline de CRM y un pipeline de producción de cuadros son el mismo objeto con distintas filas. Un diplomado y una masterclass son el mismo árbol con distinta profundidad. Un cliente y un proveedor son la misma persona con distinto rol.</p>
+
+    <p>Ese es el eje de la propuesta. Sin él, Hillary OS son 200 pantallas hechas a mano que se rompen cuando agregas la empresa número ocho. Con él, son ~22 componentes motor y una base de datos que crece por inserción, no por migración.</p>
+
+    <div class="decisions">
+      <div class="dec">
+        <div class="dec-n">1</div>
+        <div>
+          <h5>Una base de datos, <code>workspace_id</code> en todo, aislamiento por RLS</h5>
+          <p>Postgres único. Cada fila lleva su empresa. Las políticas de Row Level Security garantizan que un query jamás cruce workspaces por accidente. Agregar "empresa nueva" es un <code>INSERT</code>, no un despliegue.</p>
+        </div>
+      </div>
+      <div class="dec">
+        <div class="dec-n">2</div>
+        <div>
+          <h5>Los pipelines son datos, no código</h5>
+          <p>CRM, pedidos de Happy Art, pipeline de contenido, prospección de Marketóloga y producción de cursos CEM usan las mismas dos tablas: <code>pipelines</code> y <code>pipeline_stages</code>. Nueve flujos distintos, un solo tablero Kanban, cero código duplicado.</p>
+        </div>
+      </div>
+      <div class="dec">
+        <div class="dec-n">3</div>
+        <div>
+          <h5>Un solo directorio de personas</h5>
+          <p><code>contacts</code> + <code>contact_roles</code>. La misma persona puede ser lead en Impulso, cliente en Happy Art, estudiante en CEM y proveedor en Marketóloga sin duplicarse. El historial de relación es uno solo.</p>
+        </div>
+      </div>
+      <div class="dec">
+        <div class="dec-n">4</div>
+        <div>
+          <h5>La jerarquía educativa es recursiva</h5>
+          <p>Una tabla auto-referenciada <code>learning_nodes</code> resuelve Masterclass→Módulo, Curso→Módulo→Clase y Diplomado→Módulo→Micromódulo→Clase. Si mañana necesitas un quinto nivel, insertas un nodo. No tocas el esquema.</p>
+        </div>
+      </div>
+      <div class="dec">
+        <div class="dec-n">5</div>
+        <div>
+          <h5>Los KPIs son definiciones almacenadas, no queries incrustados</h5>
+          <p><code>kpi_definitions</code> guarda fórmula, fuente y grano. Los dashboards leen definiciones. Cambiar cómo se calcula el margen es editar una fila, no recompilar seis pantallas. Es también lo que hace posible el diccionario del punto 07.</p>
+        </div>
+      </div>
+      <div class="dec">
+        <div class="dec-n">6</div>
+        <div>
+          <h5>La marca es una capa de tokens; la estructura nunca cambia</h5>
+          <p>Cada workspace define ~24 variables CSS: color, acento, par tipográfico y textura de superficie. Espaciado, retícula, radios y comportamiento son globales. Happy Art se siente Happy Art sin que deje de sentirse Hillary OS.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="note risk">
+      <strong>El riesgo principal no es técnico.</strong>
+      <p>Un sistema de 58 entidades muere por falta de alimentación, no por fallas de arquitectura. Si registrar un gasto, una idea o un pedido cuesta más de cinco segundos, en seis semanas vuelves a WhatsApp y a las notas del teléfono. Por eso el Quick Add con parsing de lenguaje natural, las plantillas y la captura offline no son características de V3: <strong>son requisito de supervivencia de V1</strong>. Y por eso recomiendo no encender los siete workspaces el mismo día — el plan arranca con dos.</p>
+    </div>
+  </section>
+
+  <!-- ============ 01 PRD ============ -->
+  <section id="prd">
+    <div class="sec-head">
+      <div class="sec-num">01</div>
+      <div>
+        <h2>Product Requirements Document</h2>
+        <p class="sec-sub">Qué es, para quién, qué resuelve y cómo sabremos que funcionó.</p>
+      </div>
+    </div>
+
+    <h3>Visión</h3>
+    <p>Hillary OS es un centro de mando personal y empresarial que convierte operaciones dispersas en siete negocios en un único sistema medible, visual y accionable. No es un gestor de tareas: es la capa de decisión sobre la que se opera todo el portafolio.</p>
+
+    <h3>Usuario primario</h3>
+    <p>Operadora-fundadora con múltiples marcas simultáneas, alternando en un mismo día entre producción creativa, docencia, servicio a clientes de agencia y decisiones financieras. Alta tolerancia a densidad de información, cero tolerancia a fricción de captura. Trabaja en escritorio para análisis y en móvil para captura y consulta.</p>
+
+    <h3>Usuarios secundarios (V5+)</h3>
+    <p>Empleados y colaboradores de Impulso Digital con acceso restringido a sus clientes y tareas asignadas; profesores de CEM con acceso a los módulos que producen. Ninguno ve finanzas globales.</p>
+
+    <h3>Problemas que resuelve</h3>
+    <div class="cards">
+      <div class="card"><span class="tag">Fragmentación</span><h5>Siete negocios, siete sistemas</h5><p>La información vive en hojas de cálculo, chats, notas y cabezas. Ninguna pregunta transversal tiene respuesta rápida.</p></div>
+      <div class="card"><span class="tag">Ceguera financiera</span><h5>No saber qué es rentable</h5><p>Ingresos visibles, costos difusos. Imposible responder qué cliente, producto o contenido deja dinero.</p></div>
+      <div class="card"><span class="tag">Prioridad</span><h5>Urgente desplaza a importante</h5><p>Sin ponderación de impacto, el día lo define quien grita más fuerte.</p></div>
+      <div class="card"><span class="tag">Memoria</span><h5>Ideas que se pierden</h5><p>Lo capturado en el momento no llega al sistema donde se ejecuta.</p></div>
+      <div class="card"><span class="tag">Atribución</span><h5>Contenido sin retorno medible</h5><p>Se publica constantemente sin saber qué pieza generó qué venta.</p></div>
+      <div class="card"><span class="tag">Producción</span><h5>Cursos sin trazabilidad</h5><p>Un diplomado en desarrollo no tiene porcentaje real de avance ni cuello de botella identificado.</p></div>
+    </div>
+
+    <h3>Objetivos del producto</h3>
+    <ol>
+      <li><strong>Una sola pregunta matutina.</strong> Abrir la app y saber en menos de 30 segundos qué hacer hoy, qué es urgente y qué empresa necesita atención.</li>
+      <li><strong>Verdad financiera diaria.</strong> Ingresos, egresos, utilidad, cobros y pagos por empresa, actualizados sin trabajo manual de consolidación.</li>
+      <li><strong>Captura sin fricción.</strong> De pensamiento a registro estructurado en menos de cinco segundos, desde cualquier pantalla y sin conexión.</li>
+      <li><strong>Prioridad ponderada por impacto.</strong> El sistema distingue avanzar de estar ocupada.</li>
+      <li><strong>Cierre de ciclo.</strong> Toda unidad de trabajo — tarea, contenido, pedido, clase, cliente — termina en una métrica.</li>
+      <li><strong>Crecimiento sin código.</strong> Empresa, categoría, pipeline, servicio o KPI nuevo se crea desde la interfaz.</li>
+    </ol>
+
+    <h3>No-objetivos (declarados explícitamente)</h3>
+    <ul>
+      <li><strong>No</strong> es un ERP contable con partida doble ni sustituye la contabilidad fiscal. Registra flujo de caja gerencial y exporta.</li>
+      <li><strong>No</strong> es un LMS con estudiantes conectados. CEM administra la <em>producción</em> y las <em>ventas</em> de los programas; la entrega sigue en su plataforma actual.</li>
+      <li><strong>No</strong> publica automáticamente en redes en V1. Planifica, versiona y mide; la publicación es manual hasta V3.</li>
+      <li><strong>No</strong> es multi-tenant comercial. Es una instancia para tu organización, con invitados.</li>
+      <li><strong>No</strong> replica el chat de atención a clientes de Happy Art. Registra volumen y conversión, no conversaciones.</li>
+    </ul>
+
+    <h3>Métricas de éxito del producto</h3>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Señal</th><th>Cómo se mide</th><th>Meta a 90 días</th></tr></thead>
+      <tbody>
+        <tr><td>Adopción real</td><td>Días con al menos una captura</td><td>≥ 85% de los días</td></tr>
+        <tr><td>Velocidad de captura</td><td>Mediana de segundos entre abrir Quick Add y guardar</td><td>&lt; 5 s</td></tr>
+        <tr><td>Cobertura financiera</td><td>% de movimientos del mes registrados vs. extracto real</td><td>≥ 95%</td></tr>
+        <tr><td>Sustitución</td><td>Hojas de cálculo paralelas aún en uso</td><td>0 para tareas y finanzas</td></tr>
+        <tr><td>Cierre de ciclo</td><td>% de contenido publicado con métricas cargadas a 7 días</td><td>≥ 80%</td></tr>
+        <tr><td>Utilidad de decisión</td><td>Revisiones semanales completadas</td><td>≥ 11 de 13</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Restricciones</h3>
+    <ul>
+      <li>PWA instalable — sin tiendas de aplicaciones, sin binarios nativos.</li>
+      <li>Operable con conexión intermitente: lectura del día y captura deben funcionar offline.</li>
+      <li>Interfaz en español; datos y esquema en inglés para mantener el código consistente.</li>
+      <li>Zona horaria configurable por workspace; todo se almacena en UTC.</li>
+      <li>Presupuesto de infraestructura de arranque bajo: la arquitectura debe correr dentro de planes gratuitos o de bajo costo hasta superar el uso real.</li>
+    </ul>
+  </section>
+
+  <!-- ============ 02 IA ============ -->
+  <section id="ia">
+    <div class="sec-head">
+      <div class="sec-num">02</div>
+      <div>
+        <h2>Arquitectura de información</h2>
+        <p class="sec-sub">Cuatro niveles de contexto y una capa de objetos que los atraviesa todos.</p>
+      </div>
+    </div>
+
+    <p>La estructura que planteaste — Command Center → Empresas → Áreas → Proyectos → Tareas → Datos → Analytics — es correcta como jerarquía de <em>navegación</em>, pero incompleta como modelo de <em>información</em>. Le falta reconocer que hay objetos que no pertenecen a ningún nivel: viven en todos. Un comentario, un archivo adjunto, una etiqueta, una notificación o una automatización aplican igual a una tarea, a un pedido y a una clase.</p>
+
+    <div class="wide plate">
+      <pre class="mermaid">
+%%{init:{'theme':'base','themeVariables':{'primaryColor':'#EFF0FA','primaryTextColor':'#141826','primaryBorderColor':'#8B8FE0','lineColor':'#8B90A3','fontFamily':'ui-monospace, SFMono-Regular, Menlo, monospace','fontSize':'12px'}}}%%
+flowchart TB
+  subgraph N1["NIVEL 1 · GLOBAL"]
+    CC["Command Center<br/>Today · Inbox · Prioridades · Calendario · Analytics"]
+  end
+  subgraph N2["NIVEL 2 · WORKSPACE (empresa)"]
+    W["Happy Art · Marketóloga · CEM · Impulso<br/>Escuela Digital · Soy Oscar · Manuel · + N"]
+  end
+  subgraph N3["NIVEL 3 · MÓDULO (área funcional)"]
+    M["Tareas · Proyectos · CRM · Finanzas · Catálogo<br/>Contenido · Educación · Equipo · Metas · Hábitos"]
+  end
+  subgraph N4["NIVEL 4 · REGISTRO"]
+    R["Tarea · Pedido · Contacto · Transacción<br/>Pieza de contenido · Clase · Cliente"]
+  end
+  X["CAPA TRANSVERSAL<br/>tags · comentarios · adjuntos · actividad<br/>notificaciones · plantillas · automatizaciones<br/>vistas guardadas · campos personalizados"]
+  CC --> W --> M --> R
+  X -.aplica a.-> CC
+  X -.aplica a.-> W
+  X -.aplica a.-> M
+  X -.aplica a.-> R
+      </pre>
+    </div>
+    <p class="tbl-cap">Fig. 2.1 — Cuatro niveles de contexto más la capa transversal polimórfica</p>
+
+    <h3>Reglas de la arquitectura</h3>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Regla</th><th>Implicación</th></tr></thead>
+      <tbody>
+        <tr><td>Contexto heredado</td><td>Crear algo dentro de un workspace preselecciona empresa, marca y moneda. Nunca se pide dos veces el mismo dato.</td></tr>
+        <tr><td>Alcance conmutable</td><td>Todo módulo tiene versión global (todas las empresas) y versión filtrada. El switcher de empresa cambia el alcance, no la navegación.</td></tr>
+        <tr><td>Registro único, muchas vistas</td><td>Una tarea aparece en Today, Kanban, calendario, proyecto, cliente y responsable. Es la misma fila.</td></tr>
+        <tr><td>Áreas configurables</td><td>"Área" no es un enum. Es un término de taxonomía por workspace: Happy Art tiene Producción e Instalaciones; CEM tiene Producción Académica y Ventas.</td></tr>
+        <tr><td>Todo objeto es direccionable</td><td>Cada registro tiene URL propia y se abre en panel lateral sin perder la pantalla de fondo.</td></tr>
+        <tr><td>Analytics no es una sección</td><td>Es una capa: cada módulo tiene su propio encabezado de métricas, y Analytics global solo agrega.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>El mapa de unificación</h3>
+    <p>Estas equivalencias son la razón por la que el sistema cabe en 58 tablas y no en 200:</p>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Se ve como</th><th>Realmente es</th><th>Se configura con</th></tr></thead>
+      <tbody>
+        <tr><td>Pipeline de CRM</td><td><code>pipelines</code> + <code>deals</code></td><td>9 etapas: Lead → Ganado/Perdido</td></tr>
+        <tr><td>Pedidos Happy Art</td><td><code>pipelines</code> + <code>orders</code></td><td>10 etapas: Solicitud → Finalizado</td></tr>
+        <tr><td>Pipeline de contenido</td><td><code>pipelines</code> + <code>content_items</code></td><td>10 etapas: Idea → Reciclar</td></tr>
+        <tr><td>Prospección de marcas</td><td><code>pipelines</code> + <code>deals</code> (tipo prospect)</td><td>9 etapas: Descubierto → Cliente</td></tr>
+        <tr><td>Producción de cursos</td><td><code>pipelines</code> + <code>learning_nodes</code></td><td>6 etapas: Planificado → Publicado</td></tr>
+        <tr><td>Banco de ideas TikTok</td><td><code>content_items</code> en etapa Idea</td><td>Filtro guardado, no módulo aparte</td></tr>
+        <tr><td>Cuentas por cobrar / pagar</td><td><code>transactions</code> con <code>due_date</code> + estado</td><td>Vista, no tabla</td></tr>
+        <tr><td>Clientes / leads / proveedores / empleados / estudiantes</td><td><code>contacts</code> + <code>contact_roles</code></td><td>Rol por workspace</td></tr>
+        <tr><td>Productos y servicios</td><td><code>catalog_items</code> con <code>kind</code></td><td>Enum de 2 valores</td></tr>
+        <tr><td>Timeline de YouTube, bloques de podcast, guion de reel</td><td><code>production_blocks</code></td><td>Bloques ordenados con timestamp</td></tr>
+        <tr><td>Curso / diplomado / masterclass / contenido gratuito</td><td><code>learning_programs</code> + <code>learning_nodes</code></td><td>Árbol de profundidad variable</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="tbl-cap">Tabla 2.1 — Once superficies distintas sobre cinco estructuras</p>
+  </section>
+
+  <!-- ============ 03 SITEMAP ============ -->
+  <section id="sitemap">
+    <div class="sec-head">
+      <div class="sec-num">03</div>
+      <div>
+        <h2>Sitemap</h2>
+        <p class="sec-sub">Rutas reales de la aplicación. <span class="pill v1">V1</span> marca lo que existe en la primera entrega.</p>
+      </div>
+    </div>
+
+    <div class="wide tree">/                          <em>redirige a /today</em>
+<b>├─ /today</b>                  <em>Hoy: agenda, vencidas, TOP 3, hábitos, cobros</em>      V1
+<b>├─ /inbox</b>                  <em>Inbox universal y conversión de capturas</em>          V1
+<b>├─ /tasks</b>                  <em>lista · kanban · calendario · timeline · matriz</em>   V1
+│   └─ /tasks/:id
+<b>├─ /calendar</b>               <em>calendario maestro multi-capa</em>                     V1
+<b>├─ /projects</b>               <em>todos los proyectos, todas las empresas</em>           V1
+│   └─ /projects/:id
+<b>├─ /goals</b>                  <em>metas anual · trimestral · mensual · semanal</em>      V2
+│   └─ /goals/:id             <em>progreso, KPIs vinculados, proyección</em>
+<b>├─ /habits</b>                 <em>hábitos + mapa de constancia anual</em>                V1
+<b>├─ /crm</b>                    <em>pipeline global, contactos, seguimientos</em>          V2
+│   ├─ /crm/contacts/:id
+│   └─ /crm/deals/:id
+<b>├─ /finances</b>               <em>consolidado multi-empresa</em>                         V2
+│   ├─ /finances/transactions
+│   ├─ /finances/receivables  <em>cobros pendientes</em>
+│   ├─ /finances/payables     <em>pagos pendientes</em>
+│   └─ /finances/reports
+<b>├─ /content</b>                <em>Content OS global</em>                                 V3
+│   ├─ /content/pipeline      <em>kanban de producción</em>
+│   ├─ /content/calendar
+│   ├─ /content/swipe         <em>biblioteca de referencias</em>
+│   └─ /content/:id           <em>guion, bloques, métricas, ROI</em>
+<b>├─ /files</b>                  <em>media library global</em>                              V3
+<b>├─ /analytics</b>              <em>ejecutivo · productividad · comparativas</em>          V6
+<b>├─ /reviews</b>
+│   ├─ /reviews/weekly        <em>revisión semanal</em>                                     V2
+│   └─ /reviews/monthly       <em>CEO review mensual comparativo</em>                        V6
+<b>├─ /search</b>                 <em>buscador universal (⌘K)</em>                           V1
+<b>├─ /settings</b>               <em>perfil, empresas, taxonomías, plantillas, automatizaciones</em>
+│
+<b>└─ /w/:workspace</b>           <em>workspace con branding propio</em>                     V1
+    ├─ /dashboard            <em>KPIs de la empresa</em>
+    ├─ /tasks · /projects · /calendar · /goals · /habits
+    ├─ /crm · /finances · /catalog · /content · /team · /files
+    │
+    ├─ <b>happy-art/</b>          <em>módulos específicos</em>                               V3
+    │   ├─ /orders           <em>pipeline de pedidos con checklist</em>
+    │   ├─ /production       <em>cola de producción</em>
+    │   ├─ /installations    <em>agenda de instalaciones</em>
+    │   └─ /ads              <em>inversión, ROAS, escalado semanal</em>
+    │
+    ├─ <b>marketologa/</b>                                                                  V3
+    │   ├─ /strategy         <em>estrategia renovable a 30 días</em>
+    │   ├─ /tiktok           <em>banco de ideas</em>
+    │   ├─ /youtube          <em>studio con timeline por bloques</em>
+    │   ├─ /podcast          <em>episodios → clips derivados</em>
+    │   └─ /prospecting      <em>marcas objetivo</em>
+    │
+    ├─ <b>cem/</b>                                                                          V4
+    │   ├─ /programs         <em>cursos · diplomados · masterclasses</em>
+    │   │   └─ /:id/builder  <em>editor de árbol académico</em>
+    │   ├─ /production       <em>dashboard de avance de producción</em>
+    │   ├─ /free-content     <em>secciones dinámicas</em>
+    │   └─ /students
+    │
+    └─ <b>impulso/</b>                                                                      V5
+        ├─ /clients/:id      <em>perfil con dashboard, kanban, horas, finanzas</em>
+        ├─ /team             <em>capacidad, costo, carga</em>
+        ├─ /time             <em>time tracking</em>
+        └─ /profitability    <em>rentabilidad por cliente</em></div>
+    <p class="tbl-cap">Fig. 3.1 — 47 rutas · las específicas por marca heredan todo el núcleo</p>
+
+    <div class="note">
+      <strong>Sobre las rutas específicas por marca.</strong>
+      <p>Happy Art, Marketóloga, CEM e Impulso tienen módulos propios porque sus operaciones son genuinamente distintas — un pedido con instalación no es una pieza de contenido. Pero incluso ahí, cada módulo se arma con los mismos motores: <code>/orders</code> es un <code>PipelineBoard</code>, <code>/youtube</code> es un <code>BlockEditor</code>, <code>/programs/:id/builder</code> es un <code>TreeEditor</code>. Escuela Digital, Soy Oscar y Manuel arrancan solo con el núcleo, que es exactamente lo que necesitan.</p>
+    </div>
+  </section>
+
+  <!-- ============ 04 FLOWS ============ -->
+  <section id="flows">
+    <div class="sec-head">
+      <div class="sec-num">04</div>
+      <div>
+        <h2>User flows críticos</h2>
+        <p class="sec-sub">Cinco recorridos que definen si el sistema se usa o se abandona.</p>
+      </div>
+    </div>
+
+    <h3>Flujo 1 · Captura y conversión</h3>
+    <p>El flujo más importante del sistema. Todo lo demás depende de que este sea instantáneo.</p>
+    <div class="wide plate">
+      <pre class="mermaid">
+%%{init:{'theme':'base','themeVariables':{'primaryColor':'#EFF0FA','primaryTextColor':'#141826','primaryBorderColor':'#8B8FE0','lineColor':'#8B90A3','fontFamily':'ui-monospace, SFMono-Regular, Menlo, monospace','fontSize':'12px'}}}%%
+flowchart LR
+  A(["Idea en la cabeza"]) --> B["⌘K o botón +<br/>desde cualquier pantalla"]
+  B --> C["Escribe texto libre<br/><i>'campaña cuadros día de madres<br/>happy art viernes p9'</i>"]
+  C --> D{"Parser de<br/>lenguaje natural"}
+  D -->|detecta| E["empresa: Happy Art<br/>fecha: viernes<br/>prioridad: 9"]
+  E --> F[("Guardado en inbox_items<br/>&lt; 5 segundos")]
+  F --> G{"¿Conexión?"}
+  G -->|sí| H["Sincroniza"]
+  G -->|no| I["Cola local IndexedDB<br/>sincroniza al reconectar"]
+  I --> H
+  H --> J["/inbox · pendientes de procesar"]
+  J --> K{"Convertir a"}
+  K --> L["Tarea"]
+  K --> M["Proyecto"]
+  K --> N["Idea de contenido"]
+  K --> O["Contacto / Lead"]
+  K --> P["Producto"]
+  K --> Q["Gasto / Ingreso"]
+  L & M & N & O & P & Q --> R["Registro tipado<br/>+ contexto heredado<br/>+ entrada en activity_log"]
+      </pre>
+    </div>
+    <p class="tbl-cap">Fig. 4.1 — De pensamiento a registro estructurado</p>
+
+    <h3>Flujo 2 · La mañana</h3>
+    <p>Responde las preguntas del punto 59 de tu brief en una sola pantalla.</p>
+    <div class="wide plate">
+      <pre class="mermaid">
+%%{init:{'theme':'base','themeVariables':{'primaryColor':'#EFF0FA','primaryTextColor':'#141826','primaryBorderColor':'#8B8FE0','lineColor':'#8B90A3','fontFamily':'ui-monospace, SFMono-Regular, Menlo, monospace','fontSize':'12px'}}}%%
+flowchart TB
+  A(["Abre Hillary OS"]) --> B["/today"]
+  B --> C["Motor de priorización<br/>score = impacto·0.35 + importancia·0.30<br/>+ urgencia(deadline)·0.25 − esfuerzo·0.10"]
+  C --> D["TOP 3 propuesto"]
+  D --> E{"¿Aceptas?"}
+  E -->|sí| F["Fija los 3 del día"]
+  E -->|ajustas| G["Reordena manualmente<br/>el sistema aprende el sesgo"]
+  G --> F
+  B --> H["Vencidas<br/>agrupadas por empresa"]
+  B --> I["Alertas de empresa<br/>proyecto retrasado · cliente sin actividad<br/>cobro vencido · hábito en riesgo"]
+  B --> J["Hábitos de hoy<br/>marcado en un toque"]
+  B --> K["Publicaciones programadas hoy"]
+  B --> L["Caja: cobros y pagos del día"]
+  F --> M(["Sabe qué hacer<br/>&lt; 30 segundos"])
+      </pre>
+    </div>
+    <p class="tbl-cap">Fig. 4.2 — Pantalla Today como respuesta única</p>
+
+    <h3>Flujo 3 · Pedido Happy Art de punta a punta</h3>
+    <p>Muestra cómo una operación cruza módulos generando datos financieros y de producción sin captura duplicada.</p>
+    <div class="wide plate">
+      <pre class="mermaid">
+%%{init:{'theme':'base','themeVariables':{'primaryColor':'#EFF0FA','primaryTextColor':'#141826','primaryBorderColor':'#8B8FE0','lineColor':'#8B90A3','fontFamily':'ui-monospace, SFMono-Regular, Menlo, monospace','fontSize':'12px'}}}%%
+flowchart LR
+  A["Chat entrante<br/>registrado como lead"] --> B["Cotización<br/>líneas desde catálogo"]
+  B --> C{"¿Aprueba?"}
+  C -->|no| Z["Perdido + motivo<br/>alimenta tasa de conversión"]
+  C -->|sí| D["Anticipo<br/>→ transaction ingreso"]
+  D --> E["Diseño<br/>→ tarea auto + checklist"]
+  E --> F["Aprobación cliente"]
+  F --> G["Producción<br/>→ cola, costo materiales"]
+  G --> H["Listo"]
+  H --> I["Entrega / Instalación<br/>→ evento en calendario"]
+  I --> J["Saldo<br/>→ transaction ingreso"]
+  J --> K["Finalizado"]
+  K --> L[("KPIs actualizados:<br/>cuadros vendidos · producidos · instalados<br/>ticket promedio · margen · conversión chat→venta")]
+  D -.automatización.-> E
+  K -.automatización.-> M["Tarea: pedir foto instalada<br/>para contenido en 3 días"]
+      </pre>
+    </div>
+    <p class="tbl-cap">Fig. 4.3 — Un pedido genera tareas, movimientos, eventos y métricas automáticamente</p>
+
+    <h3>Flujo 4 · Contenido con retorno medible</h3>
+    <div class="wide plate">
+      <pre class="mermaid">
+%%{init:{'theme':'base','themeVariables':{'primaryColor':'#EFF0FA','primaryTextColor':'#141826','primaryBorderColor':'#8B8FE0','lineColor':'#8B90A3','fontFamily':'ui-monospace, SFMono-Regular, Menlo, monospace','fontSize':'12px'}}}%%
+flowchart LR
+  A["Idea<br/>banco / swipe file"] --> B["Investigación"]
+  B --> C["Guion<br/>bloques + hook + CTA"]
+  C --> D["Producción<br/>fecha grabación"]
+  D --> E["Edición"]
+  E --> F["Revisión"]
+  F --> G["Programado"]
+  G --> H["Publicado<br/>+ link"]
+  H --> I["automatización:<br/>tarea 'cargar métricas'<br/>en 7 días"]
+  I --> J["Analizado<br/>views · reach · saves<br/>leads · ventas · ingresos"]
+  J --> K[("Engagement Rate<br/>Lead Rate · Conversion Rate<br/>Revenue per Content · ROI")]
+  K --> L{"¿ROI alto?"}
+  L -->|sí| M["Reciclar<br/>→ nueva idea derivada"]
+  M --> A
+  L -->|no| N["Archiva con aprendizaje"]
+  C -.deriva.-> O["Podcast → 6 clips<br/>YouTube → reels<br/>1 pieza → N formatos"]
+      </pre>
+    </div>
+    <p class="tbl-cap">Fig. 4.4 — El ciclo se cierra en métrica y realimenta el banco de ideas</p>
+
+    <h3>Flujo 5 · Revisión semanal</h3>
+    <p>El sistema precarga los datos; tú solo aportas el juicio. Sin esto, los datos se acumulan y nadie decide.</p>
+    <div class="wide plate">
+      <pre class="mermaid">
+%%{init:{'theme':'base','themeVariables':{'primaryColor':'#EFF0FA','primaryTextColor':'#141826','primaryBorderColor':'#8B8FE0','lineColor':'#8B90A3','fontFamily':'ui-monospace, SFMono-Regular, Menlo, monospace','fontSize':'12px'}}}%%
+flowchart TB
+  A["Domingo · notificación"] --> B["/reviews/weekly"]
+  B --> C["Bloque automático<br/>completadas · vencidas · ingresos · egresos<br/>contenido publicado · hábitos · horas · clientes"]
+  C --> D["Bloque cualitativo<br/>¿qué funcionó? ¿qué no?<br/>¿qué elimino? ¿qué delego? ¿qué mejoro?"]
+  D --> E["TOP 3 de la próxima semana"]
+  E --> F["Firmar revisión"]
+  F --> G[("Snapshot inmutable<br/>en reviews + review_snapshots")]
+  G --> H["Alimenta comparativa mensual<br/>y proyección de metas"]
+  E -.crea.-> I["3 tareas prioridad 9-10<br/>fijadas para el lunes"]
+      </pre>
+    </div>
+    <p class="tbl-cap">Fig. 4.5 — La revisión genera compromisos ejecutables, no solo reflexión</p>
+  </section>
+
+  <!-- ============ 05 SCHEMA ============ -->
+  <section id="schema">
+    <div class="sec-head">
+      <div class="sec-num">05</div>
+      <div>
+        <h2>Database schema</h2>
+        <p class="sec-sub">58 tablas en 10 dominios. Postgres. El DDL completo se entrega como <code>schema.sql</code> ejecutable.</p>
+      </div>
+    </div>
+
+    <h4>Convenciones</h4>
+    <ul>
+      <li>Clave primaria <code>uuid</code> con <code>gen_random_uuid()</code>.</li>
+      <li>Toda tabla de negocio lleva <code>workspace_id</code>, <code>created_at</code>, <code>updated_at</code>, <code>archived_at</code>, <code>deleted_at</code> (borrado suave).</li>
+      <li>Montos en <code>numeric(14,2)</code> — nunca punto flotante. Moneda por workspace, con <code>fx_rate</code> por transacción para consolidar.</li>
+      <li>Timestamps <code>timestamptz</code> en UTC. La zona horaria se resuelve en presentación.</li>
+      <li>Atributos flexibles en <code>jsonb</code> con índices GIN, no columnas nuevas.</li>
+      <li>Relaciones polimórficas mediante <code>entity_type</code> + <code>entity_id</code>, con índice compuesto.</li>
+    </ul>
+
+    <h3>Dominio 1 · Identidad y multi-empresa <span class="pill v1">V1</span></h3>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Tabla</th><th>Columnas clave</th><th>Notas</th></tr></thead>
+      <tbody>
+        <tr><td>users</td><td>id, email, full_name, locale, tz</td><td>Espejo de <code>auth.users</code></td></tr>
+        <tr><td>workspaces</td><td>id, slug, name, brand_theme, currency, tz, sort_order, is_active</td><td><code>brand_theme</code> apunta al token set</td></tr>
+        <tr><td>workspace_members</td><td>workspace_id, user_id, role, permissions jsonb</td><td>owner · admin · member · guest</td></tr>
+        <tr><td>areas</td><td>id, workspace_id, name, color, icon, sort_order</td><td>Áreas configurables por empresa</td></tr>
+        <tr><td>activity_log</td><td>id, workspace_id, actor_id, entity_type, entity_id, action, diff jsonb</td><td>Auditoría universal</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Dominio 2 · Núcleo compartido <span class="pill v1">V1</span></h3>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Tabla</th><th>Columnas clave</th><th>Notas</th></tr></thead>
+      <tbody>
+        <tr><td>taxonomies</td><td>id, workspace_id, key, name, applies_to[]</td><td>categorías, pilares, estados, fuentes</td></tr>
+        <tr><td>taxonomy_terms</td><td>id, taxonomy_id, name, color, sort_order, parent_id</td><td>Jerárquica si hace falta</td></tr>
+        <tr><td>pipelines</td><td>id, workspace_id, key, name, entity_type</td><td><strong>El motor de 9 flujos</strong></td></tr>
+        <tr><td>pipeline_stages</td><td>id, pipeline_id, name, sort_order, color, is_won, is_lost, wip_limit</td><td></td></tr>
+        <tr><td>tags / taggables</td><td>tag_id, entity_type, entity_id</td><td>Etiquetado universal</td></tr>
+        <tr><td>comments</td><td>id, entity_type, entity_id, author_id, body, parent_id</td><td>Hilos en cualquier objeto</td></tr>
+        <tr><td>attachments</td><td>id, entity_type, entity_id, media_id</td><td>Puente a media_assets</td></tr>
+        <tr><td>custom_field_defs</td><td>id, workspace_id, entity_type, key, label, field_type, options jsonb</td><td>Campos sin migración</td></tr>
+        <tr><td>custom_field_values</td><td>def_id, entity_type, entity_id, value jsonb</td><td></td></tr>
+        <tr><td>saved_views</td><td>id, user_id, entity_type, name, filters jsonb, layout</td><td>Vistas y filtros persistentes</td></tr>
+        <tr><td>templates</td><td>id, workspace_id, kind, name, payload jsonb</td><td>Proyecto, checklist, contenido, cliente, curso, campaña</td></tr>
+        <tr><td>notifications</td><td>id, user_id, kind, entity_type, entity_id, read_at, scheduled_for</td><td></td></tr>
+        <tr><td>automation_rules</td><td>id, workspace_id, trigger jsonb, conditions jsonb, actions jsonb, is_active</td><td>WHEN / IF / THEN</td></tr>
+        <tr><td>automation_runs</td><td>rule_id, fired_at, status, result jsonb</td><td>Trazabilidad</td></tr>
+        <tr><td>job_queue</td><td>id, kind, payload jsonb, run_at, attempts, status</td><td>Trabajos diferidos</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Dominio 3 · Trabajo <span class="pill v1">V1</span></h3>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Tabla</th><th>Columnas clave</th><th>Notas</th></tr></thead>
+      <tbody>
+        <tr><td>inbox_items</td><td>id, workspace_id, raw_text, parsed jsonb, source, converted_to_type, converted_to_id</td><td>Captura cruda</td></tr>
+        <tr><td>projects</td><td>id, workspace_id, area_id, name, status, start_date, due_date, client_id, health</td><td></td></tr>
+        <tr><td>tasks</td><td>id, workspace_id, project_id, parent_task_id, title, description, area_id, client_id, assignee_id, status, priority, importance, impact, effort, due_at, estimate_min, actual_min, recurrence_id, <em>priority_score</em>, <em>eisenhower</em></td><td><code>parent_task_id</code> da subtareas sin tabla extra. Score y cuadrante son columnas generadas.</td></tr>
+        <tr><td>task_dependencies</td><td>task_id, depends_on_id, type</td><td>blocks · blocked_by</td></tr>
+        <tr><td>checklists / checklist_items</td><td>entity_type, entity_id, label, is_done, sort_order</td><td>Checklists en tarea, pedido o clase</td></tr>
+        <tr><td>recurrence_rules</td><td>id, rrule text, dtstart, until, tz, next_run_at</td><td><strong>RFC 5545</strong> — no inventar formato propio</td></tr>
+        <tr><td>time_entries</td><td>id, workspace_id, task_id, client_id, user_id, started_at, ended_at, minutes, is_billable</td><td>Base de rentabilidad</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Dominio 4 · Hábitos y metas <span class="pill v1">V1</span> <span class="pill">V2</span></h3>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Tabla</th><th>Columnas clave</th><th>Notas</th></tr></thead>
+      <tbody>
+        <tr><td>habits</td><td>id, workspace_id, name, cadence jsonb, target_per_period, color, is_active</td><td>Cadencia como RRULE</td></tr>
+        <tr><td>habit_logs</td><td>habit_id, log_date, value, note</td><td>Único por (habit, fecha) → grafo de constancia</td></tr>
+        <tr><td>goals</td><td>id, workspace_id, name, period_type, period_start, period_end, target_value, unit, parent_goal_id</td><td>Anual → trimestral → mensual → semanal</td></tr>
+        <tr><td>goal_metrics</td><td>goal_id, kpi_key, weight</td><td>Vincula meta con KPI real: el avance se calcula solo</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Dominio 5 · Personas y comercial <span class="pill">V2</span></h3>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Tabla</th><th>Columnas clave</th><th>Notas</th></tr></thead>
+      <tbody>
+        <tr><td>contacts</td><td>id, full_name, company_name, position, email, phone, whatsapp, instagram, tiktok, linkedin, source, notes</td><td><strong>Global, no por workspace</strong></td></tr>
+        <tr><td>contact_roles</td><td>contact_id, workspace_id, role, status, since</td><td>lead · client · supplier · employee · student · prospect</td></tr>
+        <tr><td>deals</td><td>id, workspace_id, contact_id, pipeline_id, stage_id, title, value, currency, probability, expected_close, lost_reason, next_follow_up</td><td>CRM y prospección</td></tr>
+        <tr><td>engagements</td><td>id, workspace_id, contact_id, service_id, monthly_fee, start_date, renewal_date, owner_id, status</td><td>Retainers de Impulso</td></tr>
+        <tr><td>employments</td><td>id, contact_id, workspace_id, role_title, comp_type, comp_amount, cost_per_hour, weekly_capacity_h</td><td>Base del cálculo de costo</td></tr>
+        <tr><td>client_assignments</td><td>engagement_id, contact_id, allocation_pct</td><td>Quién atiende a quién</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Dominio 6 · Catálogo y operaciones <span class="pill">V2</span> <span class="pill">V3</span></h3>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Tabla</th><th>Columnas clave</th><th>Notas</th></tr></thead>
+      <tbody>
+        <tr><td>catalog_items</td><td>id, workspace_id, kind, name, sku, category_term_id, price, cost, production_hours, supplier_id, is_active</td><td><code>kind</code>: product · service</td></tr>
+        <tr><td>orders</td><td>id, workspace_id, contact_id, pipeline_id, stage_id, order_no, total, paid, balance, promised_at, delivered_at, installed_at</td><td>Pedidos Happy Art</td></tr>
+        <tr><td>order_items</td><td>order_id, catalog_item_id, qty, unit_price, unit_cost, spec jsonb</td><td><code>spec</code>: medidas, personalización</td></tr>
+        <tr><td>production_jobs</td><td>id, order_item_id, stage, assigned_to, started_at, finished_at</td><td>Cola de taller</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Dominio 7 · Finanzas <span class="pill">V2</span></h3>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Tabla</th><th>Columnas clave</th><th>Notas</th></tr></thead>
+      <tbody>
+        <tr><td>accounts</td><td>id, workspace_id, name, type, currency, opening_balance</td><td>Caja, banco, pasarela</td></tr>
+        <tr><td>transactions</td><td>id, workspace_id, account_id, direction, category_term_id, description, contact_id, amount, currency, fx_rate, method, status, issued_at, <strong>due_at</strong>, paid_at, receipt_media_id, order_id, engagement_id, content_id</td><td><strong>Una tabla para todo.</strong> Cobros = <code>direction=in AND status≠paid</code>. Pagos = <code>direction=out AND status≠paid</code>.</td></tr>
+        <tr><td>budgets</td><td>id, workspace_id, category_term_id, period_start, period_end, amount</td><td>Presupuesto vs. real</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="note ok">
+      <strong>Por qué no hay tablas de cuentas por cobrar y por pagar.</strong>
+      <p>Un cobro pendiente es una transacción de entrada con fecha de vencimiento y estado distinto de pagado. Modelarlo como tabla aparte obliga a mover filas entre tablas cuando se cobra — el origen clásico de descuadres. Como vista, es una consulta y siempre cuadra con el flujo de caja.</p>
+    </div>
+
+    <h3>Dominio 8 · Content OS <span class="pill">V3</span></h3>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Tabla</th><th>Columnas clave</th><th>Notas</th></tr></thead>
+      <tbody>
+        <tr><td>content_items</td><td>id, workspace_id, pipeline_id, stage_id, platform_term_id, pillar_term_id, format, title, hook, idea, script, cta, reference_url, rationale, record_date, publish_date, owner_id, published_url, parent_content_id</td><td><code>parent_content_id</code> = clips derivados de un podcast</td></tr>
+        <tr><td>production_blocks</td><td>id, content_id, sort_order, t_start, t_end, spoken, on_screen, b_roll, graphic, note</td><td>Timeline de YouTube, bloques de podcast, guiones por bloques</td></tr>
+        <tr><td>content_metrics</td><td>content_id, captured_at, views, reach, likes, comments, shares, saves, followers_gained, leads, sales, revenue</td><td>Serie temporal, no columna única</td></tr>
+        <tr><td>content_strategies</td><td>id, workspace_id, name, objective, hypothesis, pillars[], formats[], cta, offer, kpis jsonb, starts_on, ends_on</td><td>Ciclos de 30 días</td></tr>
+        <tr><td>swipe_files</td><td>id, workspace_id, url, platform, creator, screenshot_media_id, idea, hook, what_to_recreate, why_it_works, how_to_adapt, format</td><td>Biblioteca de referencias</td></tr>
+        <tr><td>media_assets</td><td>id, workspace_id, storage_path, mime, kind, category_term_id, campaign, usage_status, shot_at, meta jsonb</td><td><code>usage_status</code>: disponible · usada · reutilizable · archivada</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Dominio 9 · Education OS <span class="pill">V4</span></h3>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Tabla</th><th>Columnas clave</th><th>Notas</th></tr></thead>
+      <tbody>
+        <tr><td>learning_programs</td><td>id, workspace_id, kind, title, description, price, status, instructor_id, planned_hours, launch_date</td><td><code>kind</code>: course · diploma · masterclass · free</td></tr>
+        <tr><td>learning_nodes</td><td>id, program_id, parent_id, node_type, title, description, sort_order, <strong>path ltree</strong>, instructor_id, duration_min, production_stage_id, content_ready, media_id</td><td><strong>El árbol recursivo.</strong> <code>node_type</code>: module · micromodule · lesson · resource</td></tr>
+        <tr><td>enrollments</td><td>id, program_id, contact_id, cohort, enrolled_at, progress_pct, completed_at, order_id</td><td>Vincula venta con estudiante</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <pre><span class="c">-- Un diplomado, un curso y una masterclass en la misma tabla:</span>
+programa <span class="k">Diplomado</span> Marketing Estratégico
+└─ node <span class="k">module</span>        Fundamentos           path=1
+   └─ node <span class="k">micromodule</span>  Segmentación          path=1.1
+      └─ node <span class="k">lesson</span>    Buyer persona 12min   path=1.1.1
+
+programa <span class="k">Masterclass</span> IA en Negocios
+└─ node <span class="k">module</span>        Bloque 1              path=1
+   └─ node <span class="k">lesson</span>      Contenido             path=1.1
+
+<span class="c">-- % de producción = nodos listos / nodos totales, por subárbol.</span>
+<span class="c">-- Agregar un nivel nuevo mañana no requiere migración.</span></pre>
+
+    <h3>Dominio 10 · Analítica y revisiones <span class="pill">V6</span></h3>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Tabla / Vista</th><th>Tipo</th><th>Notas</th></tr></thead>
+      <tbody>
+        <tr><td>kpi_definitions</td><td>tabla</td><td>key, name, formula_sql, unit, grain, domain, direction, target</td></tr>
+        <tr><td>kpi_snapshots</td><td>tabla</td><td>Congela valores por periodo — para comparativas históricas confiables</td></tr>
+        <tr><td>reviews</td><td>tabla</td><td>kind (weekly/monthly), period_start, answers jsonb, top_priorities jsonb, signed_at</td></tr>
+        <tr><td>mv_task_daily</td><td>vista materializada</td><td>Completadas, vencidas, ponderadas, por empresa y día</td></tr>
+        <tr><td>mv_finance_daily</td><td>vista materializada</td><td>Ingresos, egresos, utilidad, caja</td></tr>
+        <tr><td>mv_content_performance</td><td>vista materializada</td><td>ER, lead rate, revenue por pieza</td></tr>
+        <tr><td>mv_client_profitability</td><td>vista materializada</td><td>Fee − (horas×costo) − proveedores − ads</td></tr>
+        <tr><td>mv_productivity_score</td><td>vista materializada</td><td>Score diario/semanal/mensual</td></tr>
+        <tr><td>embeddings</td><td>tabla (pgvector)</td><td>Preparada para V6; vacía hasta entonces</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <!-- ============ 06 ERD ============ -->
+  <section id="erd">
+    <div class="sec-head">
+      <div class="sec-num">06</div>
+      <div>
+        <h2>Diagrama entidad-relación</h2>
+        <p class="sec-sub">El núcleo. Un ERD de 58 tablas es ilegible; estas 18 son las que determinan si el modelo es correcto.</p>
+      </div>
+    </div>
+
+    <div class="wide plate">
+      <pre class="mermaid">
+%%{init:{'theme':'base','themeVariables':{'primaryColor':'#EFF0FA','primaryTextColor':'#141826','primaryBorderColor':'#8B8FE0','lineColor':'#8B90A3','fontFamily':'ui-monospace, SFMono-Regular, Menlo, monospace','fontSize':'11px'}}}%%
+erDiagram
+  WORKSPACES ||--o{ AREAS : contiene
+  WORKSPACES ||--o{ PROJECTS : contiene
+  WORKSPACES ||--o{ TASKS : contiene
+  WORKSPACES ||--o{ PIPELINES : define
+  WORKSPACES ||--o{ TRANSACTIONS : registra
+  WORKSPACES ||--o{ CONTENT_ITEMS : produce
+  WORKSPACES ||--o{ LEARNING_PROGRAMS : imparte
+  WORKSPACES ||--o{ CATALOG_ITEMS : ofrece
+  WORKSPACES ||--o{ CONTACT_ROLES : clasifica
+
+  PIPELINES ||--o{ PIPELINE_STAGES : tiene
+  PIPELINE_STAGES ||--o{ DEALS : posiciona
+  PIPELINE_STAGES ||--o{ ORDERS : posiciona
+  PIPELINE_STAGES ||--o{ CONTENT_ITEMS : posiciona
+  PIPELINE_STAGES ||--o{ LEARNING_NODES : posiciona
+
+  CONTACTS ||--o{ CONTACT_ROLES : "es lead/cliente/proveedor/empleado"
+  CONTACTS ||--o{ DEALS : protagoniza
+  CONTACTS ||--o{ ORDERS : compra
+  CONTACTS ||--o{ ENGAGEMENTS : contrata
+  CONTACTS ||--o{ EMPLOYMENTS : trabaja
+  CONTACTS ||--o{ ENROLLMENTS : estudia
+
+  PROJECTS ||--o{ TASKS : agrupa
+  TASKS ||--o{ TASKS : "subtarea de"
+  TASKS ||--o{ TIME_ENTRIES : consume
+  TASKS ||--o{ CHECKLIST_ITEMS : detalla
+  TASKS }o--|| RECURRENCE_RULES : repite
+
+  ORDERS ||--o{ ORDER_ITEMS : detalla
+  ORDER_ITEMS }o--|| CATALOG_ITEMS : referencia
+  ORDERS ||--o{ TRANSACTIONS : genera
+
+  CONTENT_ITEMS ||--o{ PRODUCTION_BLOCKS : "guion por bloques"
+  CONTENT_ITEMS ||--o{ CONTENT_METRICS : mide
+  CONTENT_ITEMS ||--o{ CONTENT_ITEMS : "clip derivado de"
+
+  LEARNING_PROGRAMS ||--o{ LEARNING_NODES : estructura
+  LEARNING_NODES ||--o{ LEARNING_NODES : "submódulo de"
+  LEARNING_PROGRAMS ||--o{ ENROLLMENTS : matricula
+
+  ENGAGEMENTS ||--o{ TIME_ENTRIES : imputa
+  ENGAGEMENTS ||--o{ TRANSACTIONS : factura
+
+  GOALS ||--o{ GOAL_METRICS : "se mide con"
+  GOAL_METRICS }o--|| KPI_DEFINITIONS : referencia
+  GOALS ||--o{ GOALS : "meta padre"
+      </pre>
+    </div>
+    <p class="tbl-cap">Fig. 6.1 — ERD del núcleo · nótese que PIPELINE_STAGES sirve a cuatro entidades distintas y CONTACTS a seis</p>
+
+    <h3>Las tres relaciones que hacen el trabajo pesado</h3>
+    <div class="cards">
+      <div class="card"><span class="tag">Auto-referencia</span><h5>TASKS → TASKS</h5><p>Subtareas sin límite de profundidad y sin tabla adicional. Una subtarea es una tarea completa: puede tener responsable, fecha y tiempo propio.</p></div>
+      <div class="card"><span class="tag">Auto-referencia</span><h5>LEARNING_NODES → LEARNING_NODES</h5><p>Con <code>ltree</code> para consultar subárboles en un query. Resuelve los cuatro formatos académicos de CEM y cualquiera que venga después.</p></div>
+      <div class="card"><span class="tag">Tabla puente</span><h5>CONTACTS → CONTACT_ROLES</h5><p>Elimina la duplicación de personas entre módulos. Un mismo humano acumula historial completo aunque cambie de rol.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ 07 KPI ============ -->
+  <section id="kpi">
+    <div class="sec-head">
+      <div class="sec-num">07</div>
+      <div>
+        <h2>Diccionario de KPIs</h2>
+        <p class="sec-sub">58 indicadores con fórmula, fuente y grano. Cada fila corresponde a una fila real de <code>kpi_definitions</code>.</p>
+      </div>
+    </div>
+
+    <h4>Ejecutivo · global y por empresa</h4>
+    <div class="scroll wide">
+    <table class="kpi">
+      <thead><tr><th>KPI</th><th>Fórmula</th><th>Fuente</th><th>Grano</th></tr></thead>
+      <tbody>
+        <tr><td>Ingresos</td><td>Σ amount WHERE direction='in' AND status='paid'</td><td>transactions</td><td>día · empresa</td></tr>
+        <tr><td>Egresos</td><td>Σ amount WHERE direction='out' AND status='paid'</td><td>transactions</td><td>día · empresa</td></tr>
+        <tr><td>Utilidad</td><td>ingresos − egresos</td><td>derivado</td><td>día · empresa</td></tr>
+        <tr><td>Margen</td><td>utilidad / ingresos</td><td>derivado</td><td>periodo</td></tr>
+        <tr><td>Cash flow neto</td><td>Σ entradas − Σ salidas por fecha de pago</td><td>transactions</td><td>día</td></tr>
+        <tr><td>Runway operativo</td><td>caja actual / egreso promedio mensual (3m)</td><td>accounts + transactions</td><td>mes</td></tr>
+        <tr><td>Cuentas por cobrar</td><td>Σ amount WHERE direction='in' AND status≠'paid'</td><td>transactions</td><td>corte</td></tr>
+        <tr><td>Antigüedad de cobro</td><td>promedio(hoy − due_at) en vencidas</td><td>transactions</td><td>corte</td></tr>
+        <tr><td>Cuentas por pagar</td><td>Σ amount WHERE direction='out' AND status≠'paid'</td><td>transactions</td><td>corte</td></tr>
+        <tr><td>Ticket promedio</td><td>ingresos / número de pedidos cerrados</td><td>orders</td><td>periodo · empresa</td></tr>
+        <tr><td>Ingreso por cliente</td><td>Σ ingresos agrupado por contact_id</td><td>transactions</td><td>periodo</td></tr>
+        <tr><td>Concentración de ingresos</td><td>% de ingresos del cliente mayor</td><td>derivado</td><td>periodo</td></tr>
+        <tr><td>Empresa que requiere atención</td><td>índice compuesto: vencidas + cobros + proyectos retrasados + inactividad</td><td>compuesto</td><td>día</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h4>Productividad</h4>
+    <div class="scroll wide">
+    <table class="kpi">
+      <thead><tr><th>KPI</th><th>Fórmula</th><th>Fuente</th><th>Grano</th></tr></thead>
+      <tbody>
+        <tr><td>Tareas completadas</td><td>count WHERE status='done'</td><td>tasks</td><td>día · empresa</td></tr>
+        <tr><td>Tasa de cumplimiento</td><td>completadas / (completadas + vencidas)</td><td>tasks</td><td>periodo</td></tr>
+        <tr><td>Puntualidad</td><td>completadas antes de due_at / completadas con fecha</td><td>tasks</td><td>periodo</td></tr>
+        <tr><td>Tasa de vencimiento</td><td>vencidas / total con fecha</td><td>tasks</td><td>periodo</td></tr>
+        <tr><td>Cumplimiento ponderado</td><td>Σ peso(completadas) / Σ peso(vencían)</td><td>tasks</td><td>periodo</td></tr>
+        <tr><td>Foco en prioridad</td><td>Σ peso completadas prioridad≥8 / Σ peso completadas</td><td>tasks</td><td>periodo</td></tr>
+        <tr><td>Tiempo estimado vs. real</td><td>Σ actual_min / Σ estimate_min</td><td>tasks</td><td>periodo</td></tr>
+        <tr><td>Precisión de estimación</td><td>1 − |real − estimado| / estimado</td><td>tasks</td><td>periodo</td></tr>
+        <tr><td>Horas de trabajo profundo</td><td>Σ minutos de bloques continuos ≥ 50 min</td><td>time_entries</td><td>día</td></tr>
+        <tr><td>Cycle time</td><td>promedio(done_at − started_at)</td><td>tasks</td><td>periodo</td></tr>
+        <tr><td>Lead time</td><td>promedio(done_at − created_at)</td><td>tasks</td><td>periodo</td></tr>
+        <tr><td>Throughput</td><td>tareas terminadas por semana</td><td>tasks</td><td>semana</td></tr>
+        <tr><td>Trabajo en curso (WIP)</td><td>count WHERE status='in_progress'</td><td>tasks</td><td>instante</td></tr>
+        <tr><td>Tareas bloqueadas</td><td>count con dependencia sin resolver</td><td>task_dependencies</td><td>instante</td></tr>
+        <tr><td>Tareas reabiertas</td><td>count de transiciones done → otro estado</td><td>activity_log</td><td>periodo</td></tr>
+        <tr><td>Velocidad de proyecto</td><td>tareas completadas / semanas transcurridas</td><td>projects + tasks</td><td>proyecto</td></tr>
+        <tr><td><strong>Productivity Score</strong></td><td>ver algoritmo abajo</td><td>compuesto</td><td>día · semana · mes</td></tr>
+        <tr><td>Cumplimiento de hábitos</td><td>logs / ocurrencias esperadas</td><td>habit_logs</td><td>semana · mes</td></tr>
+        <tr><td>Racha actual / máxima</td><td>días consecutivos cumplidos</td><td>habit_logs</td><td>hábito</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h4>Comercial · CRM</h4>
+    <div class="scroll wide">
+    <table class="kpi">
+      <thead><tr><th>KPI</th><th>Fórmula</th><th>Fuente</th><th>Grano</th></tr></thead>
+      <tbody>
+        <tr><td>Leads nuevos</td><td>count contact_roles WHERE role='lead'</td><td>contact_roles</td><td>periodo · empresa</td></tr>
+        <tr><td>Clientes activos</td><td>count con actividad en 90 días</td><td>contact_roles + transactions</td><td>corte</td></tr>
+        <tr><td>Clientes nuevos</td><td>count primera compra en el periodo</td><td>orders</td><td>periodo</td></tr>
+        <tr><td>Tasa de conversión</td><td>deals ganados / deals cerrados</td><td>deals</td><td>periodo · pipeline</td></tr>
+        <tr><td>Valor de pipeline</td><td>Σ value × probability de deals abiertos</td><td>deals</td><td>corte</td></tr>
+        <tr><td>Ciclo de venta</td><td>promedio(won_at − created_at)</td><td>deals</td><td>periodo</td></tr>
+        <tr><td>Seguimientos vencidos</td><td>count WHERE next_follow_up &lt; hoy</td><td>deals</td><td>instante</td></tr>
+        <tr><td>Clientes sin actividad</td><td>count sin interacción en 30 días</td><td>activity_log</td><td>instante</td></tr>
+        <tr><td>Motivos de pérdida</td><td>distribución de lost_reason</td><td>deals</td><td>periodo</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h4>Contenido</h4>
+    <div class="scroll wide">
+    <table class="kpi">
+      <thead><tr><th>KPI</th><th>Fórmula</th><th>Fuente</th><th>Grano</th></tr></thead>
+      <tbody>
+        <tr><td>Piezas publicadas</td><td>count WHERE stage='publicado'</td><td>content_items</td><td>periodo · plataforma</td></tr>
+        <tr><td>Constancia de publicación</td><td>días publicados / días objetivo</td><td>content_items + habits</td><td>mes</td></tr>
+        <tr><td>Engagement rate</td><td>(likes + comments + shares + saves) / reach</td><td>content_metrics</td><td>pieza</td></tr>
+        <tr><td>Tasa de guardado</td><td>saves / reach</td><td>content_metrics</td><td>pieza</td></tr>
+        <tr><td>Lead rate</td><td>leads / reach</td><td>content_metrics</td><td>pieza</td></tr>
+        <tr><td>Conversion rate</td><td>ventas / leads</td><td>content_metrics</td><td>pieza</td></tr>
+        <tr><td>Revenue per content</td><td>Σ revenue / piezas publicadas</td><td>content_metrics</td><td>periodo</td></tr>
+        <tr><td>ROI de contenido</td><td>(ingreso atribuido − costo producción) / costo</td><td>content_metrics + time_entries</td><td>pieza</td></tr>
+        <tr><td>Rendimiento por pilar</td><td>ER y revenue agrupados por pilar</td><td>content_items</td><td>periodo</td></tr>
+        <tr><td>Piezas reciclables</td><td>count con ROI sobre percentil 75</td><td>derivado</td><td>periodo</td></tr>
+        <tr><td>Tiempo idea → publicado</td><td>promedio(publish_date − created_at)</td><td>content_items</td><td>periodo</td></tr>
+        <tr><td>ROAS publicitario</td><td>ingresos atribuidos / inversión en ads</td><td>transactions</td><td>periodo · campaña</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h4>Educación · CEM</h4>
+    <div class="scroll wide">
+    <table class="kpi">
+      <thead><tr><th>KPI</th><th>Fórmula</th><th>Fuente</th><th>Grano</th></tr></thead>
+      <tbody>
+        <tr><td>Programas por estado</td><td>count agrupado por status</td><td>learning_programs</td><td>corte</td></tr>
+        <tr><td>% de producción</td><td>nodos con content_ready / nodos totales</td><td>learning_nodes</td><td>programa</td></tr>
+        <tr><td>Horas producidas</td><td>Σ duration_min de nodos listos</td><td>learning_nodes</td><td>periodo</td></tr>
+        <tr><td>Tiempo promedio por clase</td><td>Σ horas de producción / clases terminadas</td><td>time_entries + learning_nodes</td><td>periodo</td></tr>
+        <tr><td>Material pendiente</td><td>count nodos sin media asociada</td><td>learning_nodes</td><td>instante</td></tr>
+        <tr><td>Cuello de botella</td><td>etapa con mayor permanencia media</td><td>activity_log</td><td>programa</td></tr>
+        <tr><td>Carga por profesor</td><td>nodos asignados sin terminar</td><td>learning_nodes</td><td>instante</td></tr>
+        <tr><td>Matrículas</td><td>count enrollments</td><td>enrollments</td><td>periodo · programa</td></tr>
+        <tr><td>Ingreso por programa</td><td>Σ transactions vinculadas</td><td>transactions</td><td>programa</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h4>Agencia · Impulso Digital</h4>
+    <div class="scroll wide">
+    <table class="kpi">
+      <thead><tr><th>KPI</th><th>Fórmula</th><th>Fuente</th><th>Grano</th></tr></thead>
+      <tbody>
+        <tr><td>Rentabilidad por cliente</td><td>fee − (Σ horas × costo_hora) − proveedores − ads</td><td>compuesto</td><td>mes · cliente</td></tr>
+        <tr><td>Margen por cliente</td><td>rentabilidad / fee</td><td>derivado</td><td>mes · cliente</td></tr>
+        <tr><td>Costo por hora efectivo</td><td>compensación mensual / horas registradas</td><td>employments + time_entries</td><td>mes · persona</td></tr>
+        <tr><td>Utilización</td><td>horas facturables / capacidad</td><td>time_entries + employments</td><td>semana · persona</td></tr>
+        <tr><td>Carga de trabajo</td><td>horas asignadas / capacidad</td><td>tasks + employments</td><td>semana · persona</td></tr>
+        <tr><td>Cumplimiento por persona</td><td>completadas / asignadas</td><td>tasks</td><td>periodo · persona</td></tr>
+        <tr><td>Puntualidad por persona</td><td>a tiempo / completadas</td><td>tasks</td><td>periodo · persona</td></tr>
+        <tr><td>Desviación de alcance</td><td>horas reales / horas presupuestadas</td><td>time_entries + engagements</td><td>cliente</td></tr>
+        <tr><td>Ingreso recurrente mensual</td><td>Σ monthly_fee activos</td><td>engagements</td><td>mes</td></tr>
+        <tr><td>Riesgo de renovación</td><td>días a renewal_date × margen × cumplimiento</td><td>compuesto</td><td>cliente</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h4>Operativo · Happy Art</h4>
+    <div class="scroll wide">
+    <table class="kpi">
+      <thead><tr><th>KPI</th><th>Fórmula</th><th>Fuente</th><th>Grano</th></tr></thead>
+      <tbody>
+        <tr><td>Solicitados / vendidos / producidos / instalados</td><td>count order_items por etapa alcanzada</td><td>orders + order_items</td><td>periodo · tipo</td></tr>
+        <tr><td>Conversión chat → venta</td><td>pedidos cerrados / chats registrados</td><td>deals + orders</td><td>periodo</td></tr>
+        <tr><td>Tiempo de respuesta</td><td>promedio(primera respuesta − chat recibido)</td><td>deals</td><td>periodo</td></tr>
+        <tr><td>Tiempo de producción</td><td>promedio(finished_at − started_at)</td><td>production_jobs</td><td>tipo de pieza</td></tr>
+        <tr><td>Cumplimiento de promesa</td><td>entregados ≤ promised_at / entregados</td><td>orders</td><td>periodo</td></tr>
+        <tr><td>Margen por pieza</td><td>(precio − costo) / precio</td><td>order_items</td><td>producto</td></tr>
+        <tr><td>Escalado publicitario</td><td>Δ inversión semanal</td><td>transactions</td><td>semana</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Algoritmo del Productivity Score</h3>
+    <p>Pediste explícitamente que no premie hacer muchas tareas. La forma de garantizarlo es que <strong>el denominador sea peso, no conteo</strong>: veinte tareas triviales pesan menos que tres decisivas.</p>
+    <pre><span class="c">-- Peso de cada tarea: columna generada en tasks</span>
+peso = (impacto × 0.45) + (importancia × 0.35) + (prioridad × 0.20)
+       <span class="c">-- impacto, importancia, prioridad: escala 1-10</span>
+
+<span class="c">-- Componentes del periodo</span>
+CP  = Σ peso(completadas)            / Σ peso(vencían en el periodo)
+PUN = completadas a tiempo           / completadas con fecha
+FOC = Σ peso(completadas con prioridad ≥ 8) / Σ peso(completadas)
+HAB = logs de hábito                 / ocurrencias esperadas
+EST = 1 − media(|real − estimado| / estimado)     <span class="c">-- acotado a [0,1]</span>
+VEN = Σ peso(vencidas sin completar) / Σ peso(vencían)
+
+<span class="c">-- Score final</span>
+<span class="k">Score</span> = clamp(0, 100,
+  100 × ( CP×0.30 + PUN×0.20 + FOC×0.20 + HAB×0.15 + EST×0.10 − VEN×0.15 )
+)</pre>
+
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Escenario</th><th>Volumen</th><th>Score</th><th>Lectura</th></tr></thead>
+      <tbody>
+        <tr><td>20 tareas prioridad 2-3, ninguna crítica</td><td>alto</td><td>~48</td><td>Ocupada, no productiva</td></tr>
+        <tr><td>3 tareas prioridad 9-10, a tiempo, hábitos cumplidos</td><td>bajo</td><td>~89</td><td>Avanzó de verdad</td></tr>
+        <tr><td>12 tareas mixtas, 4 vencidas críticas</td><td>medio</td><td>~55</td><td>Movimiento con fugas</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="tbl-cap">Tabla 7.1 — El score distingue actividad de avance</p>
+
+    <h3>Priorización y matriz de Eisenhower</h3>
+    <pre><span class="c">-- Columnas generadas en tasks, calculadas por Postgres</span>
+priority_score = (impacto×0.35 + importancia×0.30 + urgencia×0.25) − (esfuerzo×0.10)
+urgencia       = f(due_at):  vencida=10 · hoy=9 · 3d=7 · 7d=5 · 30d=3 · sin fecha=1
+
+eisenhower = CASE
+  WHEN importancia ≥ 7 AND urgencia ≥ 7 THEN 'hacer'      <span class="c">-- Q1</span>
+  WHEN importancia ≥ 7 AND urgencia &lt; 7 THEN 'agendar'    <span class="c">-- Q2</span>
+  WHEN importancia &lt; 7 AND urgencia ≥ 7 THEN 'delegar'    <span class="c">-- Q3</span>
+  ELSE 'eliminar'                                          <span class="c">-- Q4</span>
+END
+
+<span class="c">-- TOP 3 del día = las 3 de mayor priority_score con vencimiento hoy o marcadas</span></pre>
+  </section>
+
+  <!-- ============ 08 DESIGN SYSTEM ============ -->
+  <section id="ds">
+    <div class="sec-head">
+      <div class="sec-num">08</div>
+      <div>
+        <h2>Design system</h2>
+        <p class="sec-sub">Un núcleo estructural inmutable y una capa de marca de 24 variables. Construido sobre los tokens que ya tienes.</p>
+      </div>
+    </div>
+
+    <p>Los seis <code>DESIGN.md</code> que adjuntaste ya contienen el sistema — solo les faltaba un contrato común. Ese contrato es la línea entre lo que cambia por marca y lo que no cambia nunca.</p>
+
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Nunca cambia (núcleo)</th><th>Cambia por workspace (marca)</th></tr></thead>
+      <tbody>
+        <tr><td>Retícula de 12 columnas, gutter 24px</td><td>Color de superficie y fondo</td></tr>
+        <tr><td>Escala de espaciado base 8px</td><td>Acento primario y espectro semántico de marca</td></tr>
+        <tr><td>Anatomía de componentes y jerarquía</td><td>Par tipográfico</td></tr>
+        <tr><td>Comportamiento de navegación y atajos</td><td>Textura de superficie: sólida · vidrio · vidrio blanco</td></tr>
+        <tr><td>Escala tipográfica (tamaños y pesos)</td><td>Radio base (dentro de un rango permitido)</td></tr>
+        <tr><td>Semántica de estados: éxito, alerta, crítico</td><td>Logotipo, iconografía decorativa, imagen de encabezado</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Contrato de tokens</h3>
+    <p>Cada workspace define exactamente estas variables. Ni una más. El componente jamás referencia un color literal.</p>
+    <pre>--ws-bg              --ws-accent            --ws-font-display
+--ws-surface         --ws-accent-hover      --ws-font-body
+--ws-surface-2       --ws-accent-contrast   --ws-font-mono
+--ws-surface-3       --ws-accent-soft
+--ws-ink             --ws-success           --ws-radius-base
+--ws-ink-2           --ws-warning           --ws-radius-lg
+--ws-ink-muted       --ws-critical          --ws-glass-fill
+--ws-line            --ws-info              --ws-glass-blur
+                                            --ws-glass-border</pre>
+
+    <h3>Las siete identidades</h3>
+    <div class="wide themes">
+      <div class="theme">
+        <div class="theme-id"><b>Hillary OS</b><span>Núcleo · dark</span></div>
+        <div class="sw"><i style="background:#0B1326"></i><i style="background:#171F33"></i><i style="background:#C0C1FF"></i><i style="background:#8083FF"></i><i style="background:#4EDEA3"></i><i style="background:#FF516A"></i><i style="background:#FFCC00"></i></div>
+        <div class="theme-font">Inter / Inter<br>vidrio · r 0.5rem</div>
+      </div>
+      <div class="theme">
+        <div class="theme-id"><b>Happy Art</b><span>Crimson Gilded Glass</span></div>
+        <div class="sw"><i style="background:#131313"></i><i style="background:#201F1F"></i><i style="background:#FF544B"></i><i style="background:#FFB4AB"></i><i style="background:#E9C349"></i><i style="background:#D1C6A6"></i><i style="background:#FFFFFF"></i></div>
+        <div class="theme-font">Poppins / Poppins<br>vidrio dorado · r 0.5rem</div>
+      </div>
+      <div class="theme">
+        <div class="theme-id"><b>Marketóloga</b><span>Chromatic Slate Glass</span></div>
+        <div class="sw"><i style="background:#081425"></i><i style="background:#152031"></i><i style="background:#7A3CFF"></i><i style="background:#CFBDFF"></i><i style="background:#00E6A3"></i><i style="background:#E7FF00"></i><i style="background:#FF3CAC"></i></div>
+        <div class="theme-font">Montserrat / Inter<br>vidrio · r 1rem</div>
+      </div>
+      <div class="theme">
+        <div class="theme-id"><b>CEM</b><span>Luminous Spectrum · light</span></div>
+        <div class="sw"><i style="background:#E9ECEF"></i><i style="background:#FFFFFF"></i><i style="background:#3E7BFF"></i><i style="background:#9B5CFF"></i><i style="background:#7EFF72"></i><i style="background:#FFE45E"></i><i style="background:#FF45A6"></i><i style="background:#00E0D1"></i></div>
+        <div class="theme-font">Poppins / Poppins<br>vidrio blanco · r 1rem</div>
+      </div>
+      <div class="theme">
+        <div class="theme-id"><b>Impulso Digital</b><span>Digital Impulse Glass</span></div>
+        <div class="sw"><i style="background:#10131A"></i><i style="background:#1D2027"></i><i style="background:#4D8EFF"></i><i style="background:#5E00E4"></i><i style="background:#00E6A3"></i><i style="background:#FF8A00"></i><i style="background:#FF3CAC"></i></div>
+        <div class="theme-font">Poppins / Inter<br>vidrio neón · r 1rem</div>
+      </div>
+      <div class="theme">
+        <div class="theme-id"><b>Escuela Digital · Soy Oscar · Manuel</b><span>Heredan el tema núcleo</span></div>
+        <div class="sw"><i style="background:#0B1326"></i><i style="background:#171F33"></i><i style="background:#C0C1FF"></i><i style="background:#8083FF"></i><i style="background:#4EDEA3"></i><i style="background:#FF516A"></i><i style="background:#FFCC00"></i></div>
+        <div class="theme-font">Inter / Inter<br>solo pastilla de color propia</div>
+      </div>
+    </div>
+    <p class="tbl-cap">Fig. 8.1 — Cuatro marcas derivan de tus brandboards; tres heredan el núcleo por decisión del 17 ago 2026</p>
+
+    <div class="note ok">
+      <strong>Las tres marcas sin tema propio no cuestan una línea de CSS.</strong>
+      <p>Al no declarar su bloque <code>[data-ws="…"]</code>, la cascada resuelve sola a <code>:root</code>, que es el tema Hillary OS. Se distinguen en el switcher por una pastilla de color, suficiente para no confundirlas al navegar. Darle identidad completa a cualquiera de ellas más adelante es añadir un bloque de 24 variables — sin tocar ningún componente. Eso es exactamente lo que compra el contrato de tokens.</p>
+    </div>
+
+    <div class="note">
+      <strong>CEM es el caso que valida el contrato.</strong>
+      <p>Es el único tema claro sobre fondo <code>#E9ECEF</code> con vidrio blanco, mientras los demás son oscuros. Si los mismos componentes se ven correctos en CEM y en Happy Art sin ninguna condición <code>if</code> en el código, el sistema de tokens está bien diseñado. Ese es el criterio de aceptación del design system.</p>
+    </div>
+
+    <h3>Escala tipográfica global</h3>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Rol</th><th>Escritorio</th><th>Móvil</th><th>Peso</th><th>Tracking</th><th>Uso</th></tr></thead>
+      <tbody>
+        <tr><td>display</td><td>36 / 44</td><td>28 / 34</td><td>700</td><td>−0.03em</td><td>KPI hero, título de página</td></tr>
+        <tr><td>headline-md</td><td>24 / 32</td><td>21 / 28</td><td>600</td><td>−0.01em</td><td>Título de sección</td></tr>
+        <tr><td>headline-sm</td><td>20 / 28</td><td>18 / 26</td><td>600</td><td>−0.01em</td><td>Encabezado de widget</td></tr>
+        <tr><td>body-lg</td><td>16 / 24</td><td>16 / 24</td><td>400</td><td>0</td><td>Contenido principal</td></tr>
+        <tr><td>body-md</td><td>14 / 20</td><td>14 / 20</td><td>400</td><td>0</td><td>Tablas, listas</td></tr>
+        <tr><td>label-caps</td><td>11 / 16</td><td>11 / 16</td><td>700</td><td>+0.08em</td><td>Etiquetas estructurales</td></tr>
+        <tr><td>mono-data</td><td>13 / 18</td><td>13 / 18</td><td>500</td><td>−0.01em</td><td>Cifras con <code>tabular-nums</code></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Accesibilidad y rendimiento</h3>
+    <ul>
+      <li>Contraste mínimo AA (4.5:1) verificado por token en los siete temas; el linter de contraste corre en CI.</li>
+      <li><code>backdrop-filter</code> reducido a 8px en móvil y desactivado bajo <code>prefers-reduced-transparency</code>. El vidrio a 32px es la principal causa de tirones en Safari iOS.</li>
+      <li>Objetivos táctiles ≥ 44px. El sistema se opera con pulgar en móvil.</li>
+      <li>Foco visible en todo elemento interactivo; navegación completa por teclado en escritorio.</li>
+      <li><code>prefers-reduced-motion</code> respetado en transiciones y animaciones de gráficos.</li>
+    </ul>
+  </section>
+
+  <!-- ============ 09 COMPONENTS ============ -->
+  <section id="components">
+    <div class="sec-head">
+      <div class="sec-num">09</div>
+      <div>
+        <h2>Arquitectura de componentes</h2>
+        <p class="sec-sub">Veintidós motores. Con ellos se arman las ~47 rutas sin escribir pantallas a medida.</p>
+      </div>
+    </div>
+
+    <p>Esta es la respuesta operativa al problema de escala. Una pantalla nueva no se diseña desde cero: se declara qué motor usa, contra qué entidad y con qué configuración.</p>
+
+    <h4>Motores · construir una vez, usar en todas partes</h4>
+    <div class="scroll wide">
+    <table>
+      <thead><tr><th>Motor</th><th>Qué resuelve</th><th>Aparece en</th></tr></thead>
+      <tbody>
+        <tr><td>PipelineBoard</td><td>Kanban con arrastre, límites WIP, etapas desde BD</td><td>CRM, pedidos, contenido, prospección, producción CEM</td></tr>
+        <tr><td>EntityTable</td><td>Tabla con columnas, filtros, orden, edición en línea, exportación</td><td>Los 10 módulos</td></tr>
+        <tr><td>EntityDrawer</td><td>Panel lateral de detalle con pestañas, comentarios, adjuntos, actividad</td><td>Todo registro</td></tr>
+        <tr><td>QuickAdd</td><td>Captura con parsing de lenguaje natural y contexto heredado</td><td>Global</td></tr>
+        <tr><td>CommandPalette</td><td>⌘K: buscar, navegar, ejecutar acciones</td><td>Global</td></tr>
+        <tr><td>CalendarSurface</td><td>Mes/semana/día con capas conmutables</td><td>Calendario, contenido, instalaciones, hábitos</td></tr>
+        <tr><td>TimelineGantt</td><td>Barras temporales con dependencias</td><td>Proyectos, producción, lanzamientos</td></tr>
+        <tr><td>MetricCard</td><td>KPI con valor, delta, sparkline y umbral semántico</td><td>Todos los dashboards</td></tr>
+        <tr><td>ChartKit</td><td>Línea, barra, área, dona, embudo — tematizados por tokens</td><td>Analytics, finanzas, contenido</td></tr>
+        <tr><td>TreeEditor</td><td>Árbol arrastrable de profundidad variable</td><td>Cursos, diplomados, taxonomías, subtareas</td></tr>
+        <tr><td>BlockEditor</td><td>Bloques ordenados con marca de tiempo</td><td>YouTube, podcast, guiones, checklists de pedido</td></tr>
+        <tr><td>ChecklistPanel</td><td>Checklist con plantilla y progreso</td><td>Tareas, pedidos, onboarding, clases</td></tr>
+        <tr><td>ContributionGrid</td><td>Mapa anual de constancia</td><td>Hábitos, publicación, productividad</td></tr>
+        <tr><td>FilterBar</td><td>Filtros compuestos guardables como vista</td><td>Todos los listados</td></tr>
+        <tr><td>WorkspaceSwitcher</td><td>Cambio de empresa con reinyección de tema</td><td>Global</td></tr>
+        <tr><td>MoneyInput / MoneyCell</td><td>Moneda, redondeo, signo, conversión</td><td>Finanzas, catálogo, pedidos</td></tr>
+        <tr><td>MediaPicker</td><td>Selección y subida contra media library</td><td>Contenido, clases, pedidos, adjuntos</td></tr>
+        <tr><td>PersonPicker</td><td>Búsqueda unificada de contactos con rol</td><td>CRM, tareas, pedidos, equipo</td></tr>
+        <tr><td>RecurrenceBuilder</td><td>Editor visual de RRULE</td><td>Tareas, hábitos, publicaciones, cobros</td></tr>
+        <tr><td>ReviewComposer</td><td>Formulario de revisión con datos precargados</td><td>Semanal, mensual</td></tr>
+        <tr><td>AutomationBuilder</td><td>Constructor WHEN / IF / THEN</td><td>Ajustes</td></tr>
+        <tr><td>EmptyState</td><td>Vacío con acción sugerida y plantilla aplicable</td><td>Global</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h4>Estructura de carpetas</h4>
+    <div class="tree"><b>src/</b>
+├─ <b>app/</b>                        <em>rutas (App Router)</em>
+│  ├─ (global)/today · inbox · tasks · calendar · crm · finances …
+│  └─ w/[workspace]/…                <em>rutas con marca</em>
+├─ <b>components/</b>
+│  ├─ primitives/                    <em>botón, input, diálogo, popover, select…</em>
+│  ├─ engines/                       <em>los 22 motores</em>
+│  └─ layout/                        <em>shell, sidebar, topbar, drawer host</em>
+├─ <b>features/</b>                   <em>una carpeta por dominio</em>
+│  ├─ tasks/  ├─ crm/  ├─ finance/  ├─ content/
+│  ├─ education/  ├─ agency/  ├─ habits/  ├─ goals/  └─ reviews/
+│  │     └─ cada una: components · hooks · queries · schema · types
+├─ <b>lib/</b>
+│  ├─ supabase/    <em>cliente, tipos generados, helpers de RLS</em>
+│  ├─ kpi/         <em>motor de definiciones y evaluación</em>
+│  ├─ recurrence/  <em>RRULE, expansión de ocurrencias, zonas horarias</em>
+│  ├─ automation/  <em>evaluador de reglas</em>
+│  ├─ parse/       <em>lenguaje natural del Quick Add</em>
+│  └─ offline/     <em>cola IndexedDB, resolución de conflictos</em>
+├─ <b>themes/</b>                     <em>un archivo de tokens por workspace</em>
+└─ <b>styles/</b>                     <em>núcleo, retícula, tipografía</em></div>
+
+    <h4>Reglas de construcción</h4>
+    <ul>
+      <li>Ningún componente lee <code>workspace_id</code> por su cuenta: llega por contexto de ruta.</li>
+      <li>Ningún componente contiene un color literal. Solo tokens.</li>
+      <li>Las mutaciones son optimistas por defecto, con reversión visible al fallar.</li>
+      <li>Los motores no conocen el dominio: reciben esquema, datos y callbacks.</li>
+      <li>Una pantalla nueva es composición y configuración. Si requiere un componente nuevo, primero se pregunta si le falta una opción a un motor.</li>
+    </ul>
+  </section>
+
+  <!-- ============ 10 TECH ============ -->
+  <section id="tech">
+    <div class="sec-head">
+      <div class="sec-num">10</div>
+      <div>
+        <h2>Arquitectura técnica</h2>
+        <p class="sec-sub">Capas, seguridad, sincronización offline y motor de automatizaciones.</p>
+      </div>
+    </div>
+
+    <div class="wide plate">
+      <pre class="mermaid">
+%%{init:{'theme':'base','themeVariables':{'primaryColor':'#EFF0FA','primaryTextColor':'#141826','primaryBorderColor':'#8B8FE0','lineColor':'#8B90A3','fontFamily':'ui-monospace, SFMono-Regular, Menlo, monospace','fontSize':'11.5px'}}}%%
+flowchart TB
+  subgraph CL["CLIENTE · PWA instalable"]
+    UI["React 19 · motores de UI"]
+    TQ["TanStack Query<br/>caché + mutaciones optimistas"]
+    SW["Service Worker (Serwist)<br/>app shell + rutas del día"]
+    IDB[("IndexedDB<br/>cola offline")]
+    UI <--> TQ
+    TQ <--> IDB
+    SW -.precache.-> UI
+  end
+  subgraph ED["BORDE"]
+    NX["Next.js 15 · App Router<br/>Server Components + Server Actions"]
+  end
+  subgraph BE["DATOS · Supabase"]
+    PG[("Postgres 16<br/>58 tablas · RLS · ltree · pgvector")]
+    RT["Realtime<br/>suscripciones por workspace"]
+    ST["Storage<br/>media library"]
+    AU["Auth<br/>sesión + MFA"]
+    EF["Edge Functions<br/>worker de automatizaciones"]
+    CR["pg_cron<br/>recurrencias · recordatorios · MV refresh"]
+  end
+  UI <--> NX
+  NX <--> PG
+  TQ <-.realtime.-> RT
+  RT --> PG
+  UI <--> ST
+  NX <--> AU
+  CR --> PG
+  PG -->|"NOTIFY / job_queue"| EF
+  EF --> PG
+  EF --> PUSH["Web Push · Email"]
+      </pre>
+    </div>
+    <p class="tbl-cap">Fig. 10.1 — Arquitectura de capas</p>
+
+    <h3>Seguridad</h3>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Control</th><th>Implementación</th></tr></thead>
+      <tbody>
+        <tr><td>Autenticación</td><td>Supabase Auth, correo + contraseña con MFA TOTP obligatorio para el rol owner</td></tr>
+        <tr><td>Aislamiento de datos</td><td>RLS en todas las tablas: <code>workspace_id IN (SELECT workspace_id FROM workspace_members WHERE user_id = auth.uid())</code></td></tr>
+        <tr><td>Datos financieros</td><td>Política adicional por rol: solo owner y admin leen <code>transactions</code>, <code>employments</code>, <code>engagements</code></td></tr>
+        <tr><td>Borrado</td><td>Suave por defecto (<code>deleted_at</code>). El borrado definitivo requiere confirmación explícita y queda en el registro de actividad</td></tr>
+        <tr><td>Auditoría</td><td>Trigger genérico escribe en <code>activity_log</code> con el diff en cada INSERT/UPDATE/DELETE de tablas sensibles</td></tr>
+        <tr><td>Respaldos</td><td>PITR diario de Supabase + exportación semanal a almacenamiento externo mediante trabajo programado</td></tr>
+        <tr><td>Secretos</td><td>Variables de entorno del servidor; el cliente solo recibe la clave anónima, protegida por RLS</td></tr>
+        <tr><td>Almacenamiento</td><td>Buckets privados con URLs firmadas de vigencia corta; nunca públicos</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Estrategia offline</h3>
+    <p>No se sincroniza todo — sería costoso y frágil. Se define un <strong>alcance offline explícito</strong>:</p>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Alcance</th><th>Comportamiento</th></tr></thead>
+      <tbody>
+        <tr><td>Lectura offline</td><td>Today, tareas de ±7 días, hábitos del día, TOP 3 y los últimos 50 contactos consultados</td></tr>
+        <tr><td>Escritura offline</td><td>Toda captura del Quick Add, marcado de hábitos y cambio de estado de tarea entran a cola local</td></tr>
+        <tr><td>Sincronización</td><td>Al reconectar, la cola se reproduce en orden con clave de idempotencia por operación</td></tr>
+        <tr><td>Conflictos</td><td>Última escritura gana por campo, salvo montos y estados de pago: ahí se marca conflicto y se pide resolución manual</td></tr>
+        <tr><td>Fuera de alcance</td><td>Analytics, informes y vistas materializadas requieren conexión — y se indica visiblemente</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Motor de automatizaciones</h3>
+    <pre><span class="c">-- Una regla es una fila, no código desplegado</span>
+{
+  <span class="k">"trigger"</span>: { "event": "task.overdue" },
+  <span class="k">"conditions"</span>: [ { "field": "priority", "op": "&gt;=", "value": 8 } ],
+  <span class="k">"actions"</span>: [
+    { "type": "notify",     "channel": "push" },
+    { "type": "set_field",  "field": "status", "value": "overdue" },
+    { "type": "add_tag",    "tag": "requiere-atención" }
+  ]
+}
+
+<span class="c">-- Ejemplos que quedan preconfigurados:</span>
+cliente nuevo          → crear checklist de onboarding desde plantilla
+contenido → publicado  → tarea "cargar métricas" con vencimiento en 7 días
+pedido → anticipo      → tarea de diseño + registrar ingreso
+transacción vence hoy  → notificación de cobro
+hábito sin registrar   → recordatorio a las 20:00 hora local del workspace
+proyecto sin actividad → marcar en riesgo a los 14 días</pre>
+    <p>Ejecución: un trigger de Postgres detecta el evento e inserta en <code>job_queue</code>; una Edge Function consume la cola, evalúa condiciones y aplica acciones, registrando cada corrida en <code>automation_runs</code>. Las reglas basadas en tiempo las dispara <code>pg_cron</code> cada cinco minutos.</p>
+
+    <h3>Trabajos programados</h3>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Trabajo</th><th>Frecuencia</th><th>Función</th></tr></thead>
+      <tbody>
+        <tr><td>Expansión de recurrencias</td><td>diario 00:05 local</td><td>Materializa ocurrencias de tareas y hábitos de los próximos 14 días</td></tr>
+        <tr><td>Detección de vencimientos</td><td>cada 15 min</td><td>Marca overdue y encola notificaciones</td></tr>
+        <tr><td>Refresco de vistas materializadas</td><td>cada hora / diario 03:00</td><td>Concurrente, sin bloquear lecturas</td></tr>
+        <tr><td>Snapshot de KPIs</td><td>diario 23:55</td><td>Congela valores del día en <code>kpi_snapshots</code></td></tr>
+        <tr><td>Resumen matutino</td><td>diario 07:00</td><td>Push con TOP 3, vencidas y cobros del día</td></tr>
+        <tr><td>Recordatorio de revisión</td><td>domingo 18:00</td><td>Abre la revisión semanal con datos precargados</td></tr>
+        <tr><td>Exportación de respaldo</td><td>semanal</td><td>Volcado cifrado a almacenamiento externo</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Preparación para IA (sin implementarla en V1)</h3>
+    <ul>
+      <li><strong>Registro de eventos completo</strong> — <code>activity_log</code> es el corpus temporal sobre el que un modelo podrá razonar.</li>
+      <li><strong>Capa semántica</strong> — un conjunto de vistas de solo lectura, documentadas y estables, que serán las herramientas del modelo. Nunca acceso directo a las tablas.</li>
+      <li><strong>pgvector instalado desde el día uno</strong> — tabla <code>embeddings</code> creada y vacía; llenarla después no requiere migración.</li>
+      <li><strong>Acciones tipadas</strong> — cada mutación del sistema existe como Server Action con esquema Zod, lo que la convierte directamente en herramienta invocable por un agente.</li>
+      <li><strong>Frontera de escritura</strong> — el modelo propone; la ejecución de acciones destructivas o financieras siempre requiere confirmación.</li>
+    </ul>
+  </section>
+
+  <!-- ============ 11 ROADMAP ============ -->
+  <section id="roadmap">
+    <div class="sec-head">
+      <div class="sec-num">11</div>
+      <div>
+        <h2>Roadmap</h2>
+        <p class="sec-sub">Seis fases, 26 semanas. Cada fase termina en algo usable, no en un avance parcial.</p>
+      </div>
+    </div>
+
+    <div class="wide phases">
+      <div class="phase"><div><b>V1 · Core</b><small>sem 1-6</small></div><div class="bar"><i style="left:0%;width:23%"></i></div><div class="phase-w">6 sem</div></div>
+      <div class="phase"><div><b>V2 · Business</b><small>sem 7-11</small></div><div class="bar"><i style="left:23%;width:19%;background:#00A572"></i></div><div class="phase-w">5 sem</div></div>
+      <div class="phase"><div><b>V3 · Content OS</b><small>sem 12-16</small></div><div class="bar"><i style="left:42%;width:19%;background:#7A3CFF"></i></div><div class="phase-w">5 sem</div></div>
+      <div class="phase"><div><b>V4 · Education</b><small>sem 17-20</small></div><div class="bar"><i style="left:61%;width:15%;background:#3E7BFF"></i></div><div class="phase-w">4 sem</div></div>
+      <div class="phase"><div><b>V5 · Agency</b><small>sem 21-24</small></div><div class="bar"><i style="left:76%;width:15%;background:#FF3CAC"></i></div><div class="phase-w">4 sem</div></div>
+      <div class="phase"><div><b>V6 · Intelligence</b><small>sem 25-26+</small></div><div class="bar"><i style="left:91%;width:9%;background:#E9C349"></i></div><div class="phase-w">2 sem</div></div>
+      <div class="scale-row"><div></div><div class="scale"><span>SEM 1</span><span>SEM 7</span><span>SEM 13</span><span>SEM 19</span><span>SEM 26</span></div><div></div></div>
+    </div>
+
+    <div class="scroll wide">
+    <table>
+      <thead><tr><th>Fase</th><th>Entrega</th><th>Termina cuando…</th></tr></thead>
+      <tbody>
+        <tr><td><strong>V1 · Core</strong></td><td>Auth, workspaces, taxonomías, tareas con recurrencia, proyectos, calendario, hábitos, Quick Add, buscador ⌘K, dashboard Today, PWA offline, tema de 2 marcas</td><td>Puedes operar tu día completo sin abrir otra herramienta</td></tr>
+        <tr><td><strong>V2 · Business</strong></td><td>CRM, contactos unificados, finanzas, cobros y pagos, catálogo, metas, revisión semanal, plantillas, temas de las 7 marcas</td><td>Respondes cuánto vendes, cuánto gastas y quién te debe, sin hojas de cálculo</td></tr>
+        <tr><td><strong>V3 · Content OS</strong></td><td>Pipeline de contenido, estrategias de 30 días, métricas y ROI, swipe file, media library, TikTok, YouTube studio, podcast, módulos de Happy Art (pedidos, producción, instalaciones, ads)</td><td>Toda pieza publicada tiene retorno medible y Happy Art opera sus pedidos aquí</td></tr>
+        <tr><td><strong>V4 · Education</strong></td><td>Programas CEM, editor de árbol académico, dashboard de producción, contenido gratuito, matrículas, ingresos por programa</td><td>Sabes el % real de avance de cada diplomado y su cuello de botella</td></tr>
+        <tr><td><strong>V5 · Agency</strong></td><td>Perfiles de cliente, kanban por cliente, equipo y capacidad, time tracking, rentabilidad por cliente, accesos para colaboradores</td><td>Sabes qué cliente de Impulso deja dinero y cuál lo consume</td></tr>
+        <tr><td><strong>V6 · Intelligence</strong></td><td>Productivity Score, analytics avanzado, CEO review mensual comparativo, automatizaciones completas, capa semántica para IA</td><td>El sistema te dice qué necesita tu atención antes de que preguntes</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="note ok">
+      <strong>Encendido de workspaces · decisión tomada: las siete desde el inicio.</strong>
+      <p>Hay dos costos distintos que conviene no confundir. <strong>Crear y tematizar las siete empresas es barato</strong> — es precisamente lo que compran las decisiones 1 y 6: un <code>INSERT</code> más un archivo de tokens. Se hace en V1 sin discusión. <strong>Migrar el histórico de siete negocios simultáneamente sí es caro</strong>, y es lo único que se escalona: Happy Art y Marketóloga migran datos en la semana 5, las otras cinco entre las semanas 7 y 9, ya con el importador probado. Las siete están vivas y usables desde el día uno; lo que llega por tandas es el pasado, no el presente.</p>
+    </div>
+  </section>
+
+  <!-- ============ 12 V1 ============ -->
+  <section id="v1">
+    <div class="sec-head">
+      <div class="sec-num">12</div>
+      <div>
+        <h2>Alcance V1</h2>
+        <p class="sec-sub">Seis semanas. Lo que entra, lo que no, y por qué.</p>
+      </div>
+    </div>
+
+    <h4>Dentro del alcance</h4>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Área</th><th>Incluye</th></tr></thead>
+      <tbody>
+        <tr><td>Cuenta</td><td>Registro, sesión, MFA, perfil, zona horaria y moneda</td></tr>
+        <tr><td>Workspaces</td><td>CRUD de empresas, áreas configurables, switcher con cambio de tema, <strong>las 7 empresas creadas con sus 7 temas terminados</strong> y sus pipelines y taxonomías por defecto</td></tr>
+        <tr><td>Taxonomías</td><td>Categorías, etiquetas y estados editables desde ajustes</td></tr>
+        <tr><td>Tareas</td><td>Campos completos, subtareas, checklists, dependencias, adjuntos, comentarios, recurrencia RRULE</td></tr>
+        <tr><td>Vistas de tareas</td><td>Lista, Kanban, calendario, timeline, matriz de Eisenhower, por empresa/proyecto/responsable</td></tr>
+        <tr><td>Priorización</td><td>Score ponderado, TOP 3 del día, cuadrantes automáticos</td></tr>
+        <tr><td>Proyectos</td><td>CRUD, progreso, salud, vinculación con tareas</td></tr>
+        <tr><td>Calendario</td><td>Capas de tareas, hábitos y vencimientos; filtro por empresa</td></tr>
+        <tr><td>Hábitos</td><td>Definición, cadencia, registro diario, rachas, mapa anual</td></tr>
+        <tr><td>Captura</td><td>Quick Add global, parsing de lenguaje natural, inbox y conversión a 6 tipos</td></tr>
+        <tr><td>Búsqueda</td><td>⌘K sobre tareas, proyectos, contactos y ajustes</td></tr>
+        <tr><td>Today</td><td>Agenda, vencidas, TOP 3, hábitos, alertas por empresa</td></tr>
+        <tr><td>PWA</td><td>Instalable, offline según alcance definido, notificaciones push</td></tr>
+        <tr><td>Datos</td><td>Exportación a CSV de tareas y proyectos; importación desde CSV</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h4>Fuera del alcance de V1 — y la razón</h4>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Excluido</th><th>Razón</th><th>Llega en</th></tr></thead>
+      <tbody>
+        <tr><td>Finanzas</td><td>Requiere catálogo y contactos; hacerlo mal aquí contamina todos los KPIs posteriores</td><td>V2</td></tr>
+        <tr><td>CRM</td><td>Depende de contactos unificados y pipelines; V1 valida primero el motor de pipeline con tareas</td><td>V2</td></tr>
+        <tr><td>Content OS</td><td>El módulo más grande del sistema; merece una fase propia</td><td>V3</td></tr>
+        <tr><td>Módulos CEM</td><td>El árbol recursivo necesita el editor de árbol maduro</td><td>V4</td></tr>
+        <tr><td>Time tracking y rentabilidad</td><td>Sin finanzas ni equipo no hay nada que calcular</td><td>V5</td></tr>
+        <tr><td>Productivity Score</td><td>Necesita entre 60 y 90 días de datos reales para calibrar los pesos</td><td>V6</td></tr>
+        <tr><td>Automatizaciones visuales</td><td>El motor se construye en V1; el constructor visual, después. Las primeras reglas van precargadas</td><td>V6</td></tr>
+        <tr><td>Multiusuario real</td><td>Eres la única usuaria hasta Impulso. Construir permisos antes de necesitarlos cuesta dos semanas sin beneficio</td><td>V5</td></tr>
+        <tr><td>Migración del histórico de las 7 empresas</td><td>Las siete están vivas desde el día uno, pero el histórico entra por tandas con el importador ya probado. Solo se migra lo vivo: clientes activos, pedidos abiertos y saldos</td><td>V1 sem 5-9</td></tr>
+        <tr><td>Módulos propios de CEM e Impulso</td><td>Sus workspaces existen y operan con el núcleo desde V1; los módulos especializados llegan en su fase</td><td>V4 · V5</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <!-- ============ 13 BACKLOG ============ -->
+  <section id="backlog">
+    <div class="sec-head">
+      <div class="sec-num">13</div>
+      <div>
+        <h2>Backlog priorizado</h2>
+        <p class="sec-sub">V1 completo, ordenado por dependencia y valor. RICE = (alcance × impacto × confianza) / esfuerzo.</p>
+      </div>
+    </div>
+
+    <div class="scroll wide">
+    <table>
+      <thead><tr><th>#</th><th>Historia</th><th>Épica</th><th>RICE</th><th>Est.</th><th>Prioridad</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Esquema base, RLS y migraciones</td><td>Datos</td><td class="num">—</td><td class="num">5d</td><td><span class="pill hi">Bloqueante</span></td></tr>
+        <tr><td>2</td><td>Autenticación, perfil y MFA</td><td>Cuenta</td><td class="num">—</td><td class="num">2d</td><td><span class="pill hi">Bloqueante</span></td></tr>
+        <tr><td>3</td><td>Contrato de tokens y shell de la app</td><td>Diseño</td><td class="num">—</td><td class="num">3d</td><td><span class="pill hi">Bloqueante</span></td></tr>
+        <tr><td>4</td><td>CRUD de workspaces + switcher con tema</td><td>Workspaces</td><td class="num">128</td><td class="num">3d</td><td><span class="pill hi">Debe</span></td></tr>
+        <tr><td>5</td><td>Motor de taxonomías y términos</td><td>Núcleo</td><td class="num">96</td><td class="num">2d</td><td><span class="pill hi">Debe</span></td></tr>
+        <tr><td>6</td><td>CRUD de tareas con todos los campos</td><td>Tareas</td><td class="num">180</td><td class="num">4d</td><td><span class="pill hi">Debe</span></td></tr>
+        <tr><td>7</td><td>EntityTable con filtros y edición en línea</td><td>Motores</td><td class="num">160</td><td class="num">4d</td><td><span class="pill hi">Debe</span></td></tr>
+        <tr><td>8</td><td>EntityDrawer con comentarios y actividad</td><td>Motores</td><td class="num">140</td><td class="num">3d</td><td><span class="pill hi">Debe</span></td></tr>
+        <tr><td>9</td><td>Quick Add con parsing de lenguaje natural</td><td>Captura</td><td class="num">200</td><td class="num">4d</td><td><span class="pill hi">Debe</span></td></tr>
+        <tr><td>10</td><td>Inbox y conversión a 6 tipos</td><td>Captura</td><td class="num">150</td><td class="num">3d</td><td><span class="pill hi">Debe</span></td></tr>
+        <tr><td>11</td><td>Score de prioridad y cuadrantes Eisenhower</td><td>Prioridad</td><td class="num">145</td><td class="num">2d</td><td><span class="pill hi">Debe</span></td></tr>
+        <tr><td>12</td><td>Pantalla Today con TOP 3</td><td>Today</td><td class="num">190</td><td class="num">3d</td><td><span class="pill hi">Debe</span></td></tr>
+        <tr><td>13</td><td>PipelineBoard (Kanban) genérico</td><td>Motores</td><td class="num">135</td><td class="num">4d</td><td><span class="pill hi">Debe</span></td></tr>
+        <tr><td>14</td><td>Motor de recurrencia RRULE + expansión</td><td>Tareas</td><td class="num">130</td><td class="num">4d</td><td><span class="pill hi">Debe</span></td></tr>
+        <tr><td>15</td><td>Hábitos con rachas y grafo de constancia</td><td>Hábitos</td><td class="num">120</td><td class="num">3d</td><td><span class="pill hi">Debe</span></td></tr>
+        <tr><td>16</td><td>CalendarSurface con capas</td><td>Motores</td><td class="num">115</td><td class="num">4d</td><td><span class="pill md">Debería</span></td></tr>
+        <tr><td>17</td><td>Proyectos con progreso y salud</td><td>Proyectos</td><td class="num">110</td><td class="num">3d</td><td><span class="pill md">Debería</span></td></tr>
+        <tr><td>18</td><td>Subtareas, checklists y dependencias</td><td>Tareas</td><td class="num">105</td><td class="num">3d</td><td><span class="pill md">Debería</span></td></tr>
+        <tr><td>19</td><td>CommandPalette ⌘K</td><td>Búsqueda</td><td class="num">125</td><td class="num">3d</td><td><span class="pill md">Debería</span></td></tr>
+        <tr><td>20</td><td>Service worker y caché offline</td><td>PWA</td><td class="num">118</td><td class="num">3d</td><td><span class="pill md">Debería</span></td></tr>
+        <tr><td>21</td><td>Cola offline con idempotencia</td><td>PWA</td><td class="num">112</td><td class="num">4d</td><td><span class="pill md">Debería</span></td></tr>
+        <tr><td>22</td><td>Notificaciones push y centro de alertas</td><td>Notificaciones</td><td class="num">98</td><td class="num">3d</td><td><span class="pill md">Debería</span></td></tr>
+        <tr><td>23</td><td>Vistas guardadas y filtros persistentes</td><td>Núcleo</td><td class="num">88</td><td class="num">2d</td><td><span class="pill md">Debería</span></td></tr>
+        <tr><td>24</td><td>Timeline / Gantt de proyectos</td><td>Motores</td><td class="num">72</td><td class="num">4d</td><td><span class="pill lo">Podría</span></td></tr>
+        <tr><td>25</td><td>Plantillas de tarea y checklist</td><td>Plantillas</td><td class="num">80</td><td class="num">2d</td><td><span class="pill lo">Podría</span></td></tr>
+        <tr><td>26</td><td>Motor de automatizaciones (sin UI)</td><td>Automatización</td><td class="num">85</td><td class="num">4d</td><td><span class="pill lo">Podría</span></td></tr>
+        <tr><td>27</td><td>Importación y exportación CSV</td><td>Datos</td><td class="num">68</td><td class="num">2d</td><td><span class="pill lo">Podría</span></td></tr>
+        <tr><td>28</td><td>Los 7 temas de marca + semilla de las 7 empresas</td><td>Diseño</td><td class="num">95</td><td class="num">4d</td><td><span class="pill md">Debería</span></td></tr>
+        <tr><td>29</td><td>Registro de actividad visible por entidad</td><td>Núcleo</td><td class="num">60</td><td class="num">2d</td><td><span class="pill lo">Podría</span></td></tr>
+        <tr><td>30</td><td>Arrastrar y soltar entre vistas</td><td>UX</td><td class="num">55</td><td class="num">3d</td><td><span class="pill">No ahora</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="tbl-cap">Tabla 13.1 — 30 historias · ~94 días-persona · 6 semanas con dos personas o 12 en solitario · la migración de históricos corre como vía paralela, sin bloquear</p>
+  </section>
+
+  <!-- ============ 14 AC ============ -->
+  <section id="ac">
+    <div class="sec-head">
+      <div class="sec-num">14</div>
+      <div>
+        <h2>Criterios de aceptación</h2>
+        <p class="sec-sub">Doce criterios verificables. Si alguno falla, V1 no se entrega.</p>
+      </div>
+    </div>
+
+    <div class="ac">
+      <span class="ac-id">CA-01 · CAPTURA</span>
+      <b>Quick Add registra en menos de cinco segundos</b>
+      <dl>
+        <dt>Dado</dt><dd>que estoy en cualquier pantalla de la aplicación</dd>
+        <dt>Cuando</dt><dd>presiono ⌘K, escribo «campaña cuadros día de madres happy art viernes p9» y confirmo</dd>
+        <dt>Entonces</dt><dd>se crea un elemento de inbox con workspace=Happy Art, fecha=próximo viernes y prioridad=9, en menos de 5 s desde el primer pulsación, y la interfaz nunca se bloquea</dd>
+      </dl>
+    </div>
+
+    <div class="ac">
+      <span class="ac-id">CA-02 · OFFLINE</span>
+      <b>La captura sobrevive sin conexión</b>
+      <dl>
+        <dt>Dado</dt><dd>que el dispositivo está en modo avión</dd>
+        <dt>Cuando</dt><dd>capturo tres elementos y marco dos hábitos</dd>
+        <dt>Entonces</dt><dd>todo se guarda localmente con indicador de pendiente, y al recuperar conexión se sincroniza sin duplicados aunque la app se haya cerrado entre medio</dd>
+      </dl>
+    </div>
+
+    <div class="ac">
+      <span class="ac-id">CA-03 · AISLAMIENTO</span>
+      <b>Ningún dato cruza entre empresas</b>
+      <dl>
+        <dt>Dado</dt><dd>un usuario sin membresía en el workspace CEM</dd>
+        <dt>Cuando</dt><dd>consulta directamente la API solicitando tareas de CEM por su id</dd>
+        <dt>Entonces</dt><dd>Postgres devuelve cero filas por RLS, no un error de aplicación, y el intento queda registrado</dd>
+      </dl>
+    </div>
+
+    <div class="ac">
+      <span class="ac-id">CA-04 · MARCA</span>
+      <b>El cambio de empresa reinyecta la identidad completa</b>
+      <dl>
+        <dt>Dado</dt><dd>que estoy en Happy Art (tema oscuro dorado)</dd>
+        <dt>Cuando</dt><dd>cambio a CEM (tema claro multicolor)</dd>
+        <dt>Entonces</dt><dd>fondo, superficies, acentos y tipografía cambian sin recargar la página, sin destello de contenido sin estilo, y todos los componentes mantienen contraste AA</dd>
+      </dl>
+    </div>
+
+    <div class="ac">
+      <span class="ac-id">CA-05 · PRIORIDAD</span>
+      <b>El TOP 3 pondera impacto, no volumen</b>
+      <dl>
+        <dt>Dado</dt><dd>veinte tareas para hoy: dieciocho de prioridad ≤ 4 y dos de prioridad 9-10</dd>
+        <dt>Cuando</dt><dd>abro Today</dd>
+        <dt>Entonces</dt><dd>las dos de prioridad alta aparecen en el TOP 3, y la matriz de Eisenhower las clasifica en el cuadrante «hacer»</dd>
+      </dl>
+    </div>
+
+    <div class="ac">
+      <span class="ac-id">CA-06 · RECURRENCIA</span>
+      <b>Las tareas recurrentes respetan la zona horaria del workspace</b>
+      <dl>
+        <dt>Dado</dt><dd>un hábito «publicar historias» diario a las 09:00 en un workspace con zona horaria America/Guayaquil</dd>
+        <dt>Cuando</dt><dd>consulto la app desde otra zona horaria o cambia el horario de verano en el servidor</dd>
+        <dt>Entonces</dt><dd>la ocurrencia sigue siendo a las 09:00 hora del workspace, sin duplicarse ni saltarse ningún día</dd>
+      </dl>
+    </div>
+
+    <div class="ac">
+      <span class="ac-id">CA-07 · SIN CÓDIGO</span>
+      <b>Crear una empresa nueva no requiere despliegue</b>
+      <dl>
+        <dt>Dado</dt><dd>que necesito una octava empresa</dd>
+        <dt>Cuando</dt><dd>la creo desde ajustes eligiendo nombre, moneda, zona horaria y tema base</dd>
+        <dt>Entonces</dt><dd>queda operativa con sus taxonomías y pipelines por defecto, aparece en el switcher, y ningún archivo del proyecto fue modificado</dd>
+      </dl>
+    </div>
+
+    <div class="ac">
+      <span class="ac-id">CA-08 · PIPELINE GENÉRICO</span>
+      <b>Un pipeline nuevo se define con datos</b>
+      <dl>
+        <dt>Dado</dt><dd>que quiero un flujo de aprobación con cuatro etapas propias</dd>
+        <dt>Cuando</dt><dd>lo creo desde ajustes y lo asocio a tareas</dd>
+        <dt>Entonces</dt><dd>el mismo componente Kanban lo renderiza con arrastre funcional y límites WIP, sin código nuevo</dd>
+      </dl>
+    </div>
+
+    <div class="ac">
+      <span class="ac-id">CA-09 · MÓVIL</span>
+      <b>Móvil es un diseño propio, no un dashboard encogido</b>
+      <dl>
+        <dt>Dado</dt><dd>un iPhone en 375px</dd>
+        <dt>Cuando</dt><dd>abro Today, tareas y Quick Add</dd>
+        <dt>Entonces</dt><dd>no hay desplazamiento horizontal, todo objetivo táctil mide ≥ 44px, las acciones principales quedan en el alcance del pulgar, y la app es instalable en pantalla de inicio</dd>
+      </dl>
+    </div>
+
+    <div class="ac">
+      <span class="ac-id">CA-10 · RENDIMIENTO</span>
+      <b>La aplicación se siente instantánea</b>
+      <dl>
+        <dt>Dado</dt><dd>un workspace con 5.000 tareas y 2.000 transacciones</dd>
+        <dt>Cuando</dt><dd>abro Today o filtro la tabla de tareas</dd>
+        <dt>Entonces</dt><dd>el contenido significativo aparece en menos de 1,5 s en 4G, y las mutaciones se reflejan de forma optimista en menos de 100 ms</dd>
+      </dl>
+    </div>
+
+    <div class="ac">
+      <span class="ac-id">CA-11 · INTEGRIDAD</span>
+      <b>Nada se pierde de forma irreversible por accidente</b>
+      <dl>
+        <dt>Dado</dt><dd>que elimino un proyecto con cuarenta tareas</dd>
+        <dt>Cuando</dt><dd>confirmo la eliminación</dd>
+        <dt>Entonces</dt><dd>se marca como borrado suave, es restaurable durante 30 días, las tareas quedan accesibles desde el archivo, y la acción figura en el registro de actividad</dd>
+      </dl>
+    </div>
+
+    <div class="ac">
+      <span class="ac-id">CA-12 · CONFIGURABILIDAD</span>
+      <b>Ninguna lista de negocio está fijada en el código</b>
+      <dl>
+        <dt>Dado</dt><dd>cualquier categoría, estado, área, etiqueta, pipeline o tipo de servicio del sistema</dd>
+        <dt>Cuando</dt><dd>intento crear, renombrar, recolorear, reordenar o archivar el elemento desde la interfaz</dd>
+        <dt>Entonces</dt><dd>la operación es posible, y una búsqueda de valores fijos en el código no encuentra listas de negocio salvo los enums estructurales declarados (dirección de transacción, tipo de nodo, rol de miembro)</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ 15 RISKS ============ -->
+  <section id="riesgos">
+    <div class="sec-head">
+      <div class="sec-num">15</div>
+      <div>
+        <h2>Riesgos técnicos</h2>
+        <p class="sec-sub">Ordenados por exposición. La mitigación forma parte del plan, no es una reacción.</p>
+      </div>
+    </div>
+
+    <div class="scroll wide">
+    <table>
+      <thead><tr><th>Riesgo</th><th>Prob.</th><th>Impacto</th><th>Mitigación</th></tr></thead>
+      <tbody>
+        <tr><td>Abandono por fricción de captura</td><td><span class="pill hi">Alta</span></td><td><span class="pill hi">Crítico</span></td><td>Quick Add en la primera semana de V1, con presupuesto de rendimiento medido. Se prueba con datos reales antes de construir el resto.</td></tr>
+        <tr><td>Explosión de alcance: 7 marcas × 12 módulos</td><td><span class="pill hi">Alta</span></td><td><span class="pill hi">Crítico</span></td><td>22 motores reutilizables. Regla firme: pantalla nueva = configuración, no código. Las 7 empresas se crean en V1 pero solo con el núcleo — los módulos especializados siguen su fase.</td></tr>
+        <tr><td>Migración de 7 históricos en paralelo</td><td><span class="pill hi">Alta</span></td><td><span class="pill hi">Crítico</span></td><td>Es el costo real de encender las siete, y se escalona: 2 empresas en la semana 5, las otras 5 entre las semanas 7 y 9. Importador CSV desde V1. No se migra todo: solo clientes activos, pedidos abiertos y saldos; el histórico se consulta donde está.</td></tr>
+        <tr><td>Empresas encendidas que nunca se alimentan</td><td><span class="pill md">Media</span></td><td><span class="pill md">Medio</span></td><td>Con siete workspaces vivos, los de baja actividad pueden quedar vacíos y ensuciar los KPIs globales. Mitigación: indicador de última actividad por empresa en Today, y exclusión automática de empresas inactivas en los consolidados.</td></tr>
+        <tr><td>Recurrencias y zonas horarias</td><td><span class="pill md">Media</span></td><td><span class="pill hi">Crítico</span></td><td>RRULE RFC 5545 con biblioteca probada. Nunca lógica propia de fechas. Batería de pruebas con cambios de horario y años bisiestos.</td></tr>
+        <tr><td>Conflictos de sincronización offline</td><td><span class="pill md">Media</span></td><td><span class="pill md">Alto</span></td><td>Alcance offline reducido y explícito. Idempotencia por operación. Los campos monetarios nunca se resuelven automáticamente.</td></tr>
+        <tr><td>Rendimiento de RLS con tablas polimórficas</td><td><span class="pill md">Media</span></td><td><span class="pill md">Alto</span></td><td>Índices compuestos en <code>(entity_type, entity_id)</code> y <code>(workspace_id, …)</code>. Pruebas con 100k filas antes de V2. Políticas simples, sin subconsultas anidadas.</td></tr>
+        <tr><td>Vidrio y desenfoque lentos en Safari iOS</td><td><span class="pill md">Media</span></td><td><span class="pill md">Medio</span></td><td>Desenfoque reducido en móvil, sin vidrio en listas largas, superficie sólida bajo <code>prefers-reduced-transparency</code>. Se prueba en dispositivo real, no en simulador.</td></tr>
+        <tr><td>Costo de refresco de vistas materializadas</td><td><span class="pill lo">Baja</span></td><td><span class="pill md">Medio</span></td><td><code>REFRESH CONCURRENTLY</code> escalonado. Los KPIs del día se calculan en vivo; solo lo histórico se materializa.</td></tr>
+        <tr><td>Sobreajuste del Productivity Score</td><td><span class="pill md">Media</span></td><td><span class="pill lo">Bajo</span></td><td>Pesos guardados en configuración, no en código. Calibración con 90 días de datos antes de mostrarlo como cifra oficial.</td></tr>
+        <tr><td>Dependencia de un solo proveedor</td><td><span class="pill lo">Baja</span></td><td><span class="pill md">Alto</span></td><td>Postgres puro sin funciones propietarias en el modelo. Exportación semanal completa. Migrar a Postgres gestionado en otro proveedor es cambiar la cadena de conexión.</td></tr>
+        <tr><td>Complejidad del árbol académico</td><td><span class="pill lo">Baja</span></td><td><span class="pill md">Medio</span></td><td><code>ltree</code> con índice GiST, probado con un diplomado real de cuatro niveles antes de construir el editor.</td></tr>
+        <tr><td>Atribución de ingresos a contenido</td><td><span class="pill hi">Alta</span></td><td><span class="pill lo">Bajo</span></td><td>Atribución declarada manualmente, no inferida. Se presenta como «ingreso atribuido», nunca como cifra exacta.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <!-- ============ 16 STACK ============ -->
+  <section id="stack">
+    <div class="sec-head">
+      <div class="sec-num">16</div>
+      <div>
+        <h2>Stack recomendado</h2>
+        <p class="sec-sub">Optimizado para velocidad de una desarrolladora, no para escala de mil ingenieros. <strong>Decisión pendiente</strong> — el modelo de datos no depende de ella.</p>
+      </div>
+    </div>
+
+    <div class="scroll wide">
+    <table>
+      <thead><tr><th>Capa</th><th>Elección</th><th>Por qué</th><th>Alternativa descartada</th></tr></thead>
+      <tbody>
+        <tr><td>Framework</td><td>Next.js 15 · App Router · React 19</td><td>Server Components reducen el JavaScript enviado en pantallas densas; Server Actions dan mutaciones tipadas de extremo a extremo</td><td>Remix — ecosistema menor para este caso</td></tr>
+        <tr><td>Lenguaje</td><td>TypeScript estricto</td><td>58 entidades sin tipos es ingobernable</td><td>—</td></tr>
+        <tr><td>Base de datos</td><td>Postgres 16 (Supabase)</td><td>RLS, <code>ltree</code>, <code>jsonb</code>, <code>pg_cron</code> y <code>pgvector</code> en un solo motor. La arquitectura depende de estas cuatro capacidades</td><td>MongoDB — el modelo es profundamente relacional</td></tr>
+        <tr><td>Plataforma de datos</td><td>Supabase</td><td>Auth, Storage, Realtime, Edge Functions y RLS integrados. Reemplaza cuatro servicios</td><td>Firebase — sin SQL ni RLS; PlanetScale — sin RLS</td></tr>
+        <tr><td>ORM</td><td>Drizzle</td><td>SQL-first, migraciones legibles, tipos generados; no oculta Postgres, y aquí Postgres <em>es</em> la arquitectura</td><td>Prisma — abstrae de más y complica RLS</td></tr>
+        <tr><td>Estado de servidor</td><td>TanStack Query</td><td>Caché, invalidación y mutaciones optimistas — indispensable para la sensación de instantaneidad</td><td>SWR — menos control de mutaciones</td></tr>
+        <tr><td>Estado de interfaz</td><td>Zustand</td><td>Ligero para paleta de comandos, panel lateral y preferencias</td><td>Redux — sobra</td></tr>
+        <tr><td>Estilos</td><td>Tailwind v4 + variables CSS</td><td>Tailwind da la retícula; las variables dan la marca. Es exactamente el patrón de tus <code>DESIGN.md</code></td><td>CSS-in-JS — penaliza Server Components</td></tr>
+        <tr><td>Componentes base</td><td>shadcn/ui sobre Radix</td><td>Accesibilidad resuelta, código propio en el repositorio, restilable con tokens</td><td>MUI — impone su propio lenguaje visual</td></tr>
+        <tr><td>Arrastrar y soltar</td><td>dnd-kit</td><td>Accesible, táctil, funciona en Kanban, árbol y bloques</td><td>react-beautiful-dnd — sin mantenimiento</td></tr>
+        <tr><td>Gráficos</td><td>Recharts + SVG propio</td><td>Rápido de tematizar; los gráficos exóticos se dibujan a mano</td><td>Chart.js — canvas, difícil de tematizar</td></tr>
+        <tr><td>Fechas y recurrencia</td><td>date-fns + rrule</td><td>Cumple RFC 5545. Escribir recurrencia propia es un error clásico y caro</td><td>Lógica propia — riesgo alto</td></tr>
+        <tr><td>Formularios</td><td>React Hook Form + Zod</td><td>Un esquema Zod valida cliente, servidor y — más adelante — herramientas de IA</td><td>Formik — más lento</td></tr>
+        <tr><td>PWA</td><td>Serwist + Dexie</td><td>Service worker moderno con precarga; Dexie ordena la cola offline</td><td>Workbox — mantenimiento estancado</td></tr>
+        <tr><td>Parsing de captura</td><td>chrono-node + reglas propias</td><td>Fechas en español sin llamada de red. El modelo de lenguaje solo interviene si las reglas fallan</td><td>Siempre IA — lento y con costo por captura</td></tr>
+        <tr><td>Notificaciones</td><td>Web Push + Resend</td><td>Push nativo en PWA; correo para resúmenes</td><td>Twilio — innecesario en V1</td></tr>
+        <tr><td>Hosting</td><td>Vercel</td><td>Despliegue por rama, edge runtime, cero configuración con Next</td><td>Autoalojado — tiempo que no tienes</td></tr>
+        <tr><td>Pruebas</td><td>Vitest + Playwright</td><td>Unitarias para KPIs y recurrencia; extremo a extremo para los cinco flujos críticos</td><td>Jest — más lento</td></tr>
+        <tr><td>Observabilidad</td><td>Sentry + logs de Supabase</td><td>Errores en producción con contexto de usuario</td><td>—</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="note">
+      <strong>Costo mensual estimado en arranque.</strong>
+      <p>Supabase Pro 25 USD (necesario por PITR y respaldos de datos financieros) + Vercel Hobby o Pro 0-20 USD + Resend gratuito en el volumen inicial + Sentry gratuito. <strong>Entre 25 y 45 USD al mes</strong> hasta superar holgadamente el uso de una organización de este tamaño.</p>
+    </div>
+  </section>
+
+  <!-- ============ APROBACIÓN ============ -->
+  <section id="aprobacion">
+    <div class="sec-head">
+      <div class="sec-num">→</div>
+      <div>
+        <h2>Estado de las decisiones</h2>
+        <p class="sec-sub">Actualizado tras la revisión del 17 de agosto de 2026.</p>
+      </div>
+    </div>
+
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Decisión</th><th>Estado</th><th>Efecto</th></tr></thead>
+      <tbody>
+        <tr><td>Las seis decisiones de arquitectura</td><td><span class="pill lo">Aprobadas</span></td><td>Modelo de datos cerrado. <code>schema.sql</code> es la fuente de verdad.</td></tr>
+        <tr><td>Workspaces de V1</td><td><span class="pill lo">Las siete</span></td><td>Las 7 empresas se crean y tematizan en V1. La migración de históricos se escalona entre las semanas 5 y 9.</td></tr>
+        <tr><td>Stack</td><td><span class="pill lo">Next.js + Supabase</span></td><td>Delegada en mí y tomada: Next.js 15 + Supabase + Drizzle + Tailwind v4.</td></tr>
+        <tr><td>Zona horaria y moneda</td><td><span class="pill lo">America/New_York · USD</span></td><td>Igual en las siete. Vencimientos, recurrencias y cierres diarios se calculan sobre esa zona.</td></tr>
+        <tr><td>Marcas de las 3 personales</td><td><span class="pill lo">Heredan el núcleo</span></td><td>Sin tema propio. Solo pastilla de color en el switcher.</td></tr>
+        <tr><td>Cliente activo</td><td><span class="pill lo">90 días</span></td><td>Guardado en <code>workspaces.settings</code>, no en el código. Afecta a seis KPIs.</td></tr>
+        <tr><td>Alcance de V1</td><td><span class="pill md">Por confirmar</span></td><td>Las 30 historias de la sección 13, con el ítem 28 ampliado a los 7 workspaces.</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Estado de la entrega</h3>
+    <p>La capa de datos está completa y es ejecutable hoy en el editor SQL de Supabase, sin instalar nada:</p>
+    <ul>
+      <li><strong><code>schema.sql</code></strong> — 58 tablas, RLS, vistas y materializadas. <span class="pill lo">Listo</span></li>
+      <li><strong><code>seed.sql</code></strong> — las 7 empresas con pipelines, taxonomías, áreas, hábitos, 6 automatizaciones y 13 definiciones de KPI. <span class="pill lo">Listo</span></li>
+      <li><strong><code>tokens.css</code></strong> — 4 temas de marca + núcleo heredado por las 3 personales. <span class="pill lo">Listo</span></li>
+    </ul>
+
+    <div class="note risk">
+      <strong>Bloqueo activo: no hay entorno de ejecución en la máquina.</strong>
+      <p>Node.js no está instalado, ni Homebrew, ni nvm, ni Bun. El código de aplicación — shell, Quick Add y las 30 historias de la sección 13 — no puede escribirse ni verificarse sin un runtime de JavaScript. La capa de datos no depende de esto y por eso avanzó completa. Resolver el runtime es el siguiente paso crítico del proyecto.</p>
+    </div>
+
+    <h3>Lo que falta de tu lado</h3>
+    <ul>
+      <li><strong>Instalar Node.js</strong> — bloquea todo el código de aplicación. Requiere tu autorización.</li>
+      <li><strong>Proyecto de Supabase</strong> — crear la instancia y ejecutar <code>schema.sql</code> y <code>seed.sql</code> en su editor SQL. Se puede hacer hoy.</li>
+      <li><strong>Fuentes de datos actuales</strong> — qué hojas de cálculo o herramientas se migran y cuáles se archivan.</li>
+    </ul>
+
+    <div class="signoff">
+      <p><strong>El esquema y la semilla ya están entregados y son ejecutables.</strong> Lo siguiente es el shell con contrato de tokens y el Quick Add funcionando de punta a punta — y eso espera únicamente al runtime de JavaScript. Ese trío se prueba con datos reales antes de construir cualquier otra pantalla, porque si la captura no se siente instantánea, nada de lo demás importa.</p>
+    </div>
+  </section>
+
+</main>
+</div>
