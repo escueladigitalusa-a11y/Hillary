@@ -1,26 +1,76 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ---------------------------------------------------------------------
+   Puente tokens de marca → utilidades de Tailwind.
+   Así un componente escribe bg-ws-surface / text-ws-ink y nunca un color
+   literal. Al cambiar [data-ws] en <html>, todas las utilidades cambian
+   de valor sin recargar la página. Ese es el contrato de la sección 08.
+   --------------------------------------------------------------------- */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ws-bg:        var(--ws-bg);
+  --color-ws-surface:   var(--ws-surface);
+  --color-ws-surface-2: var(--ws-surface-2);
+  --color-ws-surface-3: var(--ws-surface-3);
+
+  --color-ws-ink:       var(--ws-ink);
+  --color-ws-ink-2:     var(--ws-ink-2);
+  --color-ws-ink-muted: var(--ws-ink-muted);
+  --color-ws-line:      var(--ws-line);
+
+  --color-ws-accent:      var(--ws-accent);
+  --color-ws-accent-hover: var(--ws-accent-hover);
+  --color-ws-accent-contrast: var(--ws-accent-contrast);
+  --color-ws-accent-soft: var(--ws-accent-soft);
+
+  --color-ws-success:  var(--ws-success);
+  --color-ws-warning:  var(--ws-warning);
+  --color-ws-critical: var(--ws-critical);
+  --color-ws-info:     var(--ws-info);
+  --color-ws-chip:     var(--ws-chip);
+
+  --font-display: var(--ws-font-display);
+  --font-body:    var(--ws-font-body);
+  --font-mono:    var(--ws-font-mono);
+
+  --radius-ws:    var(--ws-radius-base);
+  --radius-ws-lg: var(--ws-radius-lg);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--ws-bg);
+  /* El cambio de empresa reinyecta la marca; la transición evita el corte seco */
+  transition: background-color var(--dur-base) var(--ease);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ws-bg);
+  color: var(--ws-ink);
+  font-family: var(--ws-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Superficie de vidrio: la textura la define la marca, no el componente */
+.pane {
+  background: var(--ws-glass-fill);
+  backdrop-filter: blur(var(--ws-glass-blur));
+  -webkit-backdrop-filter: blur(var(--ws-glass-blur));
+  border: 1px solid var(--ws-glass-border);
+  border-radius: var(--ws-radius-lg);
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+*:focus-visible {
+  outline: 2px solid var(--ws-accent);
+  outline-offset: 2px;
+  border-radius: var(--ws-radius-base);
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb {
+  background: var(--ws-line);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
 }

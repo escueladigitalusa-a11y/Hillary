@@ -1,0 +1,394 @@
+<title>Puesta en marcha de Hillary OS</title>
+<style>
+  :root {
+    --paper:      #FBFBFE;
+    --card:       #FFFFFF;
+    --card-2:     #F4F4FA;
+    --ink:        #16182B;
+    --ink-2:      #43465F;
+    --ink-3:      #71748C;
+    --line:       #E4E3EF;
+    --line-2:     #D2D1E2;
+    --accent:     #4F46E5;
+    --accent-2:   #6D66EA;
+    --accent-ink: #FFFFFF;
+    --accent-wash:#EEEDFC;
+    --ok:         #0B7A55;
+    --ok-wash:    #E3F5EE;
+    --warn:       #9A5B00;
+    --warn-wash:  #FDF1DF;
+    --stop:       #B4232B;
+    --stop-wash:  #FCEBEC;
+    --shadow:     0 1px 2px rgba(22,24,43,.05), 0 8px 24px rgba(22,24,43,.05);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:      #0E0F1A;
+      --card:       #161826;
+      --card-2:     #1D1F30;
+      --ink:        #E9E8F5;
+      --ink-2:      #B6B4CC;
+      --ink-3:      #85839C;
+      --line:       #272941;
+      --line-2:     #343652;
+      --accent:     #A5A0FF;
+      --accent-2:   #C0BCFF;
+      --accent-ink: #1A1650;
+      --accent-wash:#211F45;
+      --ok:         #5CD3A6;
+      --ok-wash:    #13302A;
+      --warn:       #F0BE6B;
+      --warn-wash:  #33260F;
+      --stop:       #FF9098;
+      --stop-wash:  #38191E;
+      --shadow:     0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.28);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:      #0E0F1A;
+    --card:       #161826;
+    --card-2:     #1D1F30;
+    --ink:        #E9E8F5;
+    --ink-2:      #B6B4CC;
+    --ink-3:      #85839C;
+    --line:       #272941;
+    --line-2:     #343652;
+    --accent:     #A5A0FF;
+    --accent-2:   #C0BCFF;
+    --accent-ink: #1A1650;
+    --accent-wash:#211F45;
+    --ok:         #5CD3A6;
+    --ok-wash:    #13302A;
+    --warn:       #F0BE6B;
+    --warn-wash:  #33260F;
+    --stop:       #FF9098;
+    --stop-wash:  #38191E;
+    --shadow:     0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.28);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.65;
+    margin: 0;
+    padding: 0 20px 96px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 720px; margin: 0 auto; }
+
+  /* ---------- cabecera ---------- */
+  header { padding: 64px 0 40px; border-bottom: 1px solid var(--line); margin-bottom: 44px; }
+  .eyebrow {
+    font-size: 11.5px; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--accent); margin: 0 0 18px;
+  }
+  h1 {
+    font-size: clamp(32px, 6vw, 46px); line-height: 1.08; letter-spacing: -.025em;
+    font-weight: 800; margin: 0 0 18px; text-wrap: balance;
+  }
+  .lede { font-size: 19px; line-height: 1.6; color: var(--ink-2); margin: 0; text-wrap: pretty; }
+
+  .facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .fact {
+    background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+    padding: 7px 15px; font-size: 13.5px; font-weight: 600; color: var(--ink-2);
+  }
+  .fact b { color: var(--ink); font-weight: 700; }
+
+  /* ---------- secciones ---------- */
+  h2 {
+    font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--ink-3); margin: 56px 0 22px; padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* ---------- pasos ---------- */
+  .step {
+    display: grid; grid-template-columns: 46px 1fr; gap: 20px;
+    padding: 26px 0; border-bottom: 1px solid var(--line);
+  }
+  .step:last-of-type { border-bottom: 0; }
+  .num {
+    width: 40px; height: 40px; border-radius: 11px;
+    background: var(--accent); color: var(--accent-ink);
+    display: grid; place-items: center;
+    font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums;
+  }
+  .step-body > :first-child { margin-top: 0; }
+  .step-body > :last-child { margin-bottom: 0; }
+  h3 {
+    font-size: 20px; font-weight: 700; letter-spacing: -.012em;
+    margin: 6px 0 10px; text-wrap: balance;
+  }
+  p { margin: 0 0 12px; text-wrap: pretty; }
+  .step-body ul, .step-body ol { margin: 0 0 12px; padding-left: 20px; }
+  .step-body li { margin-bottom: 7px; }
+  .muted { color: var(--ink-2); font-size: 15px; }
+
+  /* ---------- campos a rellenar ---------- */
+  .fields { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin: 14px 0; }
+  .field {
+    display: grid; grid-template-columns: 150px 1fr; gap: 14px;
+    padding: 12px 16px; background: var(--card); border-bottom: 1px solid var(--line);
+    font-size: 15px; align-items: baseline;
+  }
+  .field:last-child { border-bottom: 0; }
+  .field dt { color: var(--ink-3); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; }
+  .field dd { margin: 0; }
+  .field b { font-weight: 700; }
+  @media (max-width: 560px) { .field { grid-template-columns: 1fr; gap: 3px; } }
+
+  /* ---------- código ---------- */
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: .875em; background: var(--card-2); color: var(--ink);
+    padding: 2px 6px; border-radius: 5px; border: 1px solid var(--line);
+    word-break: break-word;
+  }
+  pre {
+    background: var(--card-2); border: 1px solid var(--line); border-radius: 11px;
+    padding: 15px 17px; overflow-x: auto; margin: 14px 0;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 13.5px; line-height: 1.6;
+  }
+  pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+  kbd {
+    font-family: system-ui, sans-serif; font-size: .8em; font-weight: 700;
+    background: var(--card); border: 1px solid var(--line-2);
+    border-bottom-width: 2px; border-radius: 6px; padding: 2px 7px;
+    color: var(--ink); white-space: nowrap;
+  }
+
+  /* ---------- avisos ---------- */
+  .note {
+    border-radius: 12px; padding: 16px 18px; margin: 16px 0;
+    border: 1px solid var(--line); background: var(--card); font-size: 15.5px;
+  }
+  .note strong { display: block; margin-bottom: 5px; font-weight: 700; }
+  .note p { margin: 0; color: var(--ink-2); }
+  .note p + p { margin-top: 9px; }
+  .note.stop { background: var(--stop-wash); border-color: color-mix(in srgb, var(--stop) 32%, transparent); }
+  .note.stop strong { color: var(--stop); }
+  .note.warn { background: var(--warn-wash); border-color: color-mix(in srgb, var(--warn) 32%, transparent); }
+  .note.warn strong { color: var(--warn); }
+  .note.ok { background: var(--ok-wash); border-color: color-mix(in srgb, var(--ok) 32%, transparent); }
+  .note.ok strong { color: var(--ok); }
+  .note.tip { background: var(--accent-wash); border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+  .note.tip strong { color: var(--accent); }
+
+  /* ---------- ayuda ---------- */
+  .say {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--accent-wash); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    border-radius: 12px; padding: 14px 16px; margin: 14px 0; font-size: 15.5px;
+  }
+  .say-tag {
+    flex: none; font-size: 11px; font-weight: 800; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--accent); padding-top: 4px;
+  }
+  .say q { font-weight: 600; color: var(--ink); font-style: normal; }
+
+  /* ---------- cierre ---------- */
+  .done {
+    background: var(--card); border: 2px solid var(--accent);
+    border-radius: 14px; padding: 26px 28px; margin-top: 44px; box-shadow: var(--shadow);
+  }
+  .done h3 { margin-top: 0; font-size: 21px; }
+  .done p:last-child { margin-bottom: 0; }
+
+  footer {
+    margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: 14px; color: var(--ink-3);
+  }
+
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+</style>
+
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Guía de instalación · Sin programar</p>
+  <h1>Puesta en marcha de Hillary OS</h1>
+  <p class="lede">Nueve pasos para dejar la base de datos funcionando en la nube. No hay que escribir código: es crear una cuenta, copiar dos archivos y pegar dos claves. Yo me encargo del resto.</p>
+  <div class="facts">
+    <span class="fact"><b>9</b> pasos</span>
+    <span class="fact"><b>~20</b> minutos</span>
+    <span class="fact"><b>Gratis</b> para empezar</span>
+    <span class="fact">Cero código</span>
+  </div>
+</header>
+
+<div class="note tip">
+  <strong>Qué es Supabase, en una frase</strong>
+  <p>Es el lugar en internet donde vivirán tus datos: las siete empresas, las tareas, los clientes, las finanzas, el contenido. Ahora mismo ese lugar no existe todavía — estos nueve pasos lo crean.</p>
+</div>
+
+<div class="note stop">
+  <strong>Lo que nunca te voy a pedir</strong>
+  <p>Tu contraseña de la base de datos y la clave <code>service_role</code> son secretas. <b>No me las mandes por chat, ni ahora ni nunca</b> — tampoco a nadie más. En el paso 9 las pones tú misma en un archivo de tu computadora, sin que pasen por aquí.</p>
+  <p>Tampoco puedo crear la cuenta por ti: eso exige aceptar sus términos y escribir una contraseña, y son decisiones tuyas. Los pasos 1 y 2 los haces tú; a partir del 4 te acompaño en cada uno.</p>
+</div>
+
+<h2>Crear la cuenta y el proyecto</h2>
+
+<div class="step">
+  <div class="num">1</div>
+  <div class="step-body">
+    <h3>Abre una cuenta en Supabase</h3>
+    <p>Entra a <a href="https://supabase.com" target="_blank" rel="noopener">supabase.com</a> y pulsa <b>Start your project</b>. Puedes registrarte con tu cuenta de Google o con correo y contraseña.</p>
+    <p class="muted">El plan gratuito sobra para empezar y no pide tarjeta.</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="num">2</div>
+  <div class="step-body">
+    <h3>Crea el proyecto</h3>
+    <p>Pulsa <b>New project</b> y rellena así:</p>
+    <dl class="fields">
+      <div class="field"><dt>Name</dt><dd><b>hillary-os</b></dd></div>
+      <div class="field"><dt>Database Password</dt><dd>Pulsa <b>Generate a password</b> y <b>guárdala en tu gestor de contraseñas</b> antes de continuar</dd></div>
+      <div class="field"><dt>Region</dt><dd><b>East US (North Virginia)</b></dd></div>
+      <div class="field"><dt>Plan</dt><dd>Free</dd></div>
+    </dl>
+    <div class="note warn">
+      <strong>La contraseña se muestra una sola vez</strong>
+      <p>Guárdala antes de pulsar <b>Create new project</b>. Si la pierdes se puede regenerar, pero es un lío evitable.</p>
+    </div>
+    <p class="muted">Elegimos Virginia porque decidiste que las siete empresas operan en <code>America/New_York</code>. Cuanto más cerca esté el servidor, más rápido responde.</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="num">3</div>
+  <div class="step-body">
+    <h3>Espera a que se cree</h3>
+    <p>Tarda entre uno y tres minutos. Verás una barra de progreso. Cuando termine, aparece el panel del proyecto.</p>
+  </div>
+</div>
+
+<h2>Cargar la estructura de datos</h2>
+
+<div class="step">
+  <div class="num">4</div>
+  <div class="step-body">
+    <h3>Abre el editor SQL</h3>
+    <p>En la barra lateral izquierda busca el icono <b>SQL Editor</b>. Pulsa <b>New query</b>. Se abre un recuadro grande y vacío para escribir.</p>
+    <p class="muted">Aquí es donde vas a pegar los dos archivos. No hay que entender lo que dicen.</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="num">5</div>
+  <div class="step-body">
+    <h3>Pega y ejecuta <code>schema.sql</code></h3>
+    <p>Este archivo crea las 58 tablas donde vivirá todo. Para pasarlo:</p>
+    <div class="say">
+      <span class="say-tag">Dime</span>
+      <span><q>copia el schema</q> — y lo dejo listo en tu portapapeles. Solo tendrás que pulsar <kbd>⌘V</kbd> en el recuadro de Supabase.</span>
+    </div>
+    <p>Si prefieres hacerlo a mano: abre <code>~/hillary-os/docs/schema.sql</code> con TextEdit, pulsa <kbd>⌘A</kbd> y luego <kbd>⌘C</kbd>.</p>
+    <p>Con el texto ya pegado, pulsa el botón verde <b>Run</b> (o <kbd>⌘↵</kbd>). Tarda unos segundos.</p>
+    <div class="note ok">
+      <strong>Señal de que salió bien</strong>
+      <p>Abajo aparece <code>Success. No rows returned</code>. Eso es correcto: crear tablas no devuelve filas.</p>
+    </div>
+  </div>
+</div>
+
+<div class="step">
+  <div class="num">6</div>
+  <div class="step-body">
+    <h3>Pega y ejecuta <code>seed.sql</code></h3>
+    <p>Este segundo archivo llena las tablas con tus siete empresas, sus pipelines, categorías, hábitos y las definiciones de KPI.</p>
+    <p>Pulsa otra vez <b>New query</b> para vaciar el recuadro — importante, no lo pegues debajo del anterior. Luego repite: pegar y <b>Run</b>.</p>
+    <div class="say">
+      <span class="say-tag">Dime</span>
+      <span><q>copia el seed</q> — y hago lo mismo con este archivo.</span>
+    </div>
+  </div>
+</div>
+
+<div class="step">
+  <div class="num">7</div>
+  <div class="step-body">
+    <h3>Comprueba que todo entró</h3>
+    <p><b>New query</b> una vez más, y pega esta consulta corta:</p>
+<pre><code>select w.name, w.tz, w.currency, w.brand_theme,
+       count(distinct p.id)  as pipelines,
+       count(distinct a.id)  as areas
+from workspaces w
+left join pipelines p on p.workspace_id = w.id
+left join areas a     on a.workspace_id = w.id
+group by w.id order by w.sort_order;</code></pre>
+    <div class="note ok">
+      <strong>Qué deberías ver</strong>
+      <p><b>Siete filas</b>: Happy Art, Marketóloga, CEM, Impulso Digital, Escuela Digital, Soy Oscar y Manuel. Todas con <code>America/New_York</code> y <code>USD</code>.</p>
+      <p>Si ves las siete, la base está lista. Mándame una captura y lo confirmo.</p>
+    </div>
+    <div class="note warn">
+      <strong>Si algo sale en rojo</strong>
+      <p>No toques nada más. Cópiame el mensaje de error tal cual y lo corrijo — los errores de SQL son informativos, no rompen nada.</p>
+    </div>
+  </div>
+</div>
+
+<h2>Conectar la aplicación</h2>
+
+<div class="step">
+  <div class="num">8</div>
+  <div class="step-body">
+    <h3>Busca las dos claves públicas</h3>
+    <p>En la barra lateral: <b>Settings</b> (el engranaje) → <b>API Keys</b>. Necesitas exactamente dos valores:</p>
+    <dl class="fields">
+      <div class="field"><dt>Project URL</dt><dd>Empieza por <code>https://</code> y termina en <code>.supabase.co</code></dd></div>
+      <div class="field"><dt>anon public</dt><dd>Una cadena larguísima de letras y números</dd></div>
+    </dl>
+    <div class="note stop">
+      <strong>En esa misma página verás una tercera clave: <code>service_role</code></strong>
+      <p>Esa <b>no</b> la toques y <b>no</b> la copies a ningún sitio. Salta la protección de la base de datos. La <code>anon</code> sí es pública por diseño — está protegida por las reglas de seguridad que ya dejé escritas en el esquema.</p>
+    </div>
+  </div>
+</div>
+
+<div class="step">
+  <div class="num">9</div>
+  <div class="step-body">
+    <h3>Pega las claves en el archivo de configuración</h3>
+    <p>Ya dejé preparado el archivo <code>~/hillary-os/.env.local</code> con los huecos marcados. Ábrelo con TextEdit y sustituye lo que va después del signo igual:</p>
+<pre><code>NEXT_PUBLIC_SUPABASE_URL=aquí_va_tu_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=aquí_va_tu_anon_key</code></pre>
+    <p>Guarda con <kbd>⌘S</kbd> y cierra. Ya está.</p>
+    <div class="note tip">
+      <strong>Por qué lo haces tú y no yo</strong>
+      <p>Así las claves nunca pasan por el chat. El archivo se queda en tu computadora y ya está excluido del control de versiones, así que tampoco se subirá a ningún sitio por accidente.</p>
+    </div>
+  </div>
+</div>
+
+<div class="done">
+  <h3>Cuando termines, dime «listo»</h3>
+  <p>A partir de ahí sigo yo. Lo siguiente que construyo es lo que acordamos como primer entregable visible:</p>
+  <ul>
+    <li>El <b>shell</b> — barra lateral y el cambiador entre tus siete empresas, cada una con su color</li>
+    <li>El <b>Quick Add</b> — escribir una idea suelta y que se convierta en tarea, proyecto o contenido</li>
+    <li>La pantalla <b>Hoy</b> — tus tres prioridades, lo vencido y los hábitos del día</li>
+  </ul>
+  <p>Ese trío se prueba con datos reales antes de construir nada más. Si la captura no se siente instantánea, el resto del sistema no sirve.</p>
+</div>
+
+<footer>
+  Hillary OS · Guía de puesta en marcha · 17 de agosto de 2026<br>
+  Si te atascas en cualquier paso, dime el número del paso y lo resolvemos ahí mismo.
+</footer>
+
+</div>

@@ -212,15 +212,20 @@
   --ws-ink-muted:       #747878;
   --ws-line:            #C4C7C7;
 
-  --ws-accent:          #3E7BFF;              /* Azul CEM */
-  --ws-accent-hover:    #9B5CFF;              /* Púrpura CEM */
+  /* Los colores del brandboard son de DISPLAY, no de texto: sobre blanco
+     dan entre 1.4:1 y 3.2:1, por debajo del mínimo AA de 4.5:1. Aquí van
+     las variantes legibles de la misma familia; los valores vivos del
+     brandboard siguen disponibles abajo como --cem-spectrum-* para
+     rellenos, gráficos y pastillas, donde sí funcionan. */
+  --ws-accent:          #2F63E0;              /* Azul CEM · 5.1:1 sobre blanco */
+  --ws-accent-hover:    #7B3FE4;              /* Púrpura CEM · 6.4:1 */
   --ws-accent-contrast: #FFFFFF;
   --ws-accent-soft:     rgba(62, 123, 255, .12);
 
-  --ws-success:         #7EFF72;              /* Verde CEM */
-  --ws-warning:         #FF8A00;              /* Naranja CEM */
-  --ws-critical:        #FF45A6;              /* Rosa CEM */
-  --ws-info:            #00E0D1;              /* Turquesa CEM */
+  --ws-success:         #0B7A3B;              /* Verde CEM · 4.9:1 */
+  --ws-warning:         #9A5200;              /* Naranja CEM · 5.4:1 */
+  --ws-critical:        #C2185B;              /* Rosa CEM · 5.5:1 */
+  --ws-info:            #00736B;              /* Turquesa CEM · 5.2:1 */
 
   --ws-font-display: Poppins, system-ui, sans-serif;
   --ws-font-body:    Poppins, system-ui, sans-serif;
