@@ -11,6 +11,7 @@ export interface TareaVisible extends Scoreable {
   workspaceSlug: string;
   /** true cuando tú fijaste importancia y fecha; falso si nació por defecto. */
   clasificada: boolean;
+  estimateMin: number | null;
 }
 
 /**
@@ -106,10 +107,21 @@ export function ListaTareas({
                 )}
 
                 {/* Sin fecha ni clasificar: se dice, no se inventa un cuadrante */}
-                {!t.dueAt && !t.clasificada && (
+                {!t.dueAt && (
                   <>
                     <span aria-hidden>·</span>
                     <span>sin fecha</span>
+                  </>
+                )}
+
+                {t.estimateMin && (
+                  <>
+                    <span aria-hidden>·</span>
+                    <span className="tabular">
+                      {t.estimateMin >= 60
+                        ? `${Math.round((t.estimateMin / 60) * 10) / 10} h`
+                        : `${t.estimateMin} min`}
+                    </span>
                   </>
                 )}
               </span>

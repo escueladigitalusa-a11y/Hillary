@@ -88,16 +88,21 @@ export function ListaHabitos({
                   >
                     {h.hechoHoy ? "✓" : ""}
                   </span>
-                  <span
-                    className="min-w-0 flex-1 truncate text-[13.5px]"
-                    style={{
-                      color: h.hechoHoy
-                        ? "var(--ws-ink-muted)"
-                        : "var(--ws-ink)",
-                      textDecoration: h.hechoHoy ? "line-through" : undefined,
-                    }}
-                  >
-                    {h.name}
+                  <span className="min-w-0 flex-1">
+                    <span
+                      className="block truncate text-[13.5px]"
+                      style={{
+                        color: h.hechoHoy
+                          ? "var(--ws-ink-muted)"
+                          : "var(--ws-ink)",
+                        textDecoration: h.hechoHoy ? "line-through" : undefined,
+                      }}
+                    >
+                      {h.name}
+                    </span>
+                    <span className="text-[10.5px] text-ws-ink-muted">
+                      {h.cadencia}
+                    </span>
                   </span>
                 </button>
               </li>

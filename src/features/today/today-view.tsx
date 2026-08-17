@@ -6,7 +6,7 @@ import { QuickAdd } from "@/features/quick-add/quick-add";
 import { ListaHabitos } from "./lista-habitos";
 import { ListaTareas, type TareaVisible } from "./lista-tareas";
 import type { HabitoHoy, TareaHoy } from "@/lib/queries";
-import { priorityScore, urgency } from "@/lib/priority";
+import { cargaEnHoras, topThree, urgency } from "@/lib/priority";
 
 /**
  * Pantalla Hoy.
@@ -32,6 +32,8 @@ export function TodayView({
     impact: t.impact,
     effort: t.effort,
     dueAt: t.due_at ? new Date(t.due_at) : null,
+    createdAt: t.created_at ? new Date(t.created_at) : null,
+    estimateMin: t.estimate_min,
     workspaceSlug: t.workspaceSlug,
     // Nació por defecto si nadie tocó importancia ni impacto.
     clasificada: t.importance !== 5 || t.impact !== 5,
@@ -40,14 +42,17 @@ export function TodayView({
   const visibles = global
     ? todas
     : todas.filter((t) => t.workspaceSlug === ws.slug);
-  const habitosVisibles = global
-    ? habitos
-    : habitos.filter((h) => h.workspaceSlug === ws.slug);
+
+  // Arreglo 13: solo los hábitos que hoy tocan según su repetición.
+  const habitosVisibles = (
+    global ? habitos : habitos.filter((h) => h.workspaceSlug === ws.slug)
+  ).filter((h) => h.tocaHoy);
 
   const vencidas = visibles.filter((t) => t.dueAt && urgency(t.dueAt) === 10);
-  const top = [...visibles]
-    .sort((a, b) => priorityScore(b) - priorityScore(a))
-    .slice(0, 3);
+  // Arreglo 11: en vista global reparte, máximo dos por empresa.
+  const top = topThree(visibles, { repartir: global });
+  // Arreglo 15: carga en horas, no solo cantidad.
+  const carga = cargaEnHoras(visibles.map((t) => t.estimateMin));
 
   // Qué empresa necesita atención: la que más vencidas acumula.
   // Sustituye a "empresas con tareas", que no respondía a ninguna pregunta.
@@ -94,7 +99,15 @@ export function TodayView({
       ) : (
         <>
           <section className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <MetricCard label="Pendientes" value={String(visibles.length)} />
+            <MetricCard
+              label="Pendientes"
+              value={String(visibles.length)}
+              delta={
+                carga.horas > 0
+                  ? `≈ ${carga.horas} h estimadas`
+                  : undefined
+              }
+            />
             <MetricCard
               label="Vencidas"
               value={String(vencidas.length)}

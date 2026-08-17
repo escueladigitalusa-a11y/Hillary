@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient } from "@/lib/supabase/server";
+import { describirCadencia, tocaHoy, type Cadencia } from "@/lib/cadencia";
 import type { Workspace, WorkspaceSlug } from "@/lib/workspaces";
 
 /**
@@ -51,6 +52,8 @@ export interface TareaHoy {
   impact: number;
   effort: number;
   due_at: string | null;
+  created_at: string | null;
+  estimate_min: number | null;
   status: string;
   workspaceSlug: string;
   workspaceName: string;
@@ -65,7 +68,7 @@ export async function getTareasAbiertas(): Promise<TareaHoy[]> {
   const { data, error } = await supabase
     .from("tasks")
     .select(
-      "id, title, priority, importance, impact, effort, due_at, status, workspaces!inner(slug, name)",
+      "id, title, priority, importance, impact, effort, due_at, created_at, estimate_min, status, workspaces!inner(slug, name)",
     )
     .not("status", "in", "(done,cancelled)")
     .is("deleted_at", null)
@@ -84,6 +87,8 @@ export async function getTareasAbiertas(): Promise<TareaHoy[]> {
       impact: t.impact ?? 5,
       effort: t.effort ?? 5,
       due_at: t.due_at,
+      created_at: t.created_at,
+      estimate_min: t.estimate_min,
       status: t.status,
       workspaceSlug: ws?.slug ?? "hillary",
       workspaceName: ws?.name ?? "",
@@ -98,6 +103,10 @@ export interface HabitoHoy {
   workspaceName: string;
   /** Si ya está marcado hoy. Se calcula en la zona de la empresa, no del navegador. */
   hechoHoy: boolean;
+  /** Si la regla de repetición dice que hoy toca. Arreglo 13. */
+  tocaHoy: boolean;
+  /** "todos los días", "día sí, día no"… para explicarlo en pantalla. */
+  cadencia: string;
 }
 
 /** Fecha de hoy en America/New_York, formato YYYY-MM-DD. */
@@ -114,7 +123,7 @@ export async function getHabitosActivos(): Promise<HabitoHoy[]> {
   const [habitos, marcas] = await Promise.all([
     supabase
       .from("habits")
-      .select("id, name, workspaces!inner(slug, name)")
+      .select("id, name, cadence, workspaces!inner(slug, name)")
       .eq("is_active", true)
       .is("archived_at", null)
       .order("sort_order"),
@@ -127,12 +136,15 @@ export async function getHabitosActivos(): Promise<HabitoHoy[]> {
 
   return habitos.data.map((h) => {
     const ws = h.workspaces as unknown as { slug: string; name: string };
+    const cad = (h.cadence ?? null) as Cadencia | null;
     return {
       id: h.id,
       name: h.name,
       workspaceSlug: ws?.slug ?? "hillary",
       workspaceName: ws?.name ?? "",
       hechoHoy: hechos.has(h.id),
+      tocaHoy: tocaHoy(cad),
+      cadencia: describirCadencia(cad),
     };
   });
 }

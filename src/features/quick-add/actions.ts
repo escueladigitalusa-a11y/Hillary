@@ -9,18 +9,20 @@ export type EstadoCaptura = { ok?: string; error?: string };
 /**
  * Quick Add — sección 48 del brief.
  *
- * Regla de diseño: capturar no puede costar más de cinco segundos. Por eso
- * un solo campo de texto y cero formularios. Lo que se pueda deducir de la
- * frase se deduce; lo que no, queda con valores por defecto y se corrige
- * después. Es preferible una tarea imperfecta capturada a una perfecta que
- * nunca se escribió.
+ * Capturar no puede costar más de cinco segundos: un campo de texto y
+ * cero formularios. Lo deducible se deduce; lo demás queda por defecto y
+ * se corrige después. Mejor una tarea imperfecta capturada que una
+ * perfecta que nunca se escribió.
  */
 
-/** Prioridad implícita. "urgente" pesa; el resto queda en el punto medio. */
+/** ¿Hay urgencia declarada en la frase? Arreglo 12. */
+function esUrgente(t: string): boolean {
+  return /\b(urgent|urgente|ya|hoy mismo|cuanto antes|para hoy)\b/i.test(t);
+}
+
 function detectarPrioridad(texto: string): number {
-  const t = texto.toLowerCase();
-  if (/\b(urgent|urgente|ya|hoy mismo|cuanto antes)\b/.test(t)) return 9;
-  if (/\b(importante|clave|prioridad)\b/.test(t)) return 7;
+  if (esUrgente(texto)) return 9;
+  if (/\b(importante|clave|prioridad)\b/i.test(texto)) return 7;
   return 5;
 }
 
@@ -30,12 +32,40 @@ function detectarFecha(texto: string): Date | null {
   return r.length > 0 ? r[0].start.date() : null;
 }
 
-/** Quita del título la parte que ya se convirtió en fecha. */
+/**
+ * Duración escrita: "30min", "2h", "hora y media".
+ * Alimenta la carga en horas del arreglo 15.
+ */
+function detectarDuracion(texto: string): number | null {
+  const horas = texto.match(/(\d+(?:[.,]\d+)?)\s*(?:h|horas?)\b/i);
+  if (horas) return Math.round(parseFloat(horas[1].replace(",", ".")) * 60);
+  const mins = texto.match(/(\d+)\s*(?:m|min|minutos?)\b/i);
+  if (mins) return parseInt(mins[1], 10);
+  if (/media hora/i.test(texto)) return 30;
+  if (/hora y media/i.test(texto)) return 90;
+  return null;
+}
+
+/** Quita del título lo que ya se convirtió en fecha o duración. */
 function limpiarTitulo(texto: string): string {
   const r = chrono.es.parse(texto, new Date(), { forwardDate: true });
   let limpio = texto;
   for (const m of r) limpio = limpio.replace(m.text, "");
-  return limpio.replace(/\s{2,}/g, " ").trim() || texto.trim();
+  limpio = limpio
+    .replace(/\b\d+(?:[.,]\d+)?\s*(?:h|horas?|m|min|minutos?)\b/gi, "")
+    .replace(/\b(media hora|hora y media)\b/gi, "")
+    .replace(/\s{2,}/g, " ")
+    .replace(/\s+([,.;:])/g, "$1")
+    .trim();
+  return limpio || texto.trim();
+}
+
+/** Hoy a las 18:00 en la zona de la empresa. Arreglos 12 y 14. */
+function finDeHoy(): Date {
+  const iso = new Date().toLocaleDateString("en-CA", {
+    timeZone: "America/New_York",
+  });
+  return new Date(`${iso}T18:00:00`);
 }
 
 export async function capturar(
@@ -44,6 +74,8 @@ export async function capturar(
 ): Promise<EstadoCaptura> {
   const texto = String(formData.get("texto") ?? "").trim();
   const workspaceSlug = String(formData.get("workspace") ?? "").trim();
+  // Arreglo 09: un clic opcional. Si no se toca, queda en 5 como antes.
+  const impacto = Number(formData.get("impacto") ?? 5) || 5;
 
   if (!texto) return { error: "Escribe algo primero." };
   if (!workspaceSlug) {
@@ -52,7 +84,7 @@ export async function capturar(
 
   const supabase = await createClient();
 
-  // RLS ya limita a sus empresas: si el slug no fuera suyo, esto no devuelve nada.
+  // RLS ya limita a sus empresas: un slug ajeno no devuelve nada.
   const { data: ws } = await supabase
     .from("workspaces")
     .select("id")
@@ -61,15 +93,21 @@ export async function capturar(
 
   if (!ws) return { error: "No se encontró esa empresa." };
 
-  const vence = detectarFecha(texto);
+  // Arreglo 12: "urgente" sin fecha significa hoy. Antes subía la
+  // prioridad pero dejaba la urgencia en el mínimo, y las dos señales
+  // se contradecían.
+  let vence = detectarFecha(texto);
+  if (!vence && esUrgente(texto)) vence = finDeHoy();
+
   const { error } = await supabase.from("tasks").insert({
     workspace_id: ws.id,
     title: limpiarTitulo(texto),
     status: "pending",
     priority: detectarPrioridad(texto),
-    importance: 5,
-    impact: 5,
+    importance: impacto,
+    impact: impacto,
     effort: 5,
+    estimate_min: detectarDuracion(texto),
     due_at: vence ? vence.toISOString() : null,
   });
 
@@ -79,10 +117,11 @@ export async function capturar(
 
   return {
     ok: vence
-      ? `Capturado para el ${vence.toLocaleDateString("es", {
+      ? `Guardado · vence el ${vence.toLocaleDateString("es", {
           day: "numeric",
           month: "long",
+          timeZone: "America/New_York",
         })}`
-      : "Capturado",
+      : "Guardado",
   };
 }
