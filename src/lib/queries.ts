@@ -217,6 +217,66 @@ export async function getInbox(): Promise<ItemInbox[]> {
   });
 }
 
+export interface Proyecto {
+  id: string;
+  name: string;
+  status: string;
+  due_date: string | null;
+  workspaceSlug: string;
+  workspaceName: string;
+  total: number;
+  hechas: number;
+}
+
+/**
+ * Proyectos con su avance real, contado desde las tareas.
+ * El porcentaje no se guarda: se calcula. Un número guardado se queda
+ * desactualizado en cuanto alguien completa algo por otro camino.
+ */
+export async function getProyectos(): Promise<Proyecto[]> {
+  const supabase = await createClient();
+
+  const [proyectos, tareas] = await Promise.all([
+    supabase
+      .from("projects")
+      .select("id, name, status, due_date, workspaces!inner(slug, name)")
+      .is("archived_at", null)
+      .order("created_at", { ascending: false })
+      .limit(200),
+    supabase
+      .from("tasks")
+      .select("project_id, status")
+      .not("project_id", "is", null)
+      .is("deleted_at", null),
+  ]);
+
+  if (proyectos.error || !proyectos.data) return [];
+
+  const cuenta = new Map<string, { total: number; hechas: number }>();
+  for (const t of tareas.data ?? []) {
+    const k = t.project_id as string;
+    const c = cuenta.get(k) ?? { total: 0, hechas: 0 };
+    c.total += 1;
+    if (t.status === "done") c.hechas += 1;
+    cuenta.set(k, c);
+  }
+
+  return proyectos.data.map((p) => {
+    const ws = p.workspaces as unknown as { slug: string; name: string };
+    const c = cuenta.get(p.id) ?? { total: 0, hechas: 0 };
+    return {
+      id: p.id,
+      name: p.name,
+      status: p.status ?? "active",
+      due_date: p.due_date,
+      workspaceSlug: ws?.slug ?? "hillary",
+      workspaceName: ws?.name ?? "",
+      total: c.total,
+      hechas: c.hechas,
+    };
+  });
+}
+
 export async function getUsuaria() {
   const supabase = await createClient();
   const {

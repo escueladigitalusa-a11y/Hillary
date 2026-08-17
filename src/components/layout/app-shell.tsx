@@ -27,9 +27,11 @@ const NAV = [
   { href: "/", label: "Hoy" },
   { href: "/inbox", label: "Inbox" },
   { href: "/tareas", label: "Tareas" },
+  { href: "/calendario", label: "Calendario" },
+  { href: "/proyectos", label: "Proyectos" },
 ];
 
-const PENDIENTES = 8;
+const PENDIENTES = 6;
 
 export function AppShell({
   children,
@@ -88,8 +90,8 @@ export function AppShell({
                 );
               })}
               <p className="mt-3 px-3 text-[11.5px] leading-relaxed text-ws-ink-muted">
-                Calendario, proyectos, CRM y finanzas llegan en los próximos
-                bloques — {PENDIENTES} pantallas en construcción.
+                Hábitos, metas, CRM, finanzas y contenido llegan en los
+                próximos bloques — {PENDIENTES} pantallas en construcción.
               </p>
             </nav>
 
