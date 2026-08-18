@@ -29,9 +29,10 @@ const NAV = [
   { href: "/tareas", label: "Tareas" },
   { href: "/calendario", label: "Calendario" },
   { href: "/proyectos", label: "Proyectos" },
+  { href: "/cem", label: "CEM" },
 ];
 
-const PENDIENTES = 6;
+const PENDIENTES = 5;
 
 export function AppShell({
   children,
