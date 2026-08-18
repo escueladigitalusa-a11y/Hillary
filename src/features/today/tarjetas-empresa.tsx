@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useWorkspaces } from "@/components/layout/app-shell";
 import type { Workspace } from "@/lib/workspaces";
 import type { TareaVisible } from "./lista-tareas";
@@ -41,11 +42,11 @@ export function TarjetasEmpresa({
         {resumen.map(({ w, pendientes, vencidas, hab, hechos }) => {
           const alerta = vencidas > 0;
           return (
-            <button
+            <Link
               key={w.slug}
-              type="button"
+              href={`/e/${w.slug}`}
               onClick={() => onAbrir(w.slug)}
-              className="pane group p-4 text-left transition-transform hover:-translate-y-0.5"
+              className="pane group block p-4 text-left transition-transform hover:-translate-y-0.5"
               style={{
                 borderColor: alerta
                   ? `color-mix(in srgb, ${w.chip} 55%, transparent)`
@@ -88,7 +89,7 @@ export function TarjetasEmpresa({
                   </span>
                 )}
               </span>
-            </button>
+            </Link>
           );
         })}
       </div>

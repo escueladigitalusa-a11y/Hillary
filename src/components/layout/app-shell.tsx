@@ -28,7 +28,6 @@ export function useResolver() {
  */
 const NAV = [
   { href: "/", label: "Hoy" },
-  { href: "/inbox", label: "Inbox" },
   { href: "/tareas", label: "Tareas" },
   { href: "/calendario", label: "Calendario" },
   { href: "/proyectos", label: "Proyectos" },
@@ -42,6 +41,7 @@ export function AppShell({
   workspaces,
   email,
   actual = "/",
+  fijarEmpresa,
 }: {
   children: ReactNode;
   /** Las empresas reales de la base. RLS ya garantiza que son las suyas. */
@@ -49,11 +49,15 @@ export function AppShell({
   email?: string;
   /** Ruta activa, para marcarla en la navegación. */
   actual?: string;
+  /** Fija la empresa desde el servidor: /e/[slug] entra ya con su marca. */
+  fijarEmpresa?: string;
 }) {
   // Defensivo: si la consulta falla o llega vacía, el shell sigue en pie
   // mostrando solo la vista global. Antes reventaba con "not iterable".
   const lista = [CORE_WORKSPACE, ...(Array.isArray(workspaces) ? workspaces : [])];
-  const [slug, setSlug] = useState<WorkspaceSlug>("hillary");
+  const [slug, setSlug] = useState<WorkspaceSlug>(
+    (fijarEmpresa as WorkspaceSlug) ?? "hillary",
+  );
   const ws = lista.find((w) => w.slug === slug) ?? CORE_WORKSPACE;
 
   return (

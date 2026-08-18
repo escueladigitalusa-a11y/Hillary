@@ -30,9 +30,12 @@ function Boton({ etiqueta }: { etiqueta: string }) {
 export function VistaCem({
   seccion,
   programas,
+  base = "/cem",
 }: {
   seccion: Seccion;
   programas: Programa[];
+  /** Ruta base, para poder montarla dentro de /e/[slug]/academia. */
+  base?: string;
 }) {
   const def = SECCIONES.find((s) => s.kind === seccion)!;
   const [estado, accion] = useActionState<EstadoCem, FormData>(
@@ -50,25 +53,6 @@ export function VistaCem({
 
   return (
     <div className="mx-auto max-w-[900px]">
-      <header className="mb-6">
-        <h1
-          className="text-[40px] font-extrabold leading-[1] tracking-[-0.035em] text-ws-ink"
-          style={{ fontFamily: "var(--ws-font-display)" }}
-        >
-          CEM
-        </h1>
-        <p className="mt-1 text-[13px] font-medium uppercase tracking-[0.18em] text-ws-ink-muted">
-          Centro de Estudios de Marketing
-        </p>
-        {/* Lema del brandboard, con sus dos palabras en color */}
-        <p className="mt-3 text-[15px] text-ws-ink-2">
-          Educamos <span style={{ color: "#FF45A6", fontWeight: 600 }}>hoy</span>
-          , lideras{" "}
-          <span style={{ color: "#9B5CFF", fontWeight: 600 }}>mañana</span>.
-        </p>
-        <div className="cem-espectro mt-4 max-w-[340px]" aria-hidden />
-      </header>
-
       <nav
         className="mb-6 flex flex-wrap gap-2"
         aria-label="Secciones de CEM"
@@ -78,7 +62,7 @@ export function VistaCem({
           return (
             <Link
               key={s.kind}
-              href={`/cem?s=${s.kind}`}
+              href={`${base}?s=${s.kind}`}
               aria-current={activa ? "page" : undefined}
               className="rounded-full border px-4 py-2 text-[13.5px] font-medium transition-all"
               style={{
