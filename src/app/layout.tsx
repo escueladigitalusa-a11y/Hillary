@@ -1,5 +1,35 @@
 import type { Metadata, Viewport } from "next";
+import { Inter, Montserrat, Poppins } from "next/font/google";
 import "./globals.css";
+
+/**
+ * Las tres familias de los brandboards. next/font las descarga en tiempo
+ * de compilación y las sirve desde nuestro dominio: sin llamadas a Google
+ * en tiempo de ejecución, sin salto de texto al cargar.
+ *
+ * Estaban declaradas en tokens.css desde el principio pero nunca se
+ * cargaron: CEM y Happy Art llevaban todo este tiempo cayendo a la
+ * tipografía del sistema.
+ */
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-poppins",
+  display: "swap",
+});
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "700", "800"],
+  variable: "--font-montserrat",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Hillary OS",
@@ -30,7 +60,11 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   // data-ws arranca en el tema núcleo; el switcher lo reescribe en cliente.
   return (
-    <html lang="es" data-ws="hillary">
+    <html
+      lang="es"
+      data-ws="hillary"
+      className={`${inter.variable} ${poppins.variable} ${montserrat.variable}`}
+    >
       <body>{children}</body>
     </html>
   );

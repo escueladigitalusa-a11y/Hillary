@@ -14,6 +14,8 @@ export interface DefinicionSeccion {
   singular: string;
   conModulos: boolean;
   descripcion: string;
+  /** Color del brandboard. Cada sección lleva uno del espectro CEM. */
+  color: string;
 }
 
 export const SECCIONES: DefinicionSeccion[] = [
@@ -23,6 +25,7 @@ export const SECCIONES: DefinicionSeccion[] = [
     singular: "Ebook",
     conModulos: false,
     descripcion: "Piezas sueltas. Sin temario ni módulos.",
+    color: "#FF8A00", // Naranja
   },
   {
     kind: "masterclass",
@@ -30,6 +33,7 @@ export const SECCIONES: DefinicionSeccion[] = [
     singular: "Masterclass",
     conModulos: true,
     descripcion: "Sesiones con su propio temario.",
+    color: "#FF45A6", // Rosa
   },
   {
     kind: "course",
@@ -37,6 +41,7 @@ export const SECCIONES: DefinicionSeccion[] = [
     singular: "Curso",
     conModulos: true,
     descripcion: "Formación completa por módulos.",
+    color: "#3E7BFF", // Azul
   },
   {
     kind: "program",
@@ -44,6 +49,7 @@ export const SECCIONES: DefinicionSeccion[] = [
     singular: "Programa",
     conModulos: true,
     descripcion: "Itinerarios largos que agrupan varias formaciones.",
+    color: "#9B5CFF", // Púrpura
   },
   {
     kind: "diploma",
@@ -51,6 +57,7 @@ export const SECCIONES: DefinicionSeccion[] = [
     singular: "Diplomado",
     conModulos: true,
     descripcion: "La jerarquía completa, con micromódulos dentro de cada módulo.",
+    color: "#00E0D1", // Turquesa
   },
 ];
 

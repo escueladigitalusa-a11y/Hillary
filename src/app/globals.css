@@ -61,6 +61,37 @@ body {
 
 .tabular { font-variant-numeric: tabular-nums; }
 
+/* ---------------------------------------------------------------------
+   CEM · Ambiente del brandboard.
+   "Gradientes suaves" y "efectos de luz" sobre "fondo claro": manchas de
+   color muy diluidas detrás del contenido, para que el vidrio blanco
+   tenga algo que desenfocar. Sin esto el glassmorphism no se ve: un
+   vidrio sobre un gris plano es un gris plano.
+   --------------------------------------------------------------------- */
+[data-ws="cem"] body,
+body:has([data-cem-ambiente]) {
+  background-image:
+    radial-gradient(46rem 30rem at 12% -8%,  rgba(155, 92, 255, .16), transparent 60%),
+    radial-gradient(40rem 26rem at 92% 4%,   rgba(0, 224, 209, .16),  transparent 62%),
+    radial-gradient(38rem 24rem at 78% 92%,  rgba(255, 69, 166, .12), transparent 60%),
+    radial-gradient(34rem 22rem at 4% 88%,   rgba(126, 255, 114, .16), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Barra de espectro: los siete colores de la paleta principal. */
+.cem-espectro {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #7EFF72, #FFE45E, #FF8A00, #FF45A6, #9B5CFF, #3E7BFF, #00E0D1
+  );
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  [data-ws="cem"] body { background-image: none; }
+}
+
 *:focus-visible {
   outline: 2px solid var(--ws-accent);
   outline-offset: 2px;

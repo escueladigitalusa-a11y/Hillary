@@ -50,20 +50,27 @@ export function VistaCem({
 
   return (
     <div className="mx-auto max-w-[900px]">
-      <header className="mb-5">
+      <header className="mb-6">
         <h1
-          className="text-[34px] font-bold leading-[1.05] tracking-[-0.03em] text-ws-ink"
+          className="text-[40px] font-extrabold leading-[1] tracking-[-0.035em] text-ws-ink"
           style={{ fontFamily: "var(--ws-font-display)" }}
         >
           CEM
         </h1>
-        <p className="mt-1.5 text-[14.5px] text-ws-ink-2">
+        <p className="mt-1 text-[13px] font-medium uppercase tracking-[0.18em] text-ws-ink-muted">
           Centro de Estudios de Marketing
         </p>
+        {/* Lema del brandboard, con sus dos palabras en color */}
+        <p className="mt-3 text-[15px] text-ws-ink-2">
+          Educamos <span style={{ color: "#FF45A6", fontWeight: 600 }}>hoy</span>
+          , lideras{" "}
+          <span style={{ color: "#9B5CFF", fontWeight: 600 }}>mañana</span>.
+        </p>
+        <div className="cem-espectro mt-4 max-w-[340px]" aria-hidden />
       </header>
 
       <nav
-        className="mb-6 flex flex-wrap gap-1.5"
+        className="mb-6 flex flex-wrap gap-2"
         aria-label="Secciones de CEM"
       >
         {SECCIONES.map((s) => {
@@ -73,13 +80,21 @@ export function VistaCem({
               key={s.kind}
               href={`/cem?s=${s.kind}`}
               aria-current={activa ? "page" : undefined}
-              className="rounded-full border px-3.5 py-1.5 text-[13.5px] transition-colors"
+              className="rounded-full border px-4 py-2 text-[13.5px] font-medium transition-all"
               style={{
-                borderColor: activa ? "var(--ws-accent)" : "var(--ws-line)",
-                background: activa ? "var(--ws-accent-soft)" : "transparent",
-                color: activa ? "var(--ws-accent)" : "var(--ws-ink-2)",
+                borderColor: activa ? s.color : "var(--ws-line)",
+                background: activa
+                  ? `color-mix(in srgb, ${s.color} 14%, white)`
+                  : "rgba(255,255,255,.6)",
+                color: activa ? "var(--ws-ink)" : "var(--ws-ink-2)",
+                boxShadow: activa ? `0 6px 18px ${s.color}33` : undefined,
               }}
             >
+              <span
+                aria-hidden
+                className="mr-2 inline-block size-2 rounded-full align-middle"
+                style={{ background: s.color }}
+              />
               {s.etiqueta}
             </Link>
           );
@@ -124,18 +139,26 @@ export function VistaCem({
             <li key={p.id}>
               <Link
                 href={`/cem/${p.id}`}
-                className="block rounded-[var(--radius-ws)] border border-ws-line bg-ws-surface-2 p-4
-                           transition-colors hover:border-ws-accent"
+                className="pane block h-full p-5 transition-all hover:-translate-y-0.5"
+                style={{ boxShadow: "var(--shadow-2)" }}
               >
-                <span className="block text-[15.5px] font-semibold text-ws-ink">
+                <span
+                  aria-hidden
+                  className="mb-3 block h-1 w-9 rounded-full"
+                  style={{ background: def.color }}
+                />
+                <span
+                  className="block text-[16px] font-bold leading-snug text-ws-ink"
+                  style={{ fontFamily: "var(--ws-font-display)" }}
+                >
                   {p.title}
                 </span>
                 {p.description && (
-                  <span className="mt-1 block line-clamp-2 text-[13px] text-ws-ink-2">
+                  <span className="mt-1.5 block line-clamp-2 text-[13px] text-ws-ink-2">
                     {p.description}
                   </span>
                 )}
-                <span className="tabular mt-2.5 block text-[12px] text-ws-ink-muted">
+                <span className="tabular mt-3 block text-[12px] text-ws-ink-muted">
                   {def.conModulos
                     ? `${p.modulos} módulos · ${p.micromodulos} micromódulos · ${minutosATexto(p.duracionMin)}`
                     : "Pieza suelta"}

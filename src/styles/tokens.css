@@ -95,8 +95,8 @@
   --ws-info:            #8083FF;
 
   /* Tipografía */
-  --ws-font-display: Inter, system-ui, sans-serif;
-  --ws-font-body:    Inter, system-ui, sans-serif;
+  --ws-font-display: var(--font-inter), system-ui, sans-serif;
+  --ws-font-body:    var(--font-inter), system-ui, sans-serif;
   --ws-font-mono:    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Forma */
@@ -138,8 +138,8 @@
   --ws-critical:        #FF544B;
   --ws-info:            #D1C6A6;
 
-  --ws-font-display: Poppins, system-ui, sans-serif;
-  --ws-font-body:    Poppins, system-ui, sans-serif;
+  --ws-font-display: var(--font-poppins), system-ui, sans-serif;
+  --ws-font-body:    var(--font-poppins), system-ui, sans-serif;
   --ws-font-mono:    "JetBrains Mono", ui-monospace, monospace;
 
   --ws-radius-base:  8px;
@@ -179,8 +179,8 @@
   --ws-critical:        #FF3CAC;
   --ws-info:            #00CFFF;
 
-  --ws-font-display: Montserrat, system-ui, sans-serif;
-  --ws-font-body:    Inter, system-ui, sans-serif;
+  --ws-font-display: var(--font-montserrat), system-ui, sans-serif;
+  --ws-font-body:    var(--font-inter), system-ui, sans-serif;
   --ws-font-mono:    "JetBrains Mono", ui-monospace, monospace;
 
   --ws-radius-base:  8px;
@@ -227,8 +227,8 @@
   --ws-critical:        #C2185B;              /* Rosa CEM · 5.5:1 */
   --ws-info:            #00736B;              /* Turquesa CEM · 5.2:1 */
 
-  --ws-font-display: Poppins, system-ui, sans-serif;
-  --ws-font-body:    Poppins, system-ui, sans-serif;
+  --ws-font-display: var(--font-poppins), system-ui, sans-serif;
+  --ws-font-body:    var(--font-poppins), system-ui, sans-serif;
   --ws-font-mono:    "JetBrains Mono", ui-monospace, monospace;
 
   --ws-radius-base:  16px;                    /* CEM es más redondeado */
@@ -281,8 +281,8 @@
   --ws-critical:        #FF3CAC;
   --ws-info:            #00CFFF;
 
-  --ws-font-display: Poppins, system-ui, sans-serif;
-  --ws-font-body:    Inter, system-ui, sans-serif;
+  --ws-font-display: var(--font-poppins), system-ui, sans-serif;
+  --ws-font-body:    var(--font-inter), system-ui, sans-serif;
   --ws-font-mono:    "JetBrains Mono", ui-monospace, monospace;
 
   --ws-radius-base:  8px;
