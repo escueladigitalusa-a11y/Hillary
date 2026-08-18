@@ -2,8 +2,15 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
-import { useWorkspace, useWorkspaces } from "@/components/layout/app-shell";
+import { useWorkspace } from "@/components/layout/app-shell";
 import { capturar, type EstadoCaptura } from "./actions";
+
+/** Orden de importancia. Sustituye al selector de empresa. */
+const NIVELES = [
+  { v: 9, t: "Alta", d: "Mueve la aguja" },
+  { v: 5, t: "Media", d: "Hay que hacerlo" },
+  { v: 2, t: "Baja", d: "Cuando se pueda" },
+];
 
 function Boton() {
   const { pending } = useFormStatus();
@@ -20,29 +27,30 @@ function Boton() {
   );
 }
 
+/**
+ * Quick Add.
+ *
+ * Ya no pregunta la empresa: la hereda de la que tengas abierta. Parar a
+ * elegir en un desplegable rompe el flujo de capturar, que es justo lo que
+ * esta caja existe para no romper.
+ *
+ * Desde la vista global no hay empresa que heredar, así que la captura va
+ * al Inbox y allí se decide. Es la separación que pediste en el brief:
+ * capturar primero, clasificar después.
+ */
 export function QuickAdd() {
   const ws = useWorkspace();
-  const lista = useWorkspaces();
-  const empresas = lista.filter((w) => w.slug !== "hillary");
+  const global = ws.slug === "hillary";
 
   const [estado, accion] = useActionState<EstadoCaptura, FormData>(capturar, {});
-  const [destino, setDestino] = useState(ws.slug === "hillary" ? "" : ws.slug);
-  const [impacto, setImpacto] = useState(5);
+  const [importancia, setImportancia] = useState(5);
   const campo = useRef<HTMLInputElement>(null);
 
-  // Al cambiar de empresa, la captura la sigue: si estás en Happy Art,
-  // lo que escribas es de Happy Art sin tener que elegirlo.
-  useEffect(() => {
-    setDestino(ws.slug === "hillary" ? "" : ws.slug);
-  }, [ws.slug]);
-
-  // Tras guardar, vaciar y devolver el foco: capturar varias cosas seguidas
-  // no debe obligar a tocar el ratón.
   useEffect(() => {
     if (estado.ok && campo.current) {
       campo.current.value = "";
       campo.current.focus();
-      setImpacto(5);
+      setImportancia(5);
     }
   }, [estado.ok]);
 
@@ -53,71 +61,52 @@ export function QuickAdd() {
         id="quick-add"
         className="flex flex-col gap-2.5 sm:flex-row"
       >
-        <input type="hidden" name="impacto" value={impacto} />
+        <input type="hidden" name="importancia" value={importancia} />
+        <input type="hidden" name="workspace" value={global ? "" : ws.slug} />
         <input
           ref={campo}
           name="texto"
           type="text"
           required
           autoComplete="off"
-          placeholder="Llamar a María por el contrato mañana"
+          placeholder={
+            global
+              ? "Escribe una idea y la clasificas luego…"
+              : `Nueva tarea en ${ws.name}…`
+          }
           className="min-w-0 flex-1 rounded-[var(--radius-ws)] border border-ws-line bg-ws-surface-2
                      px-3.5 py-2.5 text-[15px] text-ws-ink placeholder:text-ws-ink-muted
                      transition-colors focus:border-ws-accent focus:outline-none"
         />
-
-        <select
-          name="workspace"
-          value={destino}
-          onChange={(e) => setDestino(e.target.value)}
-          required
-          aria-label="Empresa"
-          className="shrink-0 rounded-[var(--radius-ws)] border border-ws-line bg-ws-surface-2
-                     px-3 py-2.5 text-[14px] text-ws-ink transition-colors
-                     focus:border-ws-accent focus:outline-none"
-        >
-          <option value="">Empresa…</option>
-          {empresas.map((w) => (
-            <option key={w.slug} value={w.slug}>
-              {w.name}
-            </option>
-          ))}
-        </select>
-
         <Boton />
       </form>
 
-      {/* Arreglo 09: un clic opcional para que no todo entre igual.
-          Si no se toca, la tarea nace en medio como antes. */}
       <fieldset className="mt-2.5 flex flex-wrap items-center gap-1.5 border-0 p-0">
-        <legend className="sr-only">Impacto</legend>
+        <legend className="sr-only">Orden de importancia</legend>
         <span className="mr-1 text-[11px] uppercase tracking-[0.08em] text-ws-ink-muted">
-          ¿Mueve la aguja?
+          Importancia
         </span>
-        {[
-          { v: 8, t: "Mucho" },
-          { v: 5, t: "Normal" },
-          { v: 2, t: "Poco" },
-        ].map((o) => (
-          <button
-            key={o.v}
-            type="button"
-            form="quick-add"
-            onClick={() => setImpacto(o.v)}
-            aria-pressed={impacto === o.v}
-            className="rounded-full border px-2.5 py-1 text-[12px] transition-colors"
-            style={{
-              borderColor:
-                impacto === o.v ? "var(--ws-accent)" : "var(--ws-line)",
-              background:
-                impacto === o.v ? "var(--ws-accent-soft)" : "transparent",
-              color:
-                impacto === o.v ? "var(--ws-accent)" : "var(--ws-ink-muted)",
-            }}
-          >
-            {o.t}
-          </button>
-        ))}
+        {NIVELES.map((o) => {
+          const activo = importancia === o.v;
+          return (
+            <button
+              key={o.v}
+              type="button"
+              form="quick-add"
+              onClick={() => setImportancia(o.v)}
+              aria-pressed={activo}
+              title={o.d}
+              className="rounded-full border px-2.5 py-1 text-[12px] transition-colors"
+              style={{
+                borderColor: activo ? "var(--ws-accent)" : "var(--ws-line)",
+                background: activo ? "var(--ws-accent-soft)" : "transparent",
+                color: activo ? "var(--ws-accent)" : "var(--ws-ink-muted)",
+              }}
+            >
+              {o.t}
+            </button>
+          );
+        })}
       </fieldset>
 
       <p
@@ -133,8 +122,9 @@ export function QuickAdd() {
 
       {!estado.error && !estado.ok && (
         <p className="mt-0.5 text-[12px] text-ws-ink-muted">
-          Escribe en lenguaje normal. Entiende «mañana», «el viernes», «en 3
-          días» y detecta la urgencia si dices «urgente».
+          {global
+            ? "Sin empresa abierta, esto va al Inbox y lo clasificas después."
+            : "Entiende «mañana», «el viernes», «en 3 días» y duraciones como «30min»."}
         </p>
       )}
     </section>

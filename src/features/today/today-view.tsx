@@ -1,10 +1,11 @@
 "use client";
 
 import { MetricCard } from "@/components/engines/metric-card";
-import { useResolver, useWorkspace } from "@/components/layout/app-shell";
+import { useCambiarEmpresa, useResolver, useWorkspace } from "@/components/layout/app-shell";
 import { QuickAdd } from "@/features/quick-add/quick-add";
 import { ListaHabitos } from "./lista-habitos";
 import { ListaTareas, type TareaVisible } from "./lista-tareas";
+import { TarjetasEmpresa } from "./tarjetas-empresa";
 import type { HabitoHoy, TareaHoy } from "@/lib/queries";
 import { cargaEnHoras, topThree, urgency } from "@/lib/priority";
 
@@ -22,6 +23,7 @@ export function TodayView({
 }) {
   const ws = useWorkspace();
   const resolver = useResolver();
+  const cambiar = useCambiarEmpresa();
   const global = ws.slug === "hillary";
 
   const todas: TareaVisible[] = tareas.map((t) => ({
@@ -77,11 +79,26 @@ export function TodayView({
           })}
         </p>
         <h1
-          className="mt-1 text-[34px] font-bold leading-[1.05] tracking-[-0.03em] text-ws-ink"
+          className="mt-1 text-[36px] font-bold leading-[1.02] tracking-[-0.035em] text-ws-ink"
           style={{ fontFamily: "var(--ws-font-display)" }}
         >
-          {global ? "Todas las empresas" : ws.name}
+          {global ? "Command Center" : ws.name}
         </h1>
+        <div className="mt-3 flex items-center gap-2.5">
+          <span
+            aria-hidden
+            className="h-1 w-10 rounded-full"
+            style={{
+              background: global ? "var(--ws-accent)" : ws.chip,
+              boxShadow: global ? undefined : `0 0 12px ${ws.chip}66`,
+            }}
+          />
+          <span className="text-[12.5px] text-ws-ink-muted">
+            {global
+              ? "Las siete empresas en una sola pantalla"
+              : `${ws.currency} · ${ws.tz.split("/")[1]?.replace("_", " ")}`}
+          </span>
+        </div>
       </header>
 
       <QuickAdd />
@@ -98,6 +115,14 @@ export function TodayView({
         </section>
       ) : (
         <>
+          {global && (
+            <TarjetasEmpresa
+              tareas={todas}
+              habitos={habitos}
+              onAbrir={cambiar}
+            />
+          )}
+
           <section className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <MetricCard
               label="Pendientes"
@@ -138,8 +163,7 @@ export function TodayView({
 
               {visibles.length > top.length && (
                 <p className="mt-3.5 text-[12.5px] text-ws-ink-muted">
-                  Y {visibles.length - top.length} más. La pantalla de Tareas
-                  llega en el siguiente bloque de trabajo.
+                  Y {visibles.length - top.length} más en Tareas.
                 </p>
               )}
             </section>

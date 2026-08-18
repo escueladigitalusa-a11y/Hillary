@@ -74,15 +74,33 @@ export async function capturar(
 ): Promise<EstadoCaptura> {
   const texto = String(formData.get("texto") ?? "").trim();
   const workspaceSlug = String(formData.get("workspace") ?? "").trim();
-  // Arreglo 09: un clic opcional. Si no se toca, queda en 5 como antes.
-  const impacto = Number(formData.get("impacto") ?? 5) || 5;
+  const importancia = Number(formData.get("importancia") ?? 5) || 5;
 
   if (!texto) return { error: "Escribe algo primero." };
-  if (!workspaceSlug) {
-    return { error: "Elige a qué empresa pertenece antes de capturar." };
-  }
 
   const supabase = await createClient();
+
+  // Sin empresa abierta no hay dónde poner la tarea, así que la captura va
+  // al Inbox y se clasifica luego. Es mejor que obligar a elegir en un
+  // desplegable justo cuando lo único que quieres es soltar la idea.
+  if (!workspaceSlug) {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return { error: "Sesión caducada. Vuelve a entrar." };
+
+    const { error } = await supabase.from("inbox_items").insert({
+      user_id: user.id,
+      raw_text: texto,
+      source: "quick_add",
+    });
+
+    if (error) return { error: `No se pudo guardar: ${error.message}` };
+
+    revalidatePath("/");
+    revalidatePath("/inbox");
+    return { ok: "Guardado en el Inbox" };
+  }
 
   // RLS ya limita a sus empresas: un slug ajeno no devuelve nada.
   const { data: ws } = await supabase
@@ -104,8 +122,8 @@ export async function capturar(
     title: limpiarTitulo(texto),
     status: "pending",
     priority: detectarPrioridad(texto),
-    importance: impacto,
-    impact: impacto,
+    importance: importancia,
+    impact: importancia,
     effort: 5,
     estimate_min: detectarDuracion(texto),
     due_at: vence ? vence.toISOString() : null,

@@ -7,10 +7,13 @@ import { cerrarSesion } from "@/app/login/actions";
 import { CORE_WORKSPACE, type Workspace, type WorkspaceSlug } from "@/lib/workspaces";
 
 const WorkspaceContext = createContext<Workspace>(CORE_WORKSPACE);
+const CambiarContext = createContext<(slug: string) => void>(() => {});
 const ListaContext = createContext<Workspace[]>([CORE_WORKSPACE]);
 
 export const useWorkspace = () => useContext(WorkspaceContext);
 export const useWorkspaces = () => useContext(ListaContext);
+/** Cambia de empresa desde cualquier punto, p. ej. las tarjetas del Command Center. */
+export const useCambiarEmpresa = () => useContext(CambiarContext);
 
 /** Resuelve slug → empresa contra la lista real, no contra una constante. */
 export function useResolver() {
@@ -55,6 +58,7 @@ export function AppShell({
 
   return (
     <ListaContext.Provider value={lista}>
+      <CambiarContext.Provider value={(slug) => setSlug(slug as WorkspaceSlug)}>
       <WorkspaceContext.Provider value={ws}>
         <div className="flex min-h-dvh flex-col lg:flex-row">
           <aside className="flex shrink-0 flex-col border-b border-ws-line p-4 lg:h-dvh lg:w-[264px] lg:border-b-0 lg:border-r lg:p-5">
@@ -114,6 +118,7 @@ export function AppShell({
           <main className="min-w-0 flex-1 p-5 lg:p-8">{children}</main>
         </div>
       </WorkspaceContext.Provider>
+      </CambiarContext.Provider>
     </ListaContext.Provider>
   );
 }
